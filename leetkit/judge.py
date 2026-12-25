@@ -17,11 +17,17 @@ file, gzipped or not.
 A case {"name": "random small inputs", "file": "random.json.gz", "batch": true} stands for every case in that file,
 {"cases": [{"args": ..., "expected": ...}, ...]}, named "random small inputs 1", "random small inputs 2", ...
 "returns": "void" with "output_param": 0 judges the argument the solution changed in place.
-A parameter of type "cycle position" is not passed on: it ties the tail of the list before it back to that index (-1: no cycle).
-Types ListNode and TreeNode are built from, and turned back into, LeetCode's list notation.
+The types a parameter and "returns" can have are in convert.py.
 
 For a class problem (LRU Cache, Min Stack...) use "class": "LRUCache" instead of "function", and cases of
 {"ops": ["LRUCache", "put", "get"], "args": [[2], [1, 1], [1]], "expected": [null, null, 1]}.
+
+For a pair of methods that must undo each other (Serialize and Deserialize Binary Tree), add
+"round_trip": ["serialize", "deserialize"] to "class", with params, returns and cases as for a function. The first
+method's answer, a string, is all that a second, fresh instance gets to work with.
+
+If LeetCode supplies a function (isBadVersion), put a provided.py beside it with
+    def provide(args: dict) -> dict                            # {"isBadVersion": <function>}, made for this case
 
 If a problem has many right answers, put a check.py beside it with
     def check(args: dict, result, expected) -> bool | str      # a str is the reason it is wrong
@@ -31,6 +37,7 @@ from __future__ import annotations
 
 import copy
 import json
+import random
 import signal
 import sys
 import threading
@@ -39,7 +46,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Optional
 
-from .structures import linked_list_from_list, linked_list_to_list, tie_tail_to, tree_from_list, tree_to_list
+from .convert import Arguments
 
 
 class NotStarted(Exception):
@@ -76,6 +83,7 @@ class Spec:
     returns: str = ""
     compare: str = "exact"
     output_param: Optional[int] = None
+    round_trip: Optional[list] = None
     time_limit: float = 2.0
     cases: list = field(default_factory=list)
 
@@ -98,6 +106,7 @@ def load_spec(folder: Path, solution: Optional[Path] = None) -> Spec:
         cases += _cases(json.loads(own.read_text()), solution.parent)
     return Spec(folder=folder, solution=solution, function=data.get("function"), class_name=data.get("class"), params=data.get("params", []),
                 returns=data.get("returns", ""), compare=data.get("compare", "exact"), output_param=data.get("output_param"),
+                round_trip=data.get("round_trip"),
                 time_limit=data.get("time_limit", 2.0), cases=cases)
 
 
@@ -132,28 +141,6 @@ def _load_module(path: Path, name: str):
     module.__file__ = str(path)
     exec(compile(path.read_text(), str(path), "exec"), module.__dict__)
     return module
-
-
-# ---- arguments in, results out
-
-def _build(value: Any, type_name: str) -> Any:
-    if type_name == "ListNode":
-        return linked_list_from_list(value)
-    if type_name == "TreeNode":
-        return tree_from_list(value)
-    if type_name in ("ListNode[]", "list<ListNode>"):
-        return [linked_list_from_list(v) for v in value]
-    return copy.deepcopy(value)
-
-
-def _flatten(value: Any, type_name: str) -> Any:
-    if type_name == "ListNode":
-        return linked_list_to_list(value)
-    if type_name == "TreeNode":
-        return tree_to_list(value)
-    if type_name in ("ListNode[]", "list<ListNode>"):
-        return [linked_list_to_list(v) for v in value]
-    return value
 
 
 # ---- comparing
@@ -225,7 +212,8 @@ def describe(spec: Spec, case: Case, got: Any = None, show_got: bool = False, no
     lines = [f"  {input_label if index == 0 else '':<12}{text}" for index, text in enumerate(inputs)]
     if show_got:
         lines.append(f"  {'Output':<12}{_show(got)}")
-    lines.append(f"  {'Expected':<12}{_show(case.expected)}")
+    if case.expected is not None or not _has_checker(spec):        # with a check.py there may be no one answer to show
+        lines.append(f"  {'Expected':<12}{_show(case.expected)}")
     if note:
         lines.append(f"  {'Note':<12}{note}")
     return "\n".join(lines)
@@ -247,38 +235,51 @@ def run_case(spec: Spec, case: Case, module=None) -> None:
     """Raises NotStarted, WrongAnswer or TimeoutError; returns quietly when the case passes."""
     sys.setrecursionlimit(max(sys.getrecursionlimit(), _RECURSION_LIMIT))
     module = module or load_solution(spec)
+    random.seed(0)                                         # a solution that picks at random gets the same verdict every time
+    run = _run_round_trip if spec.round_trip else _run_class if spec.class_name else _run_function
     limit = spec.time_limit * (5 if case.large else 1)
     try:
         with _TimeLimit(limit):
-            result, arguments = (_run_class if spec.class_name else _run_function)(spec, case, module)
+            result, arguments = run(spec, case, module)
     except NotImplementedError:
         raise NotStarted(spec.title) from None
     except TimeoutError:
         raise WrongAnswer(describe(spec, case, note=f"stopped after {limit:g} seconds"), "Time Limit Exceeded") from None
 
-    checker = spec.folder / "check.py"
-    if checker.exists():
-        verdict = _load_module(checker, f"check_{spec.folder.name}").check(arguments, result, case.expected)
+    if _has_checker(spec):
+        verdict = _load_module(spec.folder / "check.py", f"check_{spec.folder.name}").check(arguments, result, case.expected)
         if verdict is not True:
             raise WrongAnswer(describe(spec, case, result, show_got=True, note=verdict if isinstance(verdict, str) else ""))
     elif not _matches(result, case.expected, spec.compare):
         raise WrongAnswer(describe(spec, case, result, show_got=True))
 
 
+def _has_checker(spec: Spec) -> bool:
+    return (spec.folder / "check.py").exists()
+
+
 def _run_function(spec: Spec, case: Case, module) -> tuple[Any, dict]:
-    types = [p.get("type", "") for p in spec.params] + [""] * len(case.args)
-    built = [_build(value, types[i]) for i, value in enumerate(case.args)]
-    for i, type_name in enumerate(types[:len(built)]):
-        if type_name == "cycle position" and i > 0:        # LeetCode's pos: where the tail of the list before it links back
-            tie_tail_to(built[i - 1], built[i])
-    passed = [value for i, value in enumerate(built) if types[i] != "cycle position"]
-    returned = getattr(module.Solution(), spec.function)(*passed)
+    named, arguments = _named(spec, case), Arguments(spec.params, case.args)
+    provided = spec.folder / "provided.py"
+    if provided.exists():
+        vars(module).update(_load_module(provided, f"provided_{spec.folder.name}").provide(named))
+    answer = getattr(module.Solution(), spec.function)(*arguments.passed)
     if spec.output_param is not None:                      # judged on what it did to its argument
-        result = _flatten(built[spec.output_param], types[spec.output_param])
-    else:
-        result = _flatten(returned, spec.returns)
-    names = [p["name"] for p in spec.params]
-    return result, dict(zip(names, case.args))
+        return arguments.after_the_call(spec.output_param), named
+    return arguments.read_answer(answer, spec.returns), named
+
+
+def _run_round_trip(spec: Spec, case: Case, module) -> tuple[Any, dict]:
+    there, back = spec.round_trip
+    arguments, make = Arguments(spec.params, case.args), getattr(module, spec.class_name)
+    encoded = getattr(make(), there)(*arguments.passed)
+    if not isinstance(encoded, str):
+        return f"{there} returned {_show(encoded)}, which is not a string", _named(spec, case)
+    return arguments.read_answer(getattr(make(), back)(encoded), spec.returns), _named(spec, case)
+
+
+def _named(spec: Spec, case: Case) -> dict:
+    return dict(zip([param["name"] for param in spec.params], case.args))
 
 
 def _run_class(spec: Spec, case: Case, module) -> tuple[Any, dict]:

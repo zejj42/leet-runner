@@ -119,15 +119,23 @@ Add a case by adding a line to `cases`.
 | `compare` | `exact` (default), `unordered`, `unordered_nested`, `float`, `any_of` (`expected` lists every right answer) |
 | `time_limit` | seconds per case, default 2 |
 | `returns: "void"` + `output_param: 0` | judge the argument the method changed in place |
-| param type `ListNode`, `TreeNode` | built from LeetCode's notation: `[1, 2, 3]`, `[1, null, 2]` |
+| param type `ListNode`, `TreeNode`, `Node` | built from LeetCode's notation: `[1, 2, 3]`, `[1, null, 2]`, and for a graph `[[2], [1]]` |
+| param type or `returns`: `node of root` | the node with that value in the tree `root`; returned, it must be one of that tree's own nodes |
+| `returns: "copy of node"` | equal to the graph `node`, sharing no node with it |
+| param type `hidden` | not passed to the method; for `provided.py` |
 | param type `cycle position` | not passed to the method; links the tail of the preceding list to that index (`-1`: none) |
 | case `"large": true` | five times the time limit |
 | case `"file": "large_input.json.gz"` | `args` and `expected` are read from that file (gzipped, or plain `.json`) |
 | case `"batch": true` with `"file"` | the file holds many small cases, `{"cases": [{"args", "expected"}, ...]}`, named `<name> 1`, `<name> 2`, ... |
+| `"round_trip": ["serialize", "deserialize"]` with `class` | the second method, on a new instance, must undo the first, which returns a string |
 | `"class": "LRUCache"` instead of `function` | design problems; cases carry `ops`, `args`, `expected` |
 
 A `check.py` next to `cases.json` overrides `compare`: `check(args: dict, result, expected) -> bool | str`
-(a string is the reason the answer is wrong).
+(a string is the reason the answer is wrong). For random answers, `leetkit.checks.follows_weights` compares picks to
+their odds. Randomness is seeded, so the same code always gets the same verdict.
+
+A `provided.py` supplies the functions LeetCode does, such as `isBadVersion`: `provide(args: dict) -> dict` returns
+them by name.
 
 ## IDE support
 
@@ -156,7 +164,9 @@ Python runs the `solution.py` of a problem, `leetkit/autorun.py` judges it on ex
       judge.py           runs one case
       run.py             judges a folder, formats the verdict
       catalog.py         problem lookup
-      structures.py      ListNode, TreeNode
+      convert.py         LeetCode's notation to arguments, and answers back to it
+      structures.py      ListNode, TreeNode, Node
+      checks.py          helpers for a problem's check.py
       reader.py          leet read: a statement laid out for the terminal
       journal.py         journal.jsonl
       progress.py        progress.json: what is solved

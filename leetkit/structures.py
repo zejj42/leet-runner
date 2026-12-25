@@ -1,14 +1,14 @@
-"""The two node types LeetCode hands you, and the conversions between them and plain lists.
+"""The node types LeetCode hands you, and the conversions between them and plain lists.
 
 LeetCode writes a linked list as [1, 2, 3] and a binary tree level by level with null for a missing
-child, e.g. [1, null, 2, 3]. The judge uses these functions to build the arguments for your solution
+child, e.g. [1, null, 2, 3]. A graph is its adjacency list: [[2], [1]] is nodes 1 and 2, joined. The judge uses these functions to build the arguments for your solution
 and to turn what it returns back into a list that can be compared and printed.
 """
 
 from __future__ import annotations
 
 from collections import deque
-from typing import Any, Optional
+from typing import Any, Iterator, Optional
 
 
 class ListNode:
@@ -28,6 +28,17 @@ class TreeNode:
 
     def __repr__(self) -> str:
         return f"TreeNode({tree_to_list(self)})"
+
+
+class Node:
+    """A graph node, as in Clone Graph."""
+
+    def __init__(self, val: int = 0, neighbors: Optional[list["Node"]] = None):
+        self.val = val
+        self.neighbors = neighbors if neighbors is not None else []
+
+    def __repr__(self) -> str:
+        return f"Node({self.val})"
 
 
 def linked_list_from_list(values: Optional[list]) -> Optional[ListNode]:
@@ -94,3 +105,35 @@ def tree_to_list(root: Optional[TreeNode]) -> list:
     while values and values[-1] is None:
         values.pop()
     return values
+
+
+def tree_nodes(root: Optional[TreeNode]) -> Iterator[TreeNode]:
+    waiting = [root]
+    while waiting:
+        node = waiting.pop()
+        if node is not None:
+            yield node
+            waiting += [node.right, node.left]
+
+
+def graph_from_list(neighbours: Optional[list]) -> Optional[Node]:
+    """Node 1 of the graph, whose nodes are numbered from 1 in the order of the list."""
+    nodes = [Node(number) for number in range(1, len(neighbours or []) + 1)]
+    for node, numbers in zip(nodes, neighbours or []):
+        node.neighbors = [nodes[number - 1] for number in numbers]
+    return nodes[0] if nodes else None
+
+
+def graph_nodes(start: Optional[Node]) -> list[Node]:
+    """Every node that can be reached, each once."""
+    seen, waiting = {}, [start]
+    while waiting:
+        node = waiting.pop()
+        if node is not None and id(node) not in seen:
+            seen[id(node)] = node
+            waiting += node.neighbors
+    return list(seen.values())
+
+
+def graph_to_list(start: Optional[Node]) -> list:
+    return [[neighbour.val for neighbour in node.neighbors] for node in sorted(graph_nodes(start), key=lambda node: node.val)]
