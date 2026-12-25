@@ -41,7 +41,7 @@ touches them. Set `LEET_HOME` to keep them somewhere else.
 needs prints what it takes.
     leet open <problem>     open the statement and solution.py in VS Code (needs a desktop session)
     leet setup              get VS Code ready to judge; from source, link the leet command too
-    leet update             from source: git pull, setup again, list what changed. With Homebrew: brew upgrade leet-runner
+    leet update             get the newest problems and kit, with git or Homebrew, whichever installed them; says what is new
     leet --version          the release; from source, the commit too
 
 `<problem>` is any of:
@@ -176,7 +176,7 @@ Python runs the `solution.py` of a problem, `leetkit/autorun.py` judges it on ex
       scaffold.py        builds a problem folder from LeetCode: python -m leetkit.scaffold <slug>
       statement.py       LeetCode HTML to Markdown
       stubs/             the empty solution.py of every problem, used by leet reset
-    tests/               kit tests, one file per part of the kit: python3 -m pytest (pytest is their only dependency)
+    tests/               kit tests, one file per part of the kit; test_installed.py runs the leet command itself: python3 -m pytest (pytest is their only dependency)
 
 ## Releasing
 

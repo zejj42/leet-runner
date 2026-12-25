@@ -26,7 +26,7 @@ usage: leet <command> [<problem>] [options]
   startover <problem>      erase your code in that problem and forget its solves
   startover --all          erase everything: all your code and all solves
   setup                    make VS Code ready to judge; in a git clone, link the leet command too
-  update                   get the newest problems and kit (git clone; otherwise brew upgrade)
+  update                   get the newest problems and kit
   --version
 
 <problem>  its number on the list (1), its LeetCode slug (two-sum), or words of its title (two sum)

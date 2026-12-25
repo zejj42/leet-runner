@@ -45,9 +45,54 @@ def test_update_brings_new_problems_and_keeps_the_cases_you_changed(clone, monke
     assert cli.main(["update"]) == 0 and "Already up to date" in capsys.readouterr().out and again == [True]
 
 
-def test_a_homebrew_install_leaves_updating_to_homebrew(tmp_path, monkeypatch, capsys):
+@pytest.fixture
+def homebrew(tmp_path, monkeypatch):
+    """A Homebrew install at 1.0.0, at the address that stays the same: a link to the version's own folder."""
+    for number, folders in (("1.0.0", ["001_two_sum"]), ("1.1.0", ["001_two_sum", "030_3sum"])):
+        kit = tmp_path / "Cellar" / "leet-runner" / number
+        kit.mkdir(parents=True)
+        (kit / "pyproject.toml").write_text(f'[project]\nversion = "{number}"\n')
+        for name in folders:
+            (kit / "problems" / name).mkdir(parents=True)
+            (kit / "problems" / name / "cases.json").write_text("{}")
+    opt = tmp_path / "opt"
+    opt.symlink_to(tmp_path / "Cellar" / "leet-runner" / "1.0.0")
+    monkeypatch.setattr("leetkit.paths.ROOT", opt)
+    monkeypatch.setattr(update, "ROOT", opt)
+    monkeypatch.setattr(update, "PROBLEMS_DIR", opt / "problems")
+    monkeypatch.setattr(update.shutil, "which", lambda name: "/brew")
+    return opt
+
+
+def test_a_homebrew_install_is_updated_by_homebrew(homebrew, monkeypatch, capsys):
+    ran = []
+
+    def brew(command, cwd):
+        ran.append(command)
+        if command[1] == "upgrade":
+            homebrew.unlink()
+            homebrew.symlink_to(homebrew.parent / "Cellar" / "leet-runner" / "1.1.0")
+        return 0
+    monkeypatch.setattr(update.subprocess, "call", brew)
+    assert cli.main(["update"]) == 0
+    said = capsys.readouterr().out
+    assert ran == [["/brew", "update", "--quiet"], ["/brew", "upgrade", "leet-runner"]]
+    assert "Updated  1.0.0 → 1.1.0" in said and "030_3sum" in said and "001_two_sum" not in said
+
+    monkeypatch.setattr(update.subprocess, "call", lambda command, cwd: 0)
+    assert cli.main(["update"]) == 0 and "Already up to date, at 1.1.0" in capsys.readouterr().out
+
+
+def test_a_failed_or_missing_homebrew_is_reported(homebrew, monkeypatch, capsys):
+    monkeypatch.setattr(update.subprocess, "call", lambda command, cwd: 1)
+    assert cli.main(["update"]) == 1 and "Not updated: brew update" in capsys.readouterr().out
+    monkeypatch.setattr(update.shutil, "which", lambda name: None)
+    assert cli.main(["update"]) == 2 and "not on your PATH" in capsys.readouterr().err
+
+
+def test_a_copy_from_elsewhere_says_it_cannot_update(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr("leetkit.paths.ROOT", tmp_path)
-    assert cli.main(["update"]) == 2 and "brew upgrade leet-runner" in capsys.readouterr().err
+    assert cli.main(["update"]) == 2 and "neither git clone nor Homebrew" in capsys.readouterr().err
 
 
 def test_the_version_is_the_release_and_in_a_clone_the_commit_too(clone, tmp_path):

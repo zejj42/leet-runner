@@ -23,3 +23,7 @@ WORKSPACE = Path(os.environ.get("LEET_HOME") or "~/leet").expanduser()
 def is_clone() -> bool:
     """A git clone updates itself and links its own command; a Homebrew install leaves both to Homebrew."""
     return (ROOT / ".git").exists()
+
+
+def is_homebrew() -> bool:
+    return "Cellar" in ROOT.resolve().parts                 # where Homebrew keeps everything it installs
