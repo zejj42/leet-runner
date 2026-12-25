@@ -69,6 +69,7 @@ class Case:
 @dataclass(repr=False)
 class Spec:
     folder: Path
+    solution: Path
     function: Optional[str] = None
     class_name: Optional[str] = None
     params: list = field(default_factory=list)
@@ -86,8 +87,21 @@ class Spec:
         return f"Spec({self.folder.name!r}, {len(self.cases)} cases)"
 
 
-def load_spec(folder: Path) -> Spec:
+def load_spec(folder: Path, solution: Optional[Path] = None) -> Spec:
+    """The problem in `folder`, and the solution to judge: one kept elsewhere, or else the one beside the cases.
+    A cases.json next to a solution kept elsewhere holds cases of your own, judged after the problem's."""
+    solution = solution or folder / "solution.py"
     data = json.loads((folder / "cases.json").read_text())
+    cases = _cases(data, folder)
+    own = solution.parent / "cases.json"
+    if solution.parent != folder and own.exists():
+        cases += _cases(json.loads(own.read_text()), solution.parent)
+    return Spec(folder=folder, solution=solution, function=data.get("function"), class_name=data.get("class"), params=data.get("params", []),
+                returns=data.get("returns", ""), compare=data.get("compare", "exact"), output_param=data.get("output_param"),
+                time_limit=data.get("time_limit", 2.0), cases=cases)
+
+
+def _cases(data: dict, folder: Path) -> list[Case]:
     cases = []
     for i, c in enumerate(data.get("cases", [])):
         if c.get("batch"):                                # many small cases in one file: {"cases": [{"args", "expected"}...]}
@@ -98,9 +112,7 @@ def load_spec(folder: Path) -> Spec:
             c = {**_read_data(folder / c["file"]), **{k: v for k, v in c.items() if k != "file"}}
         cases.append(Case(name=c.get("name", f"case {i + 1}"), args=c.get("args", []), expected=c.get("expected"),
                           large=c.get("large", False), ops=c.get("ops")))
-    return Spec(folder=folder, function=data.get("function"), class_name=data.get("class"), params=data.get("params", []),
-                returns=data.get("returns", ""), compare=data.get("compare", "exact"), output_param=data.get("output_param"),
-                time_limit=data.get("time_limit", 2.0), cases=cases)
+    return cases
 
 
 # ---- loading the solution
@@ -228,7 +240,7 @@ _RECURSION_LIMIT = 250_000
 def load_solution(spec: Spec):
     """The solution module, run once. Judging every case with the same module is what LeetCode does, and it is what
     lets state kept on the class or at the top of the file (a classic slip) show up as the wrong answers it causes."""
-    return _load_module(spec.folder / "solution.py", f"solution_{spec.folder.name}")
+    return _load_module(spec.solution, f"solution_{spec.folder.name}")
 
 
 def run_case(spec: Spec, case: Case, module=None) -> None:

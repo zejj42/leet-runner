@@ -10,7 +10,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-from .catalog import ROOT, Problem, all_problems, find
+from .catalog import Problem, all_problems, find, start
+from .paths import ROOT, WORKSPACE, is_clone
 
 _USAGE = """\
 usage: leet <command> [<problem>] [options]
@@ -24,8 +25,8 @@ usage: leet <command> [<problem>] [options]
   reset --all              erase your code in every problem; they keep their solves
   startover <problem>      erase your code in that problem and forget its solves
   startover --all          erase everything: all your code and all solves
-  setup                    create .venv, the leet command and the VS Code extension
-  update                   pull the newest problems and kit from GitHub
+  setup                    make VS Code ready to judge; in a git clone, link the leet command too
+  update                   get the newest problems and kit (git clone; otherwise brew upgrade)
   --version
 
 <problem>  its number on the list (1), its LeetCode slug (two-sum), or words of its title (two sum)
@@ -109,18 +110,15 @@ def _run(argv: list[str], facts: dict) -> int:
 # ---- commands
 
 def _setup(args) -> int:
-    import sysconfig
-    import venv
-    # Judging needs nothing but Python itself, so the environment is made without pip. That matters on Debian and
-    # Ubuntu, where pip-in-a-venv is a separate package (python3-venv) that a fresh machine does not have.
-    environment = ROOT / ".venv"
-    python = environment / "bin" / "python"
-    if not python.exists():
-        print("Creating .venv ...")
-        venv.create(environment, with_pip=False)
-    site = subprocess.check_output([str(python), "-c", "import sysconfig; print(sysconfig.get_paths()['purelib'])"], text=True).strip()
-    # A .pth file: its first line puts this repo on the path, its second runs at every start of this Python.
-    (Path(site) / "leetkit_autorun.pth").write_text(f"{ROOT}\nimport leetkit.autorun; leetkit.autorun.install()\n")
+    from . import vscode
+    if is_clone():
+        _link_command()
+    vscode.prepare()
+    print("Ready:  leet code two-sum   then   leet check two-sum")
+    return 0
+
+
+def _link_command() -> None:
     link = Path.home() / ".local" / "bin" / "leet"          # `leet` from any folder, without the ./
     if link.is_symlink() or not link.exists():
         link.parent.mkdir(parents=True, exist_ok=True)
@@ -129,18 +127,13 @@ def _setup(args) -> int:
     if str(link.parent) not in os.environ.get("PATH", "").split(os.pathsep):
         print(f"The leet command is now in {link.parent}, a folder your shell does not search for commands yet (it is\n"
               "not on your PATH). On Ubuntu, logging out and back in adds it. Until then, type ./leet from this folder.\n")
-    lay_out_solutions()
-    from .colours import install
-    install()                                               # only if VS Code is here; without it there is nothing to colour
-    print("Ready:  leet code two-sum   then   leet check two-sum")
-    return 0
 
 
 def _check(args) -> int:
     from .run import judge_and_report
     problem = _in_the_repo(args.problem)
     args.facts["problem"] = problem.slug
-    result = judge_and_report(problem.folder)
+    result = judge_and_report(problem)
     args.facts.update(verdict=result.verdict, passed=result.passed, total=result.total, failed_case=result.case or None,
                       ms=result.milliseconds if result.accepted else None)
     return 0 if result.verdict in ("Accepted", "Not started") else 1
@@ -223,8 +216,7 @@ def _code(args) -> int:
     if editor is None:
         raise LookupError("Neither nvim nor vim was found on this machine.")
     args.facts["editor"] = editor
-    # The editor starts inside the problem's folder, so :e cases.json and :e README.md are right there.
-    return subprocess.call([editor, "solution.py"], cwd=problem.folder)
+    return subprocess.call([editor, "solution.py"], cwd=problem.solution.parent)
 
 
 def _open(args) -> int:
@@ -234,9 +226,12 @@ def _open(args) -> int:
     over_ssh = "SSH_CONNECTION" in os.environ and os.environ.get("TERM_PROGRAM") != "vscode"
     if shutil.which("code") is None or over_ssh:
         why = "this is an ssh session, with no screen for VS Code to open on" if over_ssh else "VS Code's `code` command is not on this machine"
-        print(f"Not opened: {why}.\nEdit it here instead:  leet code {problem.slug}\nIts folder:  {problem.folder}")
+        print(f"Not opened: {why}.\nEdit it here instead:  leet code {problem.slug}\nIts folder:  {problem.solution.parent}")
         return 1
-    return subprocess.call(["code", str(ROOT), str(problem.folder / "README.md"), str(problem.folder / "solution.py")])
+    from . import vscode
+    if not vscode.is_ready():
+        vscode.prepare()
+    return subprocess.call(["code", str(WORKSPACE), str(problem.folder / "README.md"), str(problem.solution)])
 
 
 def _reset(args) -> int:
@@ -260,8 +255,7 @@ def _wipe(args, forget: bool) -> int:
         if not targets[0].stub.exists():
             raise LookupError(f"{targets[0].title} has no starting file saved in {targets[0].stub.parent.name}.")
     solves = progress.solves()
-    written = [p for p in targets if (p.folder / "solution.py").exists()
-               and (p.folder / "solution.py").read_text() != p.stub.read_text()]
+    written = [p for p in targets if p.solution.exists() and p.solution.read_text() != p.stub.read_text()]
     solved = [p for p in targets if forget and solves.get(p.slug)]
     args.facts.update(problem="all" if args.all else targets[0].slug, erased=0, forgotten=0)
 
@@ -290,7 +284,7 @@ def _wipe(args, forget: bool) -> int:
         return 1
 
     for problem in written:
-        (problem.folder / "solution.py").write_text(problem.stub.read_text())
+        problem.solution.write_text(problem.stub.read_text())
         if not forget:
             progress.note_reset(problem.slug)               # its strokes stay; the next Accepted adds one
     if forget:
@@ -313,67 +307,13 @@ def _count(items: list, noun: str) -> str:
 
 
 def _update(args) -> int:
-    """There is nothing to build: the kit runs from its source. Updating is a git pull, then setup once more, run
-    by the new code, for whatever that setup has learnt to do. Solutions are not in git, so a pull cannot touch them;
-    a cases.json you added cases to is set aside and put back by --autostash."""
-    if not (ROOT / ".git").exists():
-        raise LookupError("This copy was not made with git clone, so it cannot update itself.")
-    from .version import version
-    had, was, version_was = _folders(), _commit(), version(ROOT)
-    pull = subprocess.run(["git", "-C", str(ROOT), "pull", "--ff-only", "--autostash"], capture_output=True, text=True)
-    if pull.returncode != 0:
-        print(f"Not updated. git says:\n\n{(pull.stderr or pull.stdout).strip()}")
-        return 1
-    if _commit() == was:
-        print(f"Already up to date, at {version_was}.")
-        return 0
-    new = sorted(_folders() - had)
-    changes = subprocess.check_output(["git", "-C", str(ROOT), "log", "--reverse", "--format=%s", f"{was}..HEAD"], text=True).splitlines()
-    args.facts.update(was=version_was, now=version(ROOT), new_problems=new, changes=changes)
-    print(f"Updated  {version_was} → {version(ROOT)}\n\nWhat changed:")
-    for change in changes:
-        print(f"  · {change}")
-    if new:                                                 # "problems" alone would read as trouble
-        print("\nProblems added to the set:")
-        for title, slug in _titles(new):
-            print(f"  · {title}     leet read {slug}")
-    return _setup_again()
-
-
-def _setup_again() -> int:
-    return subprocess.call([str(ROOT / "leet"), "setup"], stdout=subprocess.DEVNULL)     # a new process: the new code
-
-
-def _commit() -> str:
-    return subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "--short", "HEAD"], text=True).strip()
-
-
-def _folders() -> set[str]:
-    from .catalog import PROBLEMS_DIR
-    return {path.name for path in PROBLEMS_DIR.iterdir() if path.is_dir() and (path / "cases.json").exists()}
-
-
-def _titles(folders: list[str]) -> list[tuple[str, str]]:
-    """Titles of freshly pulled problems, read by the freshly pulled code: this process still runs the old kit."""
-    import json
-    script = ("import json, sys; from leetkit.catalog import find; "
-              "print(json.dumps([[find(f).title, find(f).slug] for f in sys.argv[1:]]))")
-    out = subprocess.run([sys.executable, "-c", script, *folders], capture_output=True, text=True, cwd=ROOT)
-    return json.loads(out.stdout) if out.returncode == 0 else [(f, f) for f in folders]
-
-
-def lay_out_solutions() -> None:
-    """A solution.py is yours, so git does not track it. Where a problem has none yet, it gets its empty stub."""
-    for problem in all_problems():
-        solution = problem.folder / "solution.py"
-        if problem.folder.exists() and problem.stub.exists() and not solution.exists():
-            solution.write_text(problem.stub.read_text())
+    from .update import update
+    return update(args.facts)
 
 
 def _in_the_repo(words: list[str]) -> Problem:
     problem = find(" ".join(words))                          # leet check two sum, without quotes, works too
     if not problem.folder.exists():
         raise LookupError(f"{problem.title} is on the list, but its folder is not in the repo yet.")
-    if not (problem.folder / "solution.py").exists() and problem.stub.exists():
-        (problem.folder / "solution.py").write_text(problem.stub.read_text())
+    start(problem)
     return problem

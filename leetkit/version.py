@@ -1,4 +1,4 @@
-"""The version: major.minor from pyproject.toml, then the number of commits, which grows by itself. 0.1.63"""
+"""The version: the release in pyproject.toml, and in a git clone the commit it is at. 1.0.0, or 1.0.0 (df4583d)"""
 
 from __future__ import annotations
 
@@ -6,16 +6,18 @@ import re
 import subprocess
 from pathlib import Path
 
-from .catalog import ROOT
+from .paths import ROOT
 
 
-def version(root: Path = ROOT, at: str = "HEAD") -> str:
-    found = re.search(r'^version\s*=\s*"(\d+\.\d+)', (root / "pyproject.toml").read_text(), flags=re.M) \
-        if (root / "pyproject.toml").exists() else None
-    base = found.group(1) if found else "0.0"
+def version(root: Path = ROOT) -> str:
+    # Read by hand: tomllib only exists from Python 3.11 on.
+    found = re.search(r'^version\s*=\s*"([^"]+)"', (root / "pyproject.toml").read_text(), flags=re.M)
+    release = found.group(1) if found else "unknown"
+    if not (root / ".git").exists():
+        return release
     try:
-        count = subprocess.check_output(["git", "-C", str(root), "rev-list", "--count", at], text=True,
-                                        stderr=subprocess.DEVNULL).strip()
+        commit = subprocess.check_output(["git", "-C", str(root), "rev-parse", "--short", "HEAD"], text=True,
+                                         stderr=subprocess.DEVNULL).strip()
     except (OSError, subprocess.CalledProcessError):
-        return base                                         # not a git clone
-    return f"{base}.{count}"
+        return release
+    return f"{release} ({commit})"

@@ -2,14 +2,13 @@
 
 import json
 import os
-import subprocess
 
 import pytest
 
 from leetkit import scaffold as scaffolding
-from leetkit.catalog import all_problems, find
+from leetkit.catalog import Problem, all_problems, find, start
 
-from helpers import ADD, _git, problem, QUESTION
+from helpers import ADD, QUESTION, problem
 
 
 def test_the_command_takes_a_number_a_slug_or_title_words_and_nothing_else(capsys):
@@ -27,8 +26,10 @@ def test_every_command_is_journalled_whatever_came_of_it(journal_file, tmp_path,
     from leetkit import cli
     (tmp_path / "add").mkdir()
     folder = problem(tmp_path / "add", "class Solution:\n    def add(self, a, b): return a - b", ADD)
+    added = Problem("Add", "add", "easy", "", "", "", number=900)
+    monkeypatch.setattr(Problem, "folder", folder)
+    monkeypatch.setattr(Problem, "solution", folder / "solution.py")
     real = cli._in_the_repo
-    added = type("P", (), {"slug": "add", "folder": folder, "title": "Add"})()
     monkeypatch.setattr(cli, "_in_the_repo", lambda words: added if words == ["add"] else real(words))
     assert cli.main(["check", "add"]) == 1
     assert cli.main(["check", "no-such-problem-at-all"]) == 2
@@ -81,7 +82,7 @@ def test_leet_code_opens_the_solution_in_neovim_or_else_vim_from_inside_its_fold
     monkeypatch.setattr(cli.shutil, "which", lambda name: f"/usr/bin/{name}" if name in installed else None)
     monkeypatch.setattr(cli.subprocess, "call", lambda command, cwd: started.update(command=command, cwd=cwd) or 0)
     assert cli.main(["code", "two", "sum"]) == 0
-    assert started == {"command": [chosen, "solution.py"], "cwd": find("two-sum").folder}
+    assert started == {"command": [chosen, "solution.py"], "cwd": find("two-sum").solution.parent}
     entry = json.loads(journal_file.read_text())
     assert (entry["problem"], entry["editor"]) == ("two-sum", chosen)
 
@@ -95,6 +96,7 @@ def test_leet_code_says_so_when_there_is_no_editor(monkeypatch, capsys):
 def test_open_says_why_when_vs_code_cannot_open_a_window(monkeypatch, capsys):
     from leetkit import cli
     monkeypatch.setattr(cli.subprocess, "call", lambda command: 0)
+    monkeypatch.setattr("leetkit.vscode.prepare", lambda: None)
     monkeypatch.setattr(cli.shutil, "which", lambda name: "/usr/bin/code")
     monkeypatch.setenv("SSH_CONNECTION", "10.0.0.6 1 10.0.0.12 22")
     monkeypatch.delenv("TERM_PROGRAM", raising=False)
@@ -106,16 +108,12 @@ def test_open_says_why_when_vs_code_cannot_open_a_window(monkeypatch, capsys):
     assert cli.main(["open", "two-sum"]) == 1 and "leet code two-sum" in capsys.readouterr().out
 
 
-def test_a_problem_without_a_solution_file_gets_its_empty_stub(tmp_path, monkeypatch):
+def test_a_problem_gets_its_empty_stub_in_the_workspace_when_it_is_first_used():
     from leetkit import cli
-    monkeypatch.setattr("leetkit.catalog.PROBLEMS_DIR", tmp_path)
-    two_sum = find("two-sum")
-    two_sum.folder.mkdir()
-    assert cli._in_the_repo(["two-sum"]).slug == "two-sum"
-    assert (two_sum.folder / "solution.py").read_text() == two_sum.stub.read_text()
-    (two_sum.folder / "solution.py").write_text("mine")
-    cli.lay_out_solutions()
-    assert (two_sum.folder / "solution.py").read_text() == "mine"
+    two_sum = cli._in_the_repo(["two-sum"])
+    assert two_sum.solution.read_text() == two_sum.stub.read_text()
+    two_sum.solution.write_text("mine")
+    assert cli._in_the_repo(["two-sum"]).solution.read_text() == "mine"
 
 
 def test_reset_puts_the_empty_solution_back_but_only_after_a_yes(tmp_path, monkeypatch, capsys):
@@ -123,8 +121,9 @@ def test_reset_puts_the_empty_solution_back_but_only_after_a_yes(tmp_path, monke
     monkeypatch.setattr(scaffolding, "fetch", lambda slug: QUESTION)
     monkeypatch.setattr("leetkit.catalog.PROBLEMS_DIR", tmp_path)
     monkeypatch.setattr("leetkit.catalog.STUBS_DIR", tmp_path / "stubs")
-    monkeypatch.setattr("leetkit.cli.ROOT", tmp_path)
-    solution = scaffolding.scaffold(find("two-sum")) / "solution.py"
+    scaffolding.scaffold(find("two-sum"))
+    start(find("two-sum"))
+    solution = find("two-sum").solution
     empty = solution.read_text()
 
     assert cli.main(["reset", "two-sum"]) == 0 and "already" in capsys.readouterr().out   # nothing to erase, nothing asked
@@ -153,19 +152,19 @@ def test_startover_empties_every_solution_and_forgets_what_was_solved_after_a_ye
     written, untouched = find("two-sum"), find("reorder-list")
     for one in (written, untouched):
         one.folder.mkdir()
-        (one.folder / "solution.py").write_text(one.stub.read_text())
-    (written.folder / "solution.py").write_text("my code")
+        start(one)
+    written.solution.write_text("my code")
     (written.folder / "cases.json").write_text("my cases")
     progress.mark_solved("two-sum")
 
     monkeypatch.setattr("builtins.input", lambda prompt: "")
     assert cli.main(["startover", "--all"]) == 1                            # Enter alone means no
-    assert "1 problem" in capsys.readouterr().out and (written.folder / "solution.py").read_text() == "my code"
+    assert "1 problem" in capsys.readouterr().out and written.solution.read_text() == "my code"
     assert progress.solves() == {"two-sum": 1}
 
     monkeypatch.setattr("builtins.input", lambda prompt: "y")
     assert cli.main(["startover", "--all"]) == 0
-    assert (written.folder / "solution.py").read_text() == written.stub.read_text()
+    assert written.solution.read_text() == written.stub.read_text()
     assert (written.folder / "cases.json").read_text() == "my cases" and progress.solves() == {}
 
     monkeypatch.setattr("builtins.input", lambda prompt: pytest.fail("nothing to erase, nothing to ask"))
@@ -178,14 +177,14 @@ def test_reset_all_empties_every_solution_and_keeps_the_solves(tmp_path, monkeyp
     one, two, untouched = find("two-sum"), find("3sum"), find("reorder-list")
     for each in (one, two, untouched):
         each.folder.mkdir()
-        (each.folder / "solution.py").write_text(each.stub.read_text())
-    (one.folder / "solution.py").write_text("mine"); (two.folder / "solution.py").write_text("mine too")
+        start(each)
+    one.solution.write_text("mine"); two.solution.write_text("mine too")
     progress.mark_solved("two-sum", "abc")
     monkeypatch.setattr("builtins.input", lambda prompt: "y")
     assert cli.main(["reset", "--all"]) == 0
     said = capsys.readouterr().out
     assert "2 problems" in said and "Two Sum" in said and "Reorder List" not in said
-    assert all((p.folder / "solution.py").read_text() == p.stub.read_text() for p in (one, two, untouched))
+    assert all(p.solution.read_text() == p.stub.read_text() for p in (one, two, untouched))
     assert progress.solves() == {"two-sum": 1}
     monkeypatch.setattr("builtins.input", lambda prompt: pytest.fail("nothing to erase, nothing to ask"))
     assert cli.main(["reset", "--all"]) == 0 and "Nothing to reset" in capsys.readouterr().out
@@ -206,35 +205,6 @@ def test_a_command_run_without_what_it_needs_says_what_it_takes(command, capsys)
     assert "usage: leet check <problem>" in said and "--all" not in said and "LeetCode slug" in said
 
 
-def test_update_brings_new_problems_and_leaves_what_you_wrote_alone(tmp_path, monkeypatch, capsys):
-    from leetkit import cli
-    origin, clone = tmp_path / "origin", tmp_path / "clone"
-    (origin / "problems" / "001_two_sum").mkdir(parents=True)
-    (origin / ".gitignore").write_text("problems/*/solution.py\n")
-    (origin / "problems" / "001_two_sum" / "cases.json").write_text('{\n  "cases": [\n    1\n  ]\n}\n')
-    _git(origin, "init", "-q", "-b", "main"); _git(origin, "add", "-A"); _git(origin, "commit", "-qm", "one")
-    subprocess.run(["git", "clone", "-q", str(origin), str(clone)], check=True)
-
-    (clone / "problems" / "001_two_sum" / "solution.py").write_text("my code")                       # not in git at all
-    (clone / "problems" / "001_two_sum" / "cases.json").write_text('{\n  "cases": [\n    1,\n    "mine"\n  ]\n}\n')
-    (origin / "problems" / "003_merge_two_sorted_lists").mkdir()
-    (origin / "problems" / "003_merge_two_sorted_lists" / "cases.json").write_text("{}")
-    _git(origin, "add", "-A"); _git(origin, "commit", "-qm", "two")
-
-    monkeypatch.setattr(cli, "ROOT", clone)
-    monkeypatch.setattr("leetkit.catalog.PROBLEMS_DIR", clone / "problems")
-    again = []
-    monkeypatch.setattr(cli, "_setup_again", lambda: again.append(True) or 0)
-    assert cli.main(["update"]) == 0
-    said = capsys.readouterr().out
-    assert "Updated  0.0.1 → 0.0.2" in said and "· two" in said and "· Merge Two Sorted Lists     leet read merge-two-sorted-lists" in said or "· 003_merge_two_sorted_lists" in said and again == [True]
-    assert (clone / "problems" / "003_merge_two_sorted_lists" / "cases.json").exists()
-    assert (clone / "problems" / "001_two_sum" / "solution.py").read_text() == "my code"
-    assert '"mine"' in (clone / "problems" / "001_two_sum" / "cases.json").read_text()
-
-    assert cli.main(["update"]) == 0 and "Already up to date" in capsys.readouterr().out and again == [True]
-
-
 def test_the_colour_extension_packs_into_something_vs_code_can_install(tmp_path):
     import zipfile
     from leetkit.colours import pack
@@ -248,8 +218,9 @@ def test_startover_on_one_problem_forgets_its_solves_too_and_reset_does_not(tmp_
     monkeypatch.setattr(scaffolding, "fetch", lambda slug: QUESTION)
     monkeypatch.setattr("leetkit.catalog.PROBLEMS_DIR", tmp_path)
     monkeypatch.setattr("leetkit.catalog.STUBS_DIR", tmp_path / "stubs")
-    monkeypatch.setattr("leetkit.cli.ROOT", tmp_path)
-    solution = scaffolding.scaffold(find("two-sum")) / "solution.py"
+    scaffolding.scaffold(find("two-sum"))
+    start(find("two-sum"))
+    solution = find("two-sum").solution
     progress.mark_solved("two-sum", "abc"); progress.mark_solved("3sum", "abc")
 
     solution.write_text("mine")
@@ -263,7 +234,3 @@ def test_startover_on_one_problem_forgets_its_solves_too_and_reset_does_not(tmp_
     assert progress.solves() == {"3sum": 1} and solution.read_text() != "mine"         # only this problem is forgotten
     monkeypatch.setattr("builtins.input", lambda prompt: pytest.fail("nothing to erase, nothing to ask"))
     assert cli.main(["startover", "two-sum"]) == 0 and "already" in capsys.readouterr().out
-
-
-def assert_(text, part):
-    assert part in text, text

@@ -2,7 +2,7 @@
 
 That panel cannot show a terminal's colours; it is coloured by a grammar, like a source file. The grammar
 lives in vscode/verdict-colours, a VS Code extension with no code in it. This packs it and hands it to VS Code.
-The colours themselves are in .vscode/settings.json, under editor.tokenColorCustomizations.
+The colours themselves are in vscode/workspace/settings.json, under editor.tokenColorCustomizations.
 """
 
 from __future__ import annotations
@@ -14,9 +14,9 @@ import tempfile
 import zipfile
 from pathlib import Path
 
-from .catalog import ROOT
+from .paths import VSCODE_DIR
 
-SOURCE = ROOT / "vscode" / "verdict-colours"
+SOURCE = VSCODE_DIR / "verdict-colours"
 
 _CONTENT_TYPES = """<?xml version="1.0" encoding="utf-8"?>
 <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">

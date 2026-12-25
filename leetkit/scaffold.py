@@ -1,4 +1,4 @@
-"""Creates a problem's folder: the statement, a stub to write in, and the example cases.
+"""Creates a problem's folder: the statement and the example cases; and the stub its solution starts from.
 
 Everything comes from LeetCode's public API. Nothing here ever writes a solution.
 """
@@ -35,18 +35,16 @@ def fetch(slug: str) -> dict:
 
 
 def scaffold(problem: Problem) -> Path:
-    """Writes what the folder does not have yet. What is there, written by hand, is never overwritten: a solution,
+    """Writes what the folder does not have yet. What is there, written by hand, is never overwritten: the
     cases, and the README, whose statement gets reworded so that it is this repo's own."""
     folder = problem.folder
     question = fetch(problem.slug)
     meta = json.loads(question.get("metaData") or "{}")
     folder.mkdir(parents=True, exist_ok=True)
 
-    stub = _stub(problem, question, meta)
     problem.stub.parent.mkdir(parents=True, exist_ok=True)
-    problem.stub.write_text(stub)                               # what `leet reset` puts back
+    problem.stub.write_text(_stub(problem, question, meta))     # what a solution starts as, and `leet reset` puts back
     for name, content in (("README.md", _readme(problem, question)),
-                          ("solution.py", stub),
                           ("cases.json", format_cases(_cases(question, meta)))):
         if content and not (folder / name).exists():
             (folder / name).write_text(content)

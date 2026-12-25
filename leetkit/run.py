@@ -7,13 +7,17 @@ This is what pressing ▶ on a solution.py shows, and what `leet check` prints.
 from __future__ import annotations
 
 import contextlib
+import hashlib
 import io
 import sys
 import time
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Optional
 
+from .catalog import Problem
 from .judge import NotStarted, WrongAnswer, describe, load_solution, load_spec, run_case
+from .progress import mark_solved
 
 
 @dataclass
@@ -32,9 +36,9 @@ class Result:
         return self.verdict == "Accepted"
 
 
-def judge_folder(folder: Path) -> Result:
+def judge_folder(folder: Path, solution: Optional[Path] = None) -> Result:
     """Runs the cases in order and stops at the first that does not pass, as LeetCode does."""
-    spec = load_spec(folder)
+    spec = load_spec(folder, solution)
     cases = spec.cases
     result = Result("Accepted", total=len(cases))
     started = time.perf_counter()
@@ -52,7 +56,7 @@ def judge_folder(folder: Path) -> Result:
             result.stdout, result.stdout_case = printed.getvalue(), case.name
             break
         except Exception as crash:                         # your code raised: say what, and where in your file
-            where = _line_in(crash, folder)
+            where = _line_in(crash, spec.solution)
             error = f"  {type(crash).__name__}: {crash}" + (f"     line {where}" if where else "")
             result.verdict, result.case = "Runtime Error", case.name
             result.details = error + "\n" + describe(spec, case, input_label="Last input")
@@ -65,10 +69,10 @@ def judge_folder(folder: Path) -> Result:
     return result
 
 
-def _line_in(crash: Exception, folder: Path):
+def _line_in(crash: Exception, solution: Path):
     trace, line = crash.__traceback__, None
     while trace is not None:
-        if Path(trace.tb_frame.f_code.co_filename).parent == folder:
+        if Path(trace.tb_frame.f_code.co_filename) == solution:
             line = trace.tb_lineno
         trace = trace.tb_next
     return line
@@ -110,32 +114,10 @@ def _stdout_block(text: str, most: int = 30) -> list[str]:
     return [f"  {'Stdout' if index == 0 else '':<12}{_paint(row, '36')}" for index, row in enumerate(rows)]
 
 
-def title_of(folder: Path) -> str:
-    from .catalog import find
-    try:
-        return find(folder.name).title
-    except LookupError:
-        return folder.name
-
-
-def judge_and_report(folder: Path) -> Result:
-    result = judge_folder(folder)
-    print(report(title_of(folder), result))
-    if result.accepted:
-        _note_solved(folder)
+def judge_and_report(problem: Problem) -> Result:
+    result = judge_folder(problem.folder, problem.solution)
+    print(report(problem.title, result))
+    if result.accepted:                                     # for `leet list`
+        code = hashlib.sha1(problem.solution.read_bytes()).hexdigest()
+        mark_solved(problem.slug, code)
     return result
-
-
-def _note_solved(folder: Path) -> None:
-    """For `leet list`. Only a problem of this repo counts, not a copy of its folder somewhere else."""
-    from . import catalog
-    from .progress import mark_solved
-    if folder.resolve().parent != catalog.PROBLEMS_DIR.resolve():
-        return
-    try:
-        import hashlib
-        code = hashlib.sha1((folder / "solution.py").read_bytes()).hexdigest()
-        mark_solved(catalog.find(folder.name).slug, code)
-    except LookupError:
-        pass
-

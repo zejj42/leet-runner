@@ -8,9 +8,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Optional
 
-ROOT = Path(__file__).resolve().parent.parent
-PROBLEMS_DIR = ROOT / "problems"
-STUBS_DIR = ROOT / "leetkit" / "stubs"          # each solution.py as it was before anyone wrote in it
+from .paths import PROBLEMS_DIR, ROOT, STUBS_DIR, WORKSPACE
 
 
 @dataclass(frozen=True)
@@ -36,12 +34,24 @@ class Problem:
         return PROBLEMS_DIR / f"{self.label}_{self.slug.replace('-', '_')}"
 
     @property
+    def solution(self) -> Path:
+        """Yours, in the workspace. It is there once the problem has been started."""
+        return WORKSPACE / self.folder.name / "solution.py"
+
+    @property
     def stub(self) -> Path:
         return STUBS_DIR / f"{self.folder.name}.py"
 
     @property
     def url(self) -> str:
         return f"https://leetcode.com/problems/{self.slug}/" if self.leetcode_id is not None or self.number is not None else ""
+
+
+def start(problem: Problem) -> None:
+    """Puts the empty stub in the workspace, unless you already have a solution there."""
+    if not problem.solution.exists() and problem.stub.exists():
+        problem.solution.parent.mkdir(parents=True, exist_ok=True)
+        problem.solution.write_text(problem.stub.read_text())
 
 
 def all_problems() -> list[Problem]:

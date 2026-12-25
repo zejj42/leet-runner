@@ -4,19 +4,34 @@ A local judge for LeetCode problems, driven from the command line. Python 3.10+,
 
 ## Install
 
+    brew install zejj42/tap/leet-runner
+
+Or from source:
+
     git clone https://github.com/zejj42/leet-runner.git
     cd leet-runner
     ./leet setup
 
-`setup` creates `.venv` (no pip, nothing downloaded) and links `leet` into `~/.local/bin`. After it, `leet` runs
-from any directory. If `~/.local/bin` is not on your `PATH` yet, log in again or add it.
+`setup` links `leet` into `~/.local/bin` and gets VS Code ready. Nothing is downloaded.
+
+## Your files
+
+Solutions, progress and the journal are kept in `~/leet`, apart from the program: updating or uninstalling never
+touches them. Set `LEET_HOME` to keep them somewhere else.
+
+    ~/leet/
+      001_two_sum/
+        solution.py     your code, created the first time you use the problem
+        cases.json      optional: cases of your own, {"cases": [...]}, judged after the problem's
+      progress.json     your solves
+      journal.jsonl     every command you ran
 
 ## Usage
 
     leet list               every problem in the repo: its solves as 正 growing a stroke per solve (一 丅 下 止 正), difficulty, category, "extra" if outside the 169 with less (space: next page, q: quit)
     leet read <problem>     show the problem's statement
     leet code <problem>     edit the problem's solution.py in Neovim (vim if nvim is not installed)
-    leet check <problem>     judge problems/<problem>/solution.py
+    leet check <problem>     judge your solution.py
     leet reset <problem>    restore that problem's solution.py to its empty stub; its solves stay
     leet reset --all        the same for every problem
     leet startover <problem>   restore its solution.py and forget its solves
@@ -25,9 +40,9 @@ from any directory. If `~/.local/bin` is not on your `PATH` yet, log in again or
 `reset` and `startover` say what they are about to erase and ask before doing it. A command run without what it
 needs prints what it takes.
     leet open <problem>     open the statement and solution.py in VS Code (needs a desktop session)
-    leet setup              create or repair .venv, the leet link and the VS Code extension
-    leet update             git pull the newest problems and kit, then setup again; lists what changed
-    leet --version          major.minor from pyproject.toml, then the commit count
+    leet setup              get VS Code ready to judge; from source, link the leet command too
+    leet update             from source: git pull, setup again, list what changed. With Homebrew: brew upgrade leet-runner
+    leet --version          the release; from source, the commit too
 
 `<problem>` is any of:
 
@@ -68,12 +83,12 @@ failing one, or, when everything passed, the first.
 
 Exit codes: `0` Accepted or Not started, `1` any other verdict, `2` unknown problem or bad usage.
 
-Solves are kept in `progress.json` (git-ignored). `leet list` writes 正 a stroke per solve: 一, 丅, 下, 止, then 正, which stays. An
+Solves are kept in `progress.json`. `leet list` writes 正 a stroke per solve: 一, 丅, 下, 止, then 正, which stays. An
 Accepted counts as a new solve when it is the first, the first since `leet reset`, or the first on a new day with
 different code; checking the same solution again adds nothing. On the Linux text console, which has no Chinese
 characters, the number of solves is shown instead; `LEET_TALLY=plain` or `LEET_TALLY=cjk` forces either.
 
-Every invocation is appended to `journal.jsonl` (git-ignored), one JSON object per line:
+Every invocation is appended to `journal.jsonl`, one JSON object per line:
 
     {"at": "2026-09-21T17:30:59", "command": "check", "args": ["two-sum"], "exit": 0, "problem": "two-sum", "verdict": "Accepted", "passed": 15, "total": 15, "ms": 3}
 
@@ -81,7 +96,6 @@ Every invocation is appended to `journal.jsonl` (git-ignored), one JSON object p
 
     problems/001_two_sum/
       README.md       statement
-      solution.py     your code; not tracked by git, created from leetkit/stubs/
       cases.json      test cases
       large_*.json.gz data of cases too big to keep inline
       random.json.gz  a batch of small random inputs, answers from a reference solution kept outside the repo, gzipped
@@ -121,19 +135,24 @@ VS Code, optional. The workspace recommends the Python and Code Runner extension
 
 - ▶ on a `solution.py` judges it; the verdict appears, coloured, in the Output panel.
 - F5 judges it under the debugger.
-- ⇧⌘V previews a statement, styled by `.vscode/markdown.css`.
+- ⇧⌘V previews a statement, styled by `vscode/workspace/markdown.css`.
 
-▶ works because `setup` writes a `.pth` file into `.venv`: when that Python runs a `solution.py` that has a
-`cases.json` beside it, `leetkit/autorun.py` judges it on exit. Verdict colours come from
-`vscode/verdict-colours`, a grammar-only extension that `setup` installs.
+`leet open` prepares `~/leet` for VS Code the first time. ▶ works through a `.pth` file in `~/leet/.venv`: when that
+Python runs the `solution.py` of a problem, `leetkit/autorun.py` judges it on exit. Verdict colours come from
+`vscode/verdict-colours`, a grammar-only extension installed along with it.
 
 ## Layout
 
     leet                 launcher (bash)
     problems.json        the problem list
     problems/            one folder per problem
+    vscode/              the settings and the colour extension given to VS Code
     leetkit/
       cli.py             the leet commands
+      paths.py           where the kit is, and where your files are
+      update.py          leet update
+      migrate.py         moves work from before 1.0 into the workspace
+      vscode.py          prepares the workspace for VS Code
       judge.py           runs one case
       run.py             judges a folder, formats the verdict
       catalog.py         problem lookup
@@ -148,3 +167,9 @@ VS Code, optional. The workspace recommends the Python and Code Runner extension
       statement.py       LeetCode HTML to Markdown
       stubs/             the empty solution.py of every problem, used by leet reset
     tests/               kit tests, one file per part of the kit: python3 -m pytest (pytest is their only dependency)
+
+## Releasing
+
+1. Set `version` in `pyproject.toml`, commit, and tag that commit `v<version>`. Push both.
+2. In [homebrew-tap](https://github.com/zejj42/homebrew-tap), point `Formula/leet-runner.rb` at the new tag and its
+   checksum: `curl -sL https://github.com/zejj42/leet-runner/archive/refs/tags/v<version>.tar.gz | shasum -a 256`

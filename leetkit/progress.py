@@ -6,7 +6,7 @@
 is the first one ever, the first one since `leet reset`, or the first one on a new day with different code. Checking
 the same solution again never adds a stroke.
 
-Like journal.jsonl the file is yours, not the repo's: git ignores it. (Before strokes it held one date per problem,
+Like journal.jsonl the file is yours, and kept in the workspace. (Before strokes it held one date per problem,
 "two-sum": "2026-09-21"; that reads as a single solve.)
 """
 
@@ -15,9 +15,9 @@ from __future__ import annotations
 import json
 from datetime import date
 
-from .catalog import ROOT
+from .paths import WORKSPACE
 
-PATH = ROOT / "progress.json"
+PATH = WORKSPACE / "progress.json"
 
 
 def _read() -> dict[str, dict]:
@@ -31,6 +31,7 @@ def _read() -> dict[str, dict]:
 
 def _write(entries: dict[str, dict]) -> None:
     try:
+        PATH.parent.mkdir(parents=True, exist_ok=True)
         PATH.write_text(json.dumps(entries, indent=2, sort_keys=True) + "\n")
     except OSError:
         pass

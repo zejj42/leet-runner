@@ -7,6 +7,7 @@ import sys
 import textwrap
 from pathlib import Path
 
+from leetkit.catalog import Problem, find
 from leetkit.judge import load_spec, run_case
 
 
@@ -35,15 +36,25 @@ QUESTION = {"questionFrontendId": "1", "title": "Two Sum", "difficulty": "Easy",
             "codeSnippets": [{"langSlug": "python3", "code": "class Solution:\n    def twoSum(self, nums: list[int], target: int) -> list[int]:\n        "}]}
 
 
-def _run_as_script(folder: Path, extra_env: dict | None = None) -> subprocess.CompletedProcess:
-    """Runs solution.py the way ▶ does, with the hook installed by hand instead of by the .pth file.
+def workspace_problem(slug: str, solution: str, spec: dict) -> Problem:
+    """A problem of the list with these cases, and this solution in the workspace. Needs PROBLEMS_DIR patched."""
+    problem = find(slug)
+    for file in (problem.folder / "cases.json", problem.solution):
+        file.parent.mkdir(parents=True, exist_ok=True)
+    (problem.folder / "cases.json").write_text(json.dumps(spec))
+    problem.solution.write_text(textwrap.dedent(solution))
+    return problem
+
+
+def run_as_script(file: Path) -> subprocess.CompletedProcess:
+    """Runs a file the way ▶ does, with the hook installed by hand instead of by the .pth file.
     (The environment's own .pth has already run by then, for "-c", so its once-only guard is reset first.)"""
     root = Path(__file__).resolve().parent.parent
     starter = ("import sys, runpy; sys.argv = [sys.argv[1]]; import leetkit.autorun as a; a._installed = False; a.install(); "
                "runpy.run_path(sys.argv[0], run_name='__main__')")
-    return subprocess.run([sys.executable, "-c", starter, str(folder / "solution.py")], capture_output=True, text=True,
-                          env={**os.environ, "PYTHONPATH": str(root), **(extra_env or {})})
+    return subprocess.run([sys.executable, "-c", starter, str(file)], capture_output=True, text=True,
+                          env={**os.environ, "PYTHONPATH": str(root)})
 
 
-def _git(folder, *command):
+def git(folder, *command):
     subprocess.run(["git", "-C", str(folder), "-c", "user.name=t", "-c", "user.email=t@t", *command], check=True, capture_output=True)

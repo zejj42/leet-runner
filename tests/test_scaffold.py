@@ -44,24 +44,22 @@ def test_scaffolding_never_overwrites_what_you_may_have_written(tmp_path, monkey
     monkeypatch.setattr("leetkit.catalog.STUBS_DIR", tmp_path / "stubs")
     two_sum = find("1")
     folder = scaffolding.scaffold(two_sum)
-    assert two_sum.stub.read_text() == (folder / "solution.py").read_text()            # kept for `leet reset`
+    assert not (folder / "solution.py").exists()                                       # yours is made in the workspace
 
-    solution = (folder / "solution.py").read_text()
+    solution = two_sum.stub.read_text()
     assert "__main__" not in solution and "raise NotImplementedError" in solution      # the hand-run block lives elsewhere
     assert not (folder / "scratch.py").exists()
     assert json.loads((folder / "cases.json").read_text())["cases"][0]["expected"] == [0, 1]
     readme = (folder / "README.md").read_text()
     assert 'class="badge easy"' in readme and "Hint" not in readme and "Follow" not in readme
 
-    (folder / "solution.py").write_text("mine")
     (folder / "cases.json").write_text('{"mine": true}')
     (folder / "README.md").write_text("reworded")
     (folder / "large_input.json").write_text("mine as well")
     two_sum.stub.write_text("stale")
     scaffolding.scaffold(two_sum)                                                       # a second time: fills in, never replaces
-    assert (folder / "solution.py").read_text() == "mine"
     assert (folder / "cases.json").read_text() == '{"mine": true}'
     assert (folder / "README.md").read_text() == "reworded"
     assert (folder / "large_input.json").read_text() == "mine as well"
     assert "raise NotImplementedError" in two_sum.stub.read_text()                      # only what comes from the kit is refreshed
-    assert sorted(path.name for path in folder.iterdir()) == ["README.md", "cases.json", "large_input.json", "solution.py"]
+    assert sorted(path.name for path in folder.iterdir()) == ["README.md", "cases.json", "large_input.json"]
