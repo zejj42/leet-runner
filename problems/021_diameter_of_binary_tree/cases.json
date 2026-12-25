@@ -1,0 +1,27 @@
+{
+  "function": "diameterOfBinaryTree",
+  "params": [
+    {"name": "root", "type": "TreeNode"}
+  ],
+  "returns": "integer",
+  "compare": "exact",
+  "cases": [
+    {"name": "example 1", "args": [[1, 2, 3, 4, 5]], "expected": 3},
+    {"name": "example 2", "args": [[1, 2]], "expected": 1},
+    {"name": "one node", "args": [[1]], "expected": 0},
+    {"name": "right child only", "args": [[1, null, 2]], "expected": 1},
+    {"name": "root with two children", "args": [[1, 2, 3]], "expected": 2},
+    {"name": "a line to the left", "args": [[1, 2, null, 3, null, 4, null, 5]], "expected": 4},
+    {"name": "a line to the right", "args": [[1, null, 2, null, 3, null, 4, null, 5]], "expected": 4},
+    {"name": "full tree of seven", "args": [[1, 2, 3, 4, 5, 6, 7]], "expected": 4},
+    {"name": "longest path stays in the left part", "args": [[1, 2, 3, 4, 5, null, null, 6, null, null, 7, 8, null, null, 9]], "expected": 6},
+    {"name": "longest path stays in the right part", "args": [[1, 2, 3, null, null, 4, 5, 6, null, null, 7, 8, null, null, 9]], "expected": 6},
+    {"name": "one side much deeper", "args": [[1, 2, 3, 4, null, null, null, 5, null, 6]], "expected": 5},
+    {"name": "all the same value", "args": [[-100, -100, -100, -100]], "expected": 3},
+    {"name": "zigzag", "args": [[1, 2, null, null, 3, 4]], "expected": 3},
+    {"name": "two nodes after larger trees", "args": [[2, 1]], "expected": 1},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true},
+    {"name": "10000 nodes in one line", "file": "large_input.json.gz", "large": true},
+    {"name": "10000 nodes, full level by level", "file": "large_input_2.json.gz", "large": true}
+  ]
+}

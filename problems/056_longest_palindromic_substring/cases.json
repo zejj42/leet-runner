@@ -1,0 +1,28 @@
+{
+  "function": "longestPalindrome",
+  "params": [
+    {"name": "s", "type": "string"}
+  ],
+  "returns": "string",
+  "compare": "exact",
+  "cases": [
+    {"name": "example 1", "args": ["babad"], "expected": "bab"},
+    {"name": "example 2", "args": ["cbbd"], "expected": "bb"},
+    {"name": "one character", "args": ["a"], "expected": "a"},
+    {"name": "two different characters", "args": ["ab"], "expected": "a"},
+    {"name": "two equal characters", "args": ["aa"], "expected": "aa"},
+    {"name": "the whole string, odd length", "args": ["racecar"], "expected": "racecar"},
+    {"name": "the whole string, even length", "args": ["abccba"], "expected": "abccba"},
+    {"name": "longest at the start", "args": ["abbaxyz"], "expected": "abba"},
+    {"name": "longest at the end", "args": ["xyzlevel"], "expected": "level"},
+    {"name": "all different", "args": ["abcde"], "expected": "a"},
+    {"name": "one character repeated", "args": ["aaaaaaa"], "expected": "aaaaaaa"},
+    {"name": "even length in the middle", "args": ["xyabbacd"], "expected": "abba"},
+    {"name": "a reversed part that is apart", "args": ["abcxyzcba"], "expected": "a"},
+    {"name": "capitals differ from small", "args": ["AbaBab"], "expected": "baBab"},
+    {"name": "digits", "args": ["9012321098"], "expected": "901232109"},
+    {"name": "a short one before a long one", "args": ["aaqxyzzyx"], "expected": "xyzzyx"},
+    {"name": "overlapping ones", "args": ["abababa1221"], "expected": "abababa"},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true}
+  ]
+}

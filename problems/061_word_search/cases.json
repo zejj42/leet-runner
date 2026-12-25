@@ -1,0 +1,29 @@
+{
+  "function": "exist",
+  "params": [
+    {"name": "board", "type": "character[][]"},
+    {"name": "word", "type": "string"}
+  ],
+  "returns": "boolean",
+  "compare": "exact",
+  "cases": [
+    {"name": "example 1", "args": [[["A", "B", "C", "E"], ["S", "F", "C", "S"], ["A", "D", "E", "E"]], "ABCCED"], "expected": true},
+    {"name": "example 2", "args": [[["A", "B", "C", "E"], ["S", "F", "C", "S"], ["A", "D", "E", "E"]], "SEE"], "expected": true},
+    {"name": "example 3", "args": [[["A", "B", "C", "E"], ["S", "F", "C", "S"], ["A", "D", "E", "E"]], "ABCB"], "expected": false},
+    {"name": "one cell, the same letter", "args": [[["a"]], "a"], "expected": true},
+    {"name": "one cell, the other case", "args": [[["a"]], "A"], "expected": false},
+    {"name": "word longer than the board", "args": [[["a", "b"]], "aba"], "expected": false},
+    {"name": "one row read backwards", "args": [[["t", "a", "c"]], "cat"], "expected": true},
+    {"name": "one column read upwards", "args": [[["t"], ["a"], ["c"]], "cat"], "expected": true},
+    {"name": "letters only at corners", "args": [[["a", "x"], ["x", "b"]], "ab"], "expected": false},
+    {"name": "uses every cell in a winding path", "args": [[["a", "b", "c"], ["f", "e", "d"], ["g", "h", "i"]], "abcdefghi"], "expected": true},
+    {"name": "the first letter in two places", "args": [[["a", "a", "b"], ["x", "x", "x"]], "aab"], "expected": true},
+    {"name": "a dead end beside the full path", "args": [[["A", "B", "C", "E"], ["S", "F", "E", "S"], ["A", "D", "E", "E"]], "ABCESEEEFS"], "expected": true},
+    {"name": "a branch that rejoins the same cells", "args": [[["C", "A", "A"], ["A", "A", "A"], ["B", "C", "D"]], "AAB"], "expected": true},
+    {"name": "both ends of neighbouring rows", "args": [[["x", "x", "a"], ["b", "x", "x"]], "ab"], "expected": false},
+    {"name": "both ends of one row", "args": [[["a", "x", "b"]], "ab"], "expected": false},
+    {"name": "all one letter, last letter missing", "args": [[["a", "a", "a", "a"], ["a", "a", "a", "a"], ["a", "a", "a", "a"]], "aaaaaaaab"], "expected": false},
+    {"name": "15 letters on a 6 by 6 board", "args": [[["a", "b", "c", "d", "e", "f"], ["l", "k", "j", "i", "h", "g"], ["m", "n", "o", "p", "q", "r"], ["x", "w", "v", "u", "t", "s"], ["y", "z", "A", "B", "C", "D"], ["J", "I", "H", "G", "F", "E"]], "abcdefghijklmno"], "expected": true},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true}
+  ]
+}

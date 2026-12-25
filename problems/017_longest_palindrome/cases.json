@@ -1,0 +1,25 @@
+{
+  "function": "longestPalindrome",
+  "params": [
+    {"name": "s", "type": "string"}
+  ],
+  "returns": "integer",
+  "compare": "exact",
+  "cases": [
+    {"name": "example 1", "args": ["abccccdd"], "expected": 7},
+    {"name": "example 2", "args": ["a"], "expected": 1},
+    {"name": "two equal letters", "args": ["bb"], "expected": 2},
+    {"name": "two different letters", "args": ["ab"], "expected": 1},
+    {"name": "capital and small of one letter", "args": ["Aa"], "expected": 1},
+    {"name": "all different", "args": ["abcdef"], "expected": 1},
+    {"name": "one letter three times", "args": ["aaa"], "expected": 3},
+    {"name": "several odd counts", "args": ["aaabbbccc"], "expected": 7},
+    {"name": "all counts even", "args": ["aabbccdd"], "expected": 8},
+    {"name": "odd counts above one only", "args": ["aaaaabbb"], "expected": 7},
+    {"name": "pairs far apart", "args": ["xyzzyxq"], "expected": 7},
+    {"name": "both cases in pairs", "args": ["AaBbAaBb"], "expected": 8},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true},
+    {"name": "2000 mixed letters", "file": "large_input.json.gz", "large": true},
+    {"name": "one letter 150 times", "args": ["ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ"], "expected": 150}
+  ]
+}

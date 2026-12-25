@@ -1,0 +1,22 @@
+{
+  "function": "climbStairs",
+  "params": [
+    {"name": "n", "type": "integer"}
+  ],
+  "returns": "integer",
+  "compare": "exact",
+  "cases": [
+    {"name": "example 1", "args": [2], "expected": 2},
+    {"name": "example 2", "args": [3], "expected": 3},
+    {"name": "one step", "args": [1], "expected": 1},
+    {"name": "four steps", "args": [4], "expected": 5},
+    {"name": "five steps", "args": [5], "expected": 8},
+    {"name": "six steps", "args": [6], "expected": 13},
+    {"name": "ten steps", "args": [10], "expected": 89},
+    {"name": "twenty steps", "args": [20], "expected": 10946},
+    {"name": "thirty-one steps", "args": [31], "expected": 2178309},
+    {"name": "one below the most steps", "args": [44], "expected": 1134903170},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true},
+    {"name": "the most steps", "file": "large_input.json.gz", "large": true}
+  ]
+}

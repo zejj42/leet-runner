@@ -1,0 +1,28 @@
+{
+  "function": "leastInterval",
+  "params": [
+    {"name": "tasks", "type": "character[]"},
+    {"name": "n", "type": "integer"}
+  ],
+  "returns": "integer",
+  "compare": "exact",
+  "cases": [
+    {"name": "example 1", "args": [["A", "A", "A", "B", "B", "B"], 2], "expected": 8},
+    {"name": "example 2", "args": [["A", "C", "A", "B", "D", "B"], 1], "expected": 6},
+    {"name": "example 3", "args": [["A", "A", "A", "B", "B", "B"], 3], "expected": 10},
+    {"name": "one job", "args": [["A"], 0], "expected": 1},
+    {"name": "one job, longest gap", "args": [["Q"], 100], "expected": 1},
+    {"name": "no gap needed", "args": [["A", "A", "A", "B", "B", "C"], 0], "expected": 6},
+    {"name": "all different letters", "args": [["A", "B", "C", "D", "E", "F"], 3], "expected": 6},
+    {"name": "one letter only", "args": [["A", "A", "A", "A"], 2], "expected": 10},
+    {"name": "two of a letter, longest gap", "args": [["Z", "Z"], 100], "expected": 102},
+    {"name": "three letters tied for most", "args": [["A", "A", "A", "B", "B", "B", "C", "C", "C"], 2], "expected": 9},
+    {"name": "more letters than the gap needs", "args": [["A", "A", "A", "B", "B", "B", "C", "C", "C", "D", "D", "D"], 2], "expected": 12},
+    {"name": "one common letter, many others", "args": [["A", "A", "A", "A", "B", "C", "D", "E", "F", "G"], 2], "expected": 10},
+    {"name": "common letter listed last", "args": [["B", "C", "D", "A", "A", "A"], 3], "expected": 9},
+    {"name": "two common letters, few others", "args": [["A", "A", "A", "A", "B", "B", "B", "B", "C", "D"], 3], "expected": 14},
+    {"name": "common letters fill every gap", "args": [["A", "A", "A", "B", "B", "B", "C", "C", "D", "D", "E", "E"], 2], "expected": 12},
+    {"name": "every letter once", "args": [["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"], 100], "expected": 26},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true}
+  ]
+}

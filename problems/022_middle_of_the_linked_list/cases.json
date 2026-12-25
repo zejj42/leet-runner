@@ -1,0 +1,23 @@
+{
+  "function": "middleNode",
+  "params": [
+    {"name": "head", "type": "ListNode"}
+  ],
+  "returns": "ListNode",
+  "compare": "exact",
+  "cases": [
+    {"name": "example 1", "args": [[1, 2, 3, 4, 5]], "expected": [3, 4, 5]},
+    {"name": "example 2", "args": [[1, 2, 3, 4, 5, 6]], "expected": [4, 5, 6]},
+    {"name": "a single node", "args": [[1]], "expected": [1]},
+    {"name": "two nodes", "args": [[1, 2]], "expected": [2]},
+    {"name": "three nodes", "args": [[1, 2, 3]], "expected": [2, 3]},
+    {"name": "four nodes", "args": [[1, 2, 3, 4]], "expected": [3, 4]},
+    {"name": "seven unsorted values", "args": [[9, 3, 7, 1, 8, 2, 6]], "expected": [1, 8, 2, 6]},
+    {"name": "all values equal, even length", "args": [[5, 5, 5, 5, 5, 5]], "expected": [5, 5, 5]},
+    {"name": "middle value also appears first", "args": [[2, 1, 2, 3, 4]], "expected": [2, 3, 4]},
+    {"name": "the value limits", "args": [[100, 1, 100, 1, 100]], "expected": [100, 1, 100]},
+    {"name": "descending, eight nodes", "args": [[8, 7, 6, 5, 4, 3, 2, 1]], "expected": [4, 3, 2, 1]},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true},
+    {"name": "100 nodes", "file": "large_input.json.gz", "large": true}
+  ]
+}

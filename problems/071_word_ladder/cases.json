@@ -1,0 +1,28 @@
+{
+  "function": "ladderLength",
+  "params": [
+    {"name": "beginWord", "type": "string"},
+    {"name": "endWord", "type": "string"},
+    {"name": "wordList", "type": "list<string>"}
+  ],
+  "returns": "integer",
+  "compare": "exact",
+  "cases": [
+    {"name": "example 1", "args": ["hit", "cog", ["hot", "dot", "dog", "lot", "log", "cog"]], "expected": 5},
+    {"name": "example 2", "args": ["hit", "cog", ["hot", "dot", "dog", "lot", "log"]], "expected": 0},
+    {"name": "single letters, one step", "args": ["a", "c", ["a", "b", "c"]], "expected": 2},
+    {"name": "the end word is one step away", "args": ["hot", "dot", ["dot"]], "expected": 2},
+    {"name": "end word missing, one letter from start", "args": ["hot", "dot", ["hat"]], "expected": 0},
+    {"name": "end word listed but unreachable", "args": ["aaa", "ccc", ["aab", "ccc"]], "expected": 0},
+    {"name": "start word in the list", "args": ["hit", "hot", ["hit", "hot"]], "expected": 2},
+    {"name": "a dead end listed first", "args": ["aaa", "ccc", ["baa", "bab", "aac", "acc", "ccc"]], "expected": 4},
+    {"name": "a long way and a short way", "args": ["aaaa", "bbbb", ["aaac", "aacc", "accc", "cccc", "cccb", "ccbb", "cbbb", "bbbb", "baaa", "bbaa", "bbba"]], "expected": 5},
+    {"name": "letters must change back", "args": ["aaa", "abb", ["caa", "cab", "cbb", "abb"]], "expected": 5},
+    {"name": "swapped letters are two steps", "args": ["ab", "ba", ["ba", "bb"]], "expected": 3},
+    {"name": "end word near the end of the list", "args": ["red", "tax", ["ted", "tex", "rex", "tad", "den", "pee", "tax"]], "expected": 4},
+    {"name": "ten letter words", "args": ["aaaaaaaaaa", "aaaaaaaabb", ["aaaaaaaaab", "aaaaaaaabb"]], "expected": 3},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true},
+    {"name": "5000 words forming one long ladder", "file": "large_input.json.gz", "large": true},
+    {"name": "5000 close words and an end word apart from them", "file": "large_input_2.json.gz", "large": true}
+  ]
+}

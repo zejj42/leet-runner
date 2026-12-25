@@ -1,0 +1,38 @@
+{
+  "function": "myAtoi",
+  "params": [
+    {"name": "s", "type": "string"}
+  ],
+  "returns": "integer",
+  "compare": "exact",
+  "cases": [
+    {"name": "example 1", "args": ["42"], "expected": 42},
+    {"name": "example 2", "args": ["   -042"], "expected": -42},
+    {"name": "example 3", "args": ["1337c0d3"], "expected": 1337},
+    {"name": "example 4", "args": ["0-1"], "expected": 0},
+    {"name": "example 5", "args": ["words and 987"], "expected": 0},
+    {"name": "empty", "args": [""], "expected": 0},
+    {"name": "only spaces", "args": ["    "], "expected": 0},
+    {"name": "a sign alone", "args": ["-"], "expected": 0},
+    {"name": "a plus and digits", "args": ["+17"], "expected": 17},
+    {"name": "two signs", "args": ["+-12"], "expected": 0},
+    {"name": "two minus signs", "args": ["--5"], "expected": 0},
+    {"name": "a space after the sign", "args": ["- 42"], "expected": 0},
+    {"name": "spaces after the digits", "args": ["12 34"], "expected": 12},
+    {"name": "a decimal point", "args": ["3.99"], "expected": 3},
+    {"name": "a point first", "args": [".5"], "expected": 0},
+    {"name": "letters before digits", "args": ["abc12"], "expected": 0},
+    {"name": "negative zero", "args": ["-0"], "expected": 0},
+    {"name": "the largest 32-bit value", "args": ["2147483647"], "expected": 2147483647},
+    {"name": "one above the largest", "args": ["2147483648"], "expected": 2147483647},
+    {"name": "the smallest 32-bit value", "args": ["-2147483648"], "expected": -2147483648},
+    {"name": "one below the smallest", "args": ["-2147483649"], "expected": -2147483648},
+    {"name": "very long number", "args": ["9999999999999999999999999999999999999999"], "expected": 2147483647},
+    {"name": "very long negative number", "args": ["-9999999999999999999999999999999999999999"], "expected": -2147483648},
+    {"name": "many leading zeros", "args": ["  -000000000000123"], "expected": -123},
+    {"name": "a sign after spaces and zeros", "args": ["  00+5"], "expected": 0},
+    {"name": "minus after digits", "args": ["5-"], "expected": 5},
+    {"name": "large number then letters", "args": ["91283472332abc"], "expected": 2147483647},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true}
+  ]
+}

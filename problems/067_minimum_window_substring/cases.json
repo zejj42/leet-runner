@@ -1,0 +1,29 @@
+{
+  "function": "minWindow",
+  "params": [
+    {"name": "s", "type": "string"},
+    {"name": "t", "type": "string"}
+  ],
+  "returns": "string",
+  "compare": "exact",
+  "cases": [
+    {"name": "example 1", "args": ["ADOBECODEBANC", "ABC"], "expected": "BANC"},
+    {"name": "example 2", "args": ["a", "a"], "expected": "a"},
+    {"name": "example 3", "args": ["a", "aa"], "expected": ""},
+    {"name": "a single letter that is absent", "args": ["a", "b"], "expected": ""},
+    {"name": "t longer than s", "args": ["ab", "abc"], "expected": ""},
+    {"name": "t has a letter twice", "args": ["abbcaaxc", "aac"], "expected": "caa"},
+    {"name": "the answer is at the start", "args": ["abcxxxxx", "cab"], "expected": "abc"},
+    {"name": "the answer is at the end", "args": ["xxxxxbca", "abc"], "expected": "bca"},
+    {"name": "the whole string is needed", "args": ["axxxb", "ab"], "expected": "axxxb"},
+    {"name": "upper and lower case", "args": ["aAbBab", "AB"], "expected": "AbB"},
+    {"name": "one letter of t is absent", "args": ["aaaabbbb", "abc"], "expected": ""},
+    {"name": "a long stretch first, a short one later", "args": ["axxxxbyyyab", "ab"], "expected": "ab"},
+    {"name": "extra copies inside", "args": ["xaaaaabx", "ab"], "expected": "ab"},
+    {"name": "a repeated letter spread out", "args": ["bbaxxbxab", "abb"], "expected": "bba"},
+    {"name": "letters in another order", "args": ["xxcxbxaxx", "abc"], "expected": "cxbxa"},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true},
+    {"name": "99999 of one letter, then another", "file": "large_input.json.gz", "large": true},
+    {"name": "s of 100000 letters, t of 50000", "file": "large_input_2.json.gz", "large": true}
+  ]
+}

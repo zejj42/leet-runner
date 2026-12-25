@@ -155,5 +155,5 @@ def without_follow_up(markdown: str) -> str:
 
 def example_outputs(html: str) -> list[str]:
     """The text after each "Output:" in the statement's examples, in order."""
-    found = re.findall(r"<strong[^>]*>\s*Output:?\s*</strong>:?\s*(.*?)(?=<strong|</pre>|</p>|\n)", html or "", flags=re.S)
+    found = re.findall(r"<strong[^>]*>\s*Output:?\s*</strong>:?\s*((?:<(?!strong|/pre|/p>)[^>]*>|[^<\n])*)", html or "")
     return [re.sub(r"<[^>]+>", "", item).replace("&quot;", '"').replace("\xa0", " ").strip() for item in found]

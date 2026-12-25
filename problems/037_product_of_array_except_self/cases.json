@@ -1,0 +1,25 @@
+{
+  "function": "productExceptSelf",
+  "params": [
+    {"name": "nums", "type": "integer[]"}
+  ],
+  "returns": "integer[]",
+  "compare": "exact",
+  "cases": [
+    {"name": "example 1", "args": [[1, 2, 3, 4]], "expected": [24, 12, 8, 6]},
+    {"name": "example 2", "args": [[-1, 1, 0, -3, 3]], "expected": [0, 0, 9, 0, 0]},
+    {"name": "two values", "args": [[3, 7]], "expected": [7, 3]},
+    {"name": "two zeros only", "args": [[0, 0]], "expected": [0, 0]},
+    {"name": "one zero at the start", "args": [[0, 2, 3, 4]], "expected": [24, 0, 0, 0]},
+    {"name": "one zero at the end", "args": [[2, 3, 4, 0]], "expected": [0, 0, 0, 24]},
+    {"name": "two zeros apart", "args": [[2, 0, 3, 0, 4]], "expected": [0, 0, 0, 0, 0]},
+    {"name": "all ones", "args": [[1, 1, 1, 1]], "expected": [1, 1, 1, 1]},
+    {"name": "one negative value", "args": [[2, -3, 4]], "expected": [-12, 8, -6]},
+    {"name": "all negative", "args": [[-1, -2, -3, -4]], "expected": [-24, -12, -8, -6]},
+    {"name": "repeated values", "args": [[5, 5, 5]], "expected": [25, 25, 25]},
+    {"name": "the value limits", "args": [[30, -30, 30]], "expected": [-900, 900, -900]},
+    {"name": "a one beside a zero", "args": [[1, 0]], "expected": [0, 1]},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true},
+    {"name": "100000 values, mostly one and minus one", "file": "large_input.json.gz", "large": true}
+  ]
+}

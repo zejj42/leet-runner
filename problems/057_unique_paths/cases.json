@@ -1,0 +1,26 @@
+{
+  "function": "uniquePaths",
+  "params": [
+    {"name": "m", "type": "integer"},
+    {"name": "n", "type": "integer"}
+  ],
+  "returns": "integer",
+  "compare": "exact",
+  "cases": [
+    {"name": "example 1", "args": [3, 7], "expected": 28},
+    {"name": "example 2", "args": [3, 2], "expected": 3},
+    {"name": "a single cell", "args": [1, 1], "expected": 1},
+    {"name": "one row", "args": [1, 100], "expected": 1},
+    {"name": "one column", "args": [100, 1], "expected": 1},
+    {"name": "two by two", "args": [2, 2], "expected": 2},
+    {"name": "two rows, longest", "args": [2, 100], "expected": 100},
+    {"name": "two columns, longest", "args": [100, 2], "expected": 100},
+    {"name": "seven rows, three columns", "args": [7, 3], "expected": 28},
+    {"name": "a square of ten", "args": [10, 10], "expected": 48620},
+    {"name": "a wide grid", "args": [4, 30], "expected": 4960},
+    {"name": "an answer near the limit", "args": [16, 18], "expected": 565722720},
+    {"name": "three rows, longest", "args": [3, 100], "expected": 5050},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true},
+    {"name": "seventeen by eighteen", "file": "large_input.json.gz", "large": true}
+  ]
+}

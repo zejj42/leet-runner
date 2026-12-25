@@ -1,0 +1,30 @@
+{
+  "function": "lowestCommonAncestor",
+  "params": [
+    {"name": "root", "type": "TreeNode"},
+    {"name": "p", "type": "node of root"},
+    {"name": "q", "type": "node of root"}
+  ],
+  "returns": "node of root",
+  "compare": "exact",
+  "cases": [
+    {"name": "example 1", "args": [[3, 5, 1, 6, 2, 0, 8, null, null, 7, 4], 5, 1], "expected": 3},
+    {"name": "example 2", "args": [[3, 5, 1, 6, 2, 0, 8, null, null, 7, 4], 5, 4], "expected": 5},
+    {"name": "example 3", "args": [[1, 2], 1, 2], "expected": 1},
+    {"name": "q given before p", "args": [[8, 3, 9, 14, 1, 20, 2, null, null, 6, 40, null, 5], 9, 3], "expected": 8},
+    {"name": "both on the left", "args": [[8, 3, 9, 14, 1, 20, 2, null, null, 6, 40, null, 5], 14, 40], "expected": 3},
+    {"name": "both on the right", "args": [[8, 3, 9, 14, 1, 20, 2, null, null, 6, 40, null, 5], 20, 2], "expected": 9},
+    {"name": "two leaves, same parent", "args": [[8, 3, 9, 14, 1, 20, 2, null, null, 6, 40, null, 5], 6, 40], "expected": 1},
+    {"name": "p above q, two levels down", "args": [[8, 3, 9, 14, 1, 20, 2, null, null, 6, 40, null, 5], 3, 6], "expected": 3},
+    {"name": "q above p", "args": [[8, 3, 9, 14, 1, 20, 2, null, null, 6, 40, null, 5], 6, 3], "expected": 3},
+    {"name": "different depths", "args": [[8, 3, 9, 14, 1, 20, 2, null, null, 6, 40, null, 5], 14, 6], "expected": 3},
+    {"name": "the smaller value is on the right", "args": [[2, 9, 1], 9, 1], "expected": 2},
+    {"name": "negative values", "args": [[-1, -2, -3, -4], -4, -3], "expected": -1},
+    {"name": "a line to the right", "args": [[4, null, 2, null, 9, null, 7, null, 1], 9, 1], "expected": 9},
+    {"name": "a line to the left", "args": [[4, 2, null, 9, null, 7, null, 1], 1, 2], "expected": 2},
+    {"name": "extreme values", "args": [[0, 1000000000, -1000000000], -1000000000, 1000000000], "expected": 0},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true},
+    {"name": "100000 nodes, balanced", "file": "large_input.json.gz", "large": true},
+    {"name": "5000 nodes in one line", "file": "large_input_2.json.gz", "large": true}
+  ]
+}

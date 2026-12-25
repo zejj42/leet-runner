@@ -1,0 +1,26 @@
+{
+  "function": "maxDepth",
+  "params": [
+    {"name": "root", "type": "TreeNode"}
+  ],
+  "returns": "integer",
+  "compare": "exact",
+  "cases": [
+    {"name": "example 1", "args": [[3, 9, 20, null, null, 15, 7]], "expected": 3},
+    {"name": "example 2", "args": [[1, null, 2]], "expected": 2},
+    {"name": "empty tree", "args": [[]], "expected": 0},
+    {"name": "one node", "args": [[0]], "expected": 1},
+    {"name": "left child only", "args": [[1, 2]], "expected": 2},
+    {"name": "a line to the left", "args": [[1, 2, null, 3, null, 4, null, 5]], "expected": 5},
+    {"name": "a line to the right", "args": [[1, null, 2, null, 3, null, 4, null, 5]], "expected": 5},
+    {"name": "full tree of seven", "args": [[1, 2, 3, 4, 5, 6, 7]], "expected": 3},
+    {"name": "deepest leaf on the left", "args": [[1, 2, 3, 4, null, null, null, 5]], "expected": 4},
+    {"name": "deepest leaf on the right", "args": [[1, 2, 3, null, null, null, 4, null, 5]], "expected": 4},
+    {"name": "zigzag", "args": [[1, 2, null, null, 3, 4]], "expected": 4},
+    {"name": "deepest leaf in the middle", "args": [[1, 2, 3, null, 4, 5, null, 6]], "expected": 4},
+    {"name": "values at the limits", "args": [[-100, 100, -100]], "expected": 2},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true},
+    {"name": "10000 nodes in one line", "file": "large_input.json.gz", "large": true},
+    {"name": "10000 nodes, full level by level", "file": "large_input_2.json.gz", "large": true}
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "function": "levelOrder",
+  "params": [
+    {"name": "root", "type": "TreeNode"}
+  ],
+  "returns": "list<list<integer>>",
+  "compare": "exact",
+  "cases": [
+    {"name": "example 1", "args": [[3, 9, 20, null, null, 15, 7]], "expected": [[3], [9, 20], [15, 7]]},
+    {"name": "example 2", "args": [[1]], "expected": [[1]]},
+    {"name": "example 3", "args": [[]], "expected": []},
+    {"name": "left child only", "args": [[1, 2]], "expected": [[1], [2]]},
+    {"name": "right child only", "args": [[1, null, 2]], "expected": [[1], [2]]},
+    {"name": "a line to the left", "args": [[1, 2, null, 3, null, 4]], "expected": [[1], [2], [3], [4]]},
+    {"name": "a line to the right", "args": [[1, null, 2, null, 3, null, 4]], "expected": [[1], [2], [3], [4]]},
+    {"name": "full tree of seven", "args": [[1, 2, 3, 4, 5, 6, 7]], "expected": [[1], [2, 3], [4, 5, 6, 7]]},
+    {"name": "all the same value", "args": [[5, 5, 5, 5, null, null, 5]], "expected": [[5], [5, 5], [5, 5]]},
+    {"name": "zeros", "args": [[0, 0, 0]], "expected": [[0], [0, 0]]},
+    {"name": "negative values and limits", "args": [[-1000, 1000, -1, null, -5]], "expected": [[-1000], [1000, -1], [-5]]},
+    {"name": "left side deeper", "args": [[1, 2, 3, 4, null, null, null, 5]], "expected": [[1], [2, 3], [4], [5]]},
+    {"name": "grandchildren on both sides", "args": [[1, 2, 3, null, 4, 5]], "expected": [[1], [2, 3], [4, 5]]},
+    {"name": "values falling from left to right", "args": [[9, 8, 7, 6, 5, 4, 3]], "expected": [[9], [8, 7], [6, 5, 4, 3]]},
+    {"name": "values of several digits", "args": [[12, 345, 67, null, -890, 100, -100]], "expected": [[12], [345, 67], [-890, 100, -100]]},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true}
+  ]
+}

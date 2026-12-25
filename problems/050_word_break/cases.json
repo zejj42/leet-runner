@@ -1,0 +1,29 @@
+{
+  "function": "wordBreak",
+  "params": [
+    {"name": "s", "type": "string"},
+    {"name": "wordDict", "type": "list<string>"}
+  ],
+  "returns": "boolean",
+  "compare": "exact",
+  "cases": [
+    {"name": "example 1", "args": ["leetcode", ["leet", "code"]], "expected": true},
+    {"name": "example 2", "args": ["applepenapple", ["apple", "pen"]], "expected": true},
+    {"name": "example 3", "args": ["catsandog", ["cats", "dog", "sand", "and", "cat"]], "expected": false},
+    {"name": "one letter, in the list", "args": ["a", ["a"]], "expected": true},
+    {"name": "one letter, not in the list", "args": ["a", ["b"]], "expected": false},
+    {"name": "the whole string is one word", "args": ["planet", ["planet"]], "expected": true},
+    {"name": "one word repeated", "args": ["gogogo", ["go"]], "expected": true},
+    {"name": "a longer and a shorter first word", "args": ["aaaaaaa", ["aaaa", "aaa"]], "expected": true},
+    {"name": "words that overlap", "args": ["cars", ["car", "ca", "rs"]], "expected": true},
+    {"name": "a longer word starts the same way", "args": ["goalspecial", ["go", "goal", "goals", "special"]], "expected": true},
+    {"name": "a last letter left over", "args": ["catsx", ["cat", "s"]], "expected": false},
+    {"name": "a first letter left over", "args": ["xcats", ["cat", "s"]], "expected": false},
+    {"name": "a word only in the middle", "args": ["abcde", ["bcd"]], "expected": false},
+    {"name": "letters of a word out of order", "args": ["abab", ["ba"]], "expected": false},
+    {"name": "a word longer than the string", "args": ["ab", ["abc"]], "expected": false},
+    {"name": "a word of twenty letters", "args": ["abcdefghijklmnopqrstab", ["abcdefghijklmnopqrst", "ab"]], "expected": true},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true},
+    {"name": "299 letters a and one b", "file": "large_input.json.gz", "large": true}
+  ]
+}

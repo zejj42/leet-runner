@@ -1,0 +1,26 @@
+{
+  "function": "majorityElement",
+  "params": [
+    {"name": "nums", "type": "integer[]"}
+  ],
+  "returns": "integer",
+  "compare": "exact",
+  "cases": [
+    {"name": "example 1", "args": [[3, 2, 3]], "expected": 3},
+    {"name": "example 2", "args": [[2, 2, 1, 1, 1, 2, 2]], "expected": 2},
+    {"name": "a single value", "args": [[7]], "expected": 7},
+    {"name": "two equal values", "args": [[4, 4]], "expected": 4},
+    {"name": "all values equal", "args": [[2, 2, 2, 2, 2]], "expected": 2},
+    {"name": "majority at the start", "args": [[5, 5, 5, 1, 2]], "expected": 5},
+    {"name": "majority at the end", "args": [[1, 2, 5, 5, 5]], "expected": 5},
+    {"name": "majority alternating with others", "args": [[8, 1, 8, 2, 8, 3, 8]], "expected": 8},
+    {"name": "majority by exactly one", "args": [[1, 1, 1, 2, 2]], "expected": 1},
+    {"name": "negative majority", "args": [[-3, 9, -3, 9, -3]], "expected": -3},
+    {"name": "zero as the majority", "args": [[0, 0, 6]], "expected": 0},
+    {"name": "the value limits", "args": [[1000000000, -1000000000, -1000000000]], "expected": -1000000000},
+    {"name": "largest value as majority", "args": [[1000000000, 1000000000, -1000000000]], "expected": 1000000000},
+    {"name": "a long run of another value first", "args": [[3, 3, 3, 4, 4, 4, 4]], "expected": 4},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true},
+    {"name": "50000 values with many different ones first", "file": "large_input.json.gz", "large": true}
+  ]
+}

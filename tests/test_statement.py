@@ -55,3 +55,8 @@ def test_a_statement_is_laid_out_for_the_terminal():
     assert "    L0 → L1" in text and "  • 2 <= nums.length <= 10^4" in text
     assert "*" not in text and "`" not in text and "<" not in text.replace("<=", "")
     assert "\033[1;32mEasy" in render('<span class="badge easy">Easy</span>', colour=True)
+
+
+def test_an_output_inside_a_tag_that_runs_over_lines_is_still_found():
+    html = '<p><strong>Output:</strong> <span class="example-io" style="\nfont-size: 1em;\n">8</span></p><p><strong>Explanation:</strong> x</p>'
+    assert example_outputs(html) == ["8"]

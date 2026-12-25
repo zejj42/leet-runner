@@ -1,0 +1,26 @@
+{
+  "function": "isAnagram",
+  "params": [
+    {"name": "s", "type": "string"},
+    {"name": "t", "type": "string"}
+  ],
+  "returns": "boolean",
+  "compare": "exact",
+  "cases": [
+    {"name": "example 1", "args": ["anagram", "nagaram"], "expected": true},
+    {"name": "example 2", "args": ["rat", "car"], "expected": false},
+    {"name": "same single letter", "args": ["a", "a"], "expected": true},
+    {"name": "different single letters", "args": ["a", "b"], "expected": false},
+    {"name": "identical words", "args": ["stone", "stone"], "expected": true},
+    {"name": "the second is longer", "args": ["ab", "abb"], "expected": false},
+    {"name": "the first is longer", "args": ["aab", "ab"], "expected": false},
+    {"name": "same letters, different counts", "args": ["aaab", "abbb"], "expected": false},
+    {"name": "different letters, close in the alphabet", "args": ["ad", "bc"], "expected": false},
+    {"name": "pairs of repeated letters", "args": ["aacc", "ccca"], "expected": false},
+    {"name": "reversed", "args": ["abcdef", "fedcba"], "expected": true},
+    {"name": "all letters z and a", "args": ["zzaz", "azzz"], "expected": true},
+    {"name": "each letter twice against four times", "args": ["aabb", "cccc"], "expected": false},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true},
+    {"name": "50000 letters each, rearranged", "file": "large_input.json.gz", "large": true}
+  ]
+}

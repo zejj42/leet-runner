@@ -1,0 +1,30 @@
+# 53. Maximum Subarray
+
+<span class="badge medium">Medium</span> <span class="where">dp · First 75 · II · Groundwork</span>
+
+<https://leetcode.com/problems/maximum-subarray/>
+
+A subarray is a run of neighbouring elements, at least one long. Among all subarrays of `nums`, find the biggest total and return that *total*.
+
+**Example 1:**
+
+> **Input:** `nums = [-2,1,-3,4,-1,2,1,-5,4]`  
+> **Output:** `6`  
+> **Explanation:** The run [4,-1,2,1] adds up to 6.  
+
+**Example 2:**
+
+> **Input:** `nums = [1]`  
+> **Output:** `1`  
+> **Explanation:** The only run is [1].  
+
+**Example 3:**
+
+> **Input:** `nums = [5,4,-1,7,8]`  
+> **Output:** `23`  
+> **Explanation:** Taking the whole list gives 23.  
+
+**Constraints:**
+
+ - `1 <= nums.length <= 10^5`
+ - `-10^4 <= nums[i] <= 10^4`

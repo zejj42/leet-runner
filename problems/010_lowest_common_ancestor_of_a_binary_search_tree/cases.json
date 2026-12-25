@@ -1,0 +1,30 @@
+{
+  "function": "lowestCommonAncestor",
+  "params": [
+    {"name": "root", "type": "TreeNode"},
+    {"name": "p", "type": "node of root"},
+    {"name": "q", "type": "node of root"}
+  ],
+  "returns": "node of root",
+  "compare": "exact",
+  "cases": [
+    {"name": "example 1", "args": [[6, 2, 8, 0, 4, 7, 9, null, null, 3, 5], 2, 8], "expected": 6},
+    {"name": "example 2", "args": [[6, 2, 8, 0, 4, 7, 9, null, null, 3, 5], 2, 4], "expected": 2},
+    {"name": "example 3", "args": [[2, 1], 2, 1], "expected": 2},
+    {"name": "q given before p", "args": [[20, 10, 30, 5, 15, 25, 35, 3, 7, 12, 18], 30, 10], "expected": 20},
+    {"name": "both on the left", "args": [[20, 10, 30, 5, 15, 25, 35, 3, 7, 12, 18], 3, 15], "expected": 10},
+    {"name": "both on the right", "args": [[20, 10, 30, 5, 15, 25, 35, 3, 7, 12, 18], 25, 35], "expected": 30},
+    {"name": "two leaves, same parent", "args": [[20, 10, 30, 5, 15, 25, 35, 3, 7, 12, 18], 12, 18], "expected": 15},
+    {"name": "p above q, two levels down", "args": [[20, 10, 30, 5, 15, 25, 35, 3, 7, 12, 18], 10, 7], "expected": 10},
+    {"name": "q above p", "args": [[20, 10, 30, 5, 15, 25, 35, 3, 7, 12, 18], 7, 10], "expected": 10},
+    {"name": "two nodes, right child", "args": [[1, null, 2], 1, 2], "expected": 1},
+    {"name": "negative values", "args": [[-5, -10, 0, -12, -7], -12, -7], "expected": -10},
+    {"name": "on either side of zero", "args": [[0, -3, 4], -3, 4], "expected": 0},
+    {"name": "a line to the right", "args": [[1, null, 2, null, 3, null, 4, null, 5], 3, 5], "expected": 3},
+    {"name": "a line to the left", "args": [[5, 4, null, 3, null, 2, null, 1], 1, 2], "expected": 2},
+    {"name": "extreme values", "args": [[0, -1000000000, 1000000000], -1000000000, 1000000000], "expected": 0},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true},
+    {"name": "100000 nodes, balanced", "file": "large_input.json.gz", "large": true},
+    {"name": "5000 nodes in one line", "file": "large_input_2.json.gz", "large": true}
+  ]
+}

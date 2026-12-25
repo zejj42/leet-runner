@@ -1,0 +1,27 @@
+{
+  "function": "orangesRotting",
+  "params": [
+    {"name": "grid", "type": "integer[][]"}
+  ],
+  "returns": "integer",
+  "compare": "exact",
+  "cases": [
+    {"name": "example 1", "args": [[[2, 1, 1], [1, 1, 0], [0, 1, 1]]], "expected": 4},
+    {"name": "example 2", "args": [[[2, 1, 1], [0, 1, 1], [1, 0, 1]]], "expected": -1},
+    {"name": "example 3", "args": [[[0, 2]]], "expected": 0},
+    {"name": "one empty cell", "args": [[[0]]], "expected": 0},
+    {"name": "one fresh orange", "args": [[[1]]], "expected": -1},
+    {"name": "one rotten orange", "args": [[[2]]], "expected": 0},
+    {"name": "all empty", "args": [[[0, 0], [0, 0]]], "expected": 0},
+    {"name": "all rotten", "args": [[[2, 2], [2, 2]]], "expected": 0},
+    {"name": "fresh oranges and no rotten one", "args": [[[1, 1], [0, 1]]], "expected": -1},
+    {"name": "one row, rotten at the left", "args": [[[2, 1, 1, 1]]], "expected": 3},
+    {"name": "one row, rotten at the right", "args": [[[1, 1, 1, 2]]], "expected": 3},
+    {"name": "one column, rotten at both ends", "args": [[[2], [1], [1], [1], [1], [2]]], "expected": 2},
+    {"name": "corner neighbours only", "args": [[[2, 0], [0, 1]]], "expected": -1},
+    {"name": "an empty cell in the way", "args": [[[2, 0, 1]]], "expected": -1},
+    {"name": "a winding path", "args": [[[2, 1, 1], [0, 0, 1], [1, 1, 1]]], "expected": 6},
+    {"name": "10 by 10, one rotten in a corner", "args": [[[2, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]]], "expected": 18},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true}
+  ]
+}

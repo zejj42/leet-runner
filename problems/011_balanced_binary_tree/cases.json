@@ -1,0 +1,29 @@
+{
+  "function": "isBalanced",
+  "params": [
+    {"name": "root", "type": "TreeNode"}
+  ],
+  "returns": "boolean",
+  "compare": "exact",
+  "cases": [
+    {"name": "example 1", "args": [[3, 9, 20, null, null, 15, 7]], "expected": true},
+    {"name": "example 2", "args": [[1, 2, 2, 3, 3, null, null, 4, 4]], "expected": false},
+    {"name": "example 3", "args": [[]], "expected": true},
+    {"name": "one node", "args": [[1]], "expected": true},
+    {"name": "two nodes", "args": [[1, 2]], "expected": true},
+    {"name": "three in a line to the left", "args": [[1, 2, null, 3]], "expected": false},
+    {"name": "three in a line to the right", "args": [[1, null, 2, null, 3]], "expected": false},
+    {"name": "full tree of seven", "args": [[1, 2, 3, 4, 5, 6, 7]], "expected": true},
+    {"name": "two long arms under the root", "args": [[1, 2, 2, 3, null, null, 3, 4, null, null, 4]], "expected": false},
+    {"name": "deep leaning part on the left, right side full", "args": [[1, 2, 3, 4, null, 5, 6, 7]], "expected": false},
+    {"name": "leaves two levels apart, every node even", "args": [[1, 2, 3, 4, 5, 6, null, 8]], "expected": true},
+    {"name": "unbalanced only low on the right", "args": [[1, 2, 3, 4, 5, 6, 7, null, null, null, null, null, null, null, 8, null, 9]], "expected": false},
+    {"name": "uneven only inside the right part", "args": [[1, 2, 3, 4, 5, null, 6, 7, null, null, null, null, 8]], "expected": false},
+    {"name": "left heavy by two", "args": [[1, 2, 3, 4, 5, null, null, 6]], "expected": false},
+    {"name": "right heavy by two", "args": [[1, 2, 3, null, null, 4, 5, 6]], "expected": false},
+    {"name": "values at the limits", "args": [[0, -10000, 10000]], "expected": true},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true},
+    {"name": "5000 nodes, full level by level", "file": "large_input.json.gz", "large": true},
+    {"name": "5000 nodes in one line", "file": "large_input_2.json.gz", "large": true}
+  ]
+}

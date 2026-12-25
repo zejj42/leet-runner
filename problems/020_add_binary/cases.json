@@ -1,0 +1,24 @@
+{
+  "function": "addBinary",
+  "params": [
+    {"name": "a", "type": "string"},
+    {"name": "b", "type": "string"}
+  ],
+  "returns": "string",
+  "compare": "exact",
+  "cases": [
+    {"name": "example 1", "args": ["11", "1"], "expected": "100"},
+    {"name": "example 2", "args": ["1010", "1011"], "expected": "10101"},
+    {"name": "both zero", "args": ["0", "0"], "expected": "0"},
+    {"name": "zero and a number", "args": ["0", "1011"], "expected": "1011"},
+    {"name": "a number and zero", "args": ["110", "0"], "expected": "110"},
+    {"name": "one and one", "args": ["1", "1"], "expected": "10"},
+    {"name": "no carries", "args": ["1010", "101"], "expected": "1111"},
+    {"name": "the first much shorter", "args": ["1", "111111"], "expected": "1000000"},
+    {"name": "the first much longer", "args": ["100000", "11"], "expected": "100011"},
+    {"name": "all ones on both", "args": ["1111", "1111"], "expected": "11110"},
+    {"name": "seventy bits each", "args": ["1000000000000000000000000000000000000000000000000000000000000000000001", "1111111111111111111111111111111111111111111111111111111111111111111111"], "expected": "11000000000000000000000000000000000000000000000000000000000000000000000"},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true},
+    {"name": "10000 bits each", "file": "large_input.json.gz", "large": true}
+  ]
+}

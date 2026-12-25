@@ -1,0 +1,26 @@
+{
+  "function": "canConstruct",
+  "params": [
+    {"name": "ransomNote", "type": "string"},
+    {"name": "magazine", "type": "string"}
+  ],
+  "returns": "boolean",
+  "compare": "exact",
+  "cases": [
+    {"name": "example 1", "args": ["a", "b"], "expected": false},
+    {"name": "example 2", "args": ["aa", "ab"], "expected": false},
+    {"name": "example 3", "args": ["aa", "aab"], "expected": true},
+    {"name": "same single letter", "args": ["a", "a"], "expected": true},
+    {"name": "the note is longer than the magazine", "args": ["aaa", "aa"], "expected": false},
+    {"name": "the magazine in another order", "args": ["abc", "cba"], "expected": true},
+    {"name": "letters spread far apart", "args": ["ace", "abcde"], "expected": true},
+    {"name": "one letter missing at the end", "args": ["abcz", "abcabc"], "expected": false},
+    {"name": "one letter short by one", "args": ["aabbb", "bbaaxyz"], "expected": false},
+    {"name": "the first letter missing", "args": ["zab", "abab"], "expected": false},
+    {"name": "exactly enough of each", "args": ["aabbcc", "abcabc"], "expected": true},
+    {"name": "the magazine has many spares", "args": ["b", "aaaaabaaaa"], "expected": true},
+    {"name": "different letters, close in the alphabet", "args": ["ad", "bc"], "expected": false},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true},
+    {"name": "100000 letters each, all needed", "file": "large_input.json.gz", "large": true}
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "function": "accountsMerge",
+  "params": [
+    {"name": "accounts", "type": "list<list<string>>"}
+  ],
+  "returns": "list<list<string>>",
+  "compare": "unordered",
+  "cases": [
+    {"name": "example 1", "args": [[["John", "johnsmith@mail.com", "john_newyork@mail.com"], ["John", "johnsmith@mail.com", "john00@mail.com"], ["Mary", "mary@mail.com"], ["John", "johnnybravo@mail.com"]]], "expected": [["John", "john00@mail.com", "john_newyork@mail.com", "johnsmith@mail.com"], ["Mary", "mary@mail.com"], ["John", "johnnybravo@mail.com"]]},
+    {"name": "example 2", "args": [[["Gabe", "Gabe0@m.co", "Gabe3@m.co", "Gabe1@m.co"], ["Kevin", "Kevin3@m.co", "Kevin5@m.co", "Kevin0@m.co"], ["Ethan", "Ethan5@m.co", "Ethan4@m.co", "Ethan0@m.co"], ["Hanzo", "Hanzo3@m.co", "Hanzo1@m.co", "Hanzo0@m.co"], ["Fern", "Fern5@m.co", "Fern1@m.co", "Fern0@m.co"]]], "expected": [["Ethan", "Ethan0@m.co", "Ethan4@m.co", "Ethan5@m.co"], ["Gabe", "Gabe0@m.co", "Gabe1@m.co", "Gabe3@m.co"], ["Hanzo", "Hanzo0@m.co", "Hanzo1@m.co", "Hanzo3@m.co"], ["Kevin", "Kevin0@m.co", "Kevin3@m.co", "Kevin5@m.co"], ["Fern", "Fern0@m.co", "Fern1@m.co", "Fern5@m.co"]]},
+    {"name": "one account", "args": [[["Ann", "a@x.io", "b@x.io"]]], "expected": [["Ann", "a@x.io", "b@x.io"]]},
+    {"name": "same name, nothing shared", "args": [[["Ann", "a@x.io"], ["Ann", "b@x.io"]]], "expected": [["Ann", "a@x.io"], ["Ann", "b@x.io"]]},
+    {"name": "the same account twice", "args": [[["Ann", "a@x.io", "b@x.io"], ["Ann", "a@x.io", "b@x.io"]]], "expected": [["Ann", "a@x.io", "b@x.io"]]},
+    {"name": "an email listed twice in one", "args": [[["Ann", "a@x.io", "a@x.io", "b@x.io"]]], "expected": [["Ann", "a@x.io", "b@x.io"]]},
+    {"name": "linked through a later one", "args": [[["Ann", "a@x.io"], ["Ann", "b@x.io"], ["Ann", "a@x.io", "b@x.io"]]], "expected": [["Ann", "a@x.io", "b@x.io"]]},
+    {"name": "a line of four, ends first", "args": [[["Ann", "a@x.io", "b@x.io"], ["Ann", "d@x.io", "e@x.io"], ["Ann", "b@x.io", "c@x.io"], ["Ann", "c@x.io", "d@x.io"]]], "expected": [["Ann", "a@x.io", "b@x.io", "c@x.io", "d@x.io", "e@x.io"]]},
+    {"name": "shares only the last email", "args": [[["Bo", "a@x.io", "b@x.io", "z@x.io"], ["Bo", "c@x.io", "d@x.io", "z@x.io"]]], "expected": [["Bo", "a@x.io", "b@x.io", "c@x.io", "d@x.io", "z@x.io"]]},
+    {"name": "two people with one name", "args": [[["Ann", "a@x.io", "b@x.io"], ["Ann", "c@x.io", "d@x.io"], ["Ann", "d@x.io", "e@x.io"], ["Ann", "b@x.io", "f@x.io"]]], "expected": [["Ann", "a@x.io", "b@x.io", "f@x.io"], ["Ann", "c@x.io", "d@x.io", "e@x.io"]]},
+    {"name": "upper and lower case", "args": [[["Ann", "A@x.io", "a@x.io", "b@x.io"]]], "expected": [["Ann", "A@x.io", "a@x.io", "b@x.io"]]},
+    {"name": "names in reverse order", "args": [[["Zed", "a@x.io"], ["Amy", "b@x.io"], ["Zed", "a@x.io", "c@x.io"]]], "expected": [["Zed", "a@x.io", "c@x.io"], ["Amy", "b@x.io"]]},
+    {"name": "one account joins three", "args": [[["Cy", "a@x.io"], ["Cy", "b@x.io"], ["Cy", "c@x.io"], ["Cy", "a@x.io", "b@x.io", "c@x.io"]]], "expected": [["Cy", "a@x.io", "b@x.io", "c@x.io"]]},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true},
+    {"name": "1000 accounts, half alone and half in pairs", "file": "large_input.json.gz", "large": true},
+    {"name": "1000 accounts joined one after another", "file": "large_input_2.json.gz", "large": true}
+  ]
+}

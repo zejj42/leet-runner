@@ -1,0 +1,26 @@
+{
+  "function": "numIslands",
+  "params": [
+    {"name": "grid", "type": "character[][]"}
+  ],
+  "returns": "integer",
+  "compare": "exact",
+  "cases": [
+    {"name": "example 1", "args": [[["1", "1", "1", "1", "0"], ["1", "1", "0", "1", "0"], ["1", "1", "0", "0", "0"], ["0", "0", "0", "0", "0"]]], "expected": 1},
+    {"name": "example 2", "args": [[["1", "1", "0", "0", "0"], ["1", "1", "0", "0", "0"], ["0", "0", "1", "0", "0"], ["0", "0", "0", "1", "1"]]], "expected": 3},
+    {"name": "one cell of water", "args": [[["0"]]], "expected": 0},
+    {"name": "one cell of land", "args": [[["1"]]], "expected": 1},
+    {"name": "all water", "args": [[["0", "0", "0"], ["0", "0", "0"]]], "expected": 0},
+    {"name": "all land", "args": [[["1", "1", "1"], ["1", "1", "1"]]], "expected": 1},
+    {"name": "one row", "args": [[["1", "1", "0", "1", "0", "1", "1"]]], "expected": 3},
+    {"name": "one column", "args": [[["1"], ["0"], ["1"], ["1"], ["0"], ["1"]]], "expected": 3},
+    {"name": "land touching only at corners", "args": [[["1", "0", "1"], ["0", "1", "0"], ["1", "0", "1"]]], "expected": 5},
+    {"name": "a U shape", "args": [[["1", "0", "1"], ["1", "0", "1"], ["1", "1", "1"]]], "expected": 1},
+    {"name": "arms joined by the bottom row", "args": [[["1", "0", "1", "0", "1"], ["1", "0", "1", "0", "1"], ["1", "1", "1", "1", "1"]]], "expected": 1},
+    {"name": "an island inside a lake", "args": [[["1", "1", "1", "1", "1"], ["1", "0", "0", "0", "1"], ["1", "0", "1", "0", "1"], ["1", "0", "0", "0", "1"], ["1", "1", "1", "1", "1"]]], "expected": 2},
+    {"name": "land at both ends of neighbouring rows", "args": [[["0", "0", "1"], ["1", "0", "0"]]], "expected": 2},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true},
+    {"name": "300 by 300, all land", "file": "large_input.json.gz", "large": true},
+    {"name": "300 by 300, checkerboard", "file": "large_input_2.json.gz", "large": true}
+  ]
+}

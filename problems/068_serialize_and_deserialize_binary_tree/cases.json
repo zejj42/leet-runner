@@ -1,0 +1,27 @@
+{
+  "class": "Codec",
+  "round_trip": ["serialize", "deserialize"],
+  "params": [
+    {"name": "root", "type": "TreeNode"}
+  ],
+  "returns": "TreeNode",
+  "compare": "exact",
+  "cases": [
+    {"name": "example 1", "args": [[1, 2, 3, null, null, 4, 5]], "expected": [1, 2, 3, null, null, 4, 5]},
+    {"name": "example 2", "args": [[]], "expected": []},
+    {"name": "one node", "args": [[7]], "expected": [7]},
+    {"name": "left child only", "args": [[1, 2]], "expected": [1, 2]},
+    {"name": "right child only", "args": [[1, null, 2]], "expected": [1, null, 2]},
+    {"name": "negative values", "args": [[-1, -20, -300]], "expected": [-1, -20, -300]},
+    {"name": "zeros", "args": [[0, 0, 0]], "expected": [0, 0, 0]},
+    {"name": "all the same value", "args": [[5, 5, 5, 5, null, null, 5]], "expected": [5, 5, 5, 5, null, null, 5]},
+    {"name": "a line to the left", "args": [[1, 2, null, 3, null, 4]], "expected": [1, 2, null, 3, null, 4]},
+    {"name": "a line to the right", "args": [[1, null, 2, null, 3, null, 4]], "expected": [1, null, 2, null, 3, null, 4]},
+    {"name": "zigzag", "args": [[1, 2, null, null, 3, 4]], "expected": [1, 2, null, null, 3, 4]},
+    {"name": "values of several digits", "args": [[12, 345, 67, null, -890, 1000, -1000]], "expected": [12, 345, 67, null, -890, 1000, -1000]},
+    {"name": "gaps in the middle", "args": [[4, -7, -3, null, null, -9, -3, 9, -7, -4, null, 6, null, -6, -6]], "expected": [4, -7, -3, null, null, -9, -3, 9, -7, -4, null, 6, null, -6, -6]},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true},
+    {"name": "10000 nodes, balanced", "file": "large_input.json.gz", "large": true},
+    {"name": "5000 nodes in one line", "file": "large_input_2.json.gz", "large": true}
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "function": "isPalindrome",
+  "params": [
+    {"name": "s", "type": "string"}
+  ],
+  "returns": "boolean",
+  "compare": "exact",
+  "cases": [
+    {"name": "example 1", "args": ["A man, a plan, a canal: Panama"], "expected": true},
+    {"name": "example 2", "args": ["race a car"], "expected": false},
+    {"name": "example 3", "args": [" "], "expected": true},
+    {"name": "one letter", "args": ["a"], "expected": true},
+    {"name": "only punctuation", "args": [".,!?;:"], "expected": true},
+    {"name": "two different letters", "args": ["ab"], "expected": false},
+    {"name": "capital and small of one letter", "args": ["Aa"], "expected": true},
+    {"name": "a digit and a letter", "args": ["0P"], "expected": false},
+    {"name": "digits that differ", "args": ["1231"], "expected": false},
+    {"name": "digits that mirror", "args": ["12 3,21"], "expected": true},
+    {"name": "underscores around", "args": ["_ab_a__"], "expected": true},
+    {"name": "different only in the middle", "args": ["abcdeacba"], "expected": false},
+    {"name": "even length mirrored", "args": ["abccba"], "expected": true},
+    {"name": "different only at the ends", "args": ["xabcbay"], "expected": false},
+    {"name": "symbols between capitals and small", "args": ["[a@`B{b}A]"], "expected": true},
+    {"name": "punctuation on one side only", "args": ["a.....ba"], "expected": true},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true},
+    {"name": "200000 characters that mirror", "file": "large_input.json.gz", "large": true}
+  ]
+}

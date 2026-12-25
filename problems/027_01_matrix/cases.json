@@ -1,0 +1,27 @@
+{
+  "function": "updateMatrix",
+  "params": [
+    {"name": "mat", "type": "integer[][]"}
+  ],
+  "returns": "integer[][]",
+  "compare": "exact",
+  "cases": [
+    {"name": "example 1", "args": [[[0, 0, 0], [0, 1, 0], [0, 0, 0]]], "expected": [[0, 0, 0], [0, 1, 0], [0, 0, 0]]},
+    {"name": "example 2", "args": [[[0, 0, 0], [0, 1, 0], [1, 1, 1]]], "expected": [[0, 0, 0], [0, 1, 0], [1, 2, 1]]},
+    {"name": "a single zero cell", "args": [[[0]]], "expected": [[0]]},
+    {"name": "all zeros", "args": [[[0, 0], [0, 0]]], "expected": [[0, 0], [0, 0]]},
+    {"name": "one row, zero at the start", "args": [[[0, 1, 1, 1, 1]]], "expected": [[0, 1, 2, 3, 4]]},
+    {"name": "one row, zero at the end", "args": [[[1, 1, 1, 1, 0]]], "expected": [[4, 3, 2, 1, 0]]},
+    {"name": "one column, zero in the middle", "args": [[[1], [1], [0], [1], [1]]], "expected": [[2], [1], [0], [1], [2]]},
+    {"name": "zero in the top left corner", "args": [[[0, 1, 1], [1, 1, 1], [1, 1, 1]]], "expected": [[0, 1, 2], [1, 2, 3], [2, 3, 4]]},
+    {"name": "zero in the bottom right corner", "args": [[[1, 1, 1], [1, 1, 1], [1, 1, 0]]], "expected": [[4, 3, 2], [3, 2, 1], [2, 1, 0]]},
+    {"name": "zero in the top right corner", "args": [[[1, 1, 0], [1, 1, 1], [1, 1, 1]]], "expected": [[2, 1, 0], [3, 2, 1], [4, 3, 2]]},
+    {"name": "zero in the bottom left corner", "args": [[[1, 1, 1], [1, 1, 1], [0, 1, 1]]], "expected": [[2, 3, 4], [1, 2, 3], [0, 1, 2]]},
+    {"name": "zeros in two opposite corners", "args": [[[0, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 0]]], "expected": [[0, 1, 2, 2], [1, 2, 2, 1], [2, 2, 1, 0]]},
+    {"name": "zero in the centre", "args": [[[1, 1, 1], [1, 0, 1], [1, 1, 1]]], "expected": [[2, 1, 2], [1, 0, 1], [2, 1, 2]]},
+    {"name": "ring of zeros around ones", "args": [[[0, 0, 0, 0, 0], [0, 1, 1, 1, 0], [0, 1, 1, 1, 0], [0, 1, 1, 1, 0], [0, 0, 0, 0, 0]]], "expected": [[0, 0, 0, 0, 0], [0, 1, 1, 1, 0], [0, 1, 2, 1, 0], [0, 1, 1, 1, 0], [0, 0, 0, 0, 0]]},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true},
+    {"name": "one row of 10000, zero at the end", "file": "large_input.json.gz", "large": true},
+    {"name": "100 by 100, one zero in a corner", "file": "large_input_2.json.gz", "large": true}
+  ]
+}
