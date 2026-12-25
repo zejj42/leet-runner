@@ -1,0 +1,27 @@
+{
+  "function": "findWords",
+  "params": [
+    {"name": "board", "type": "character[][]"},
+    {"name": "words", "type": "string[]"}
+  ],
+  "returns": "list<string>",
+  "compare": "unordered",
+  "cases": [
+    {"name": "example 1", "args": [[["o", "a", "a", "n"], ["e", "t", "a", "e"], ["i", "h", "k", "r"], ["i", "f", "l", "v"]], ["oath", "pea", "eat", "rain"]], "expected": ["eat", "oath"]},
+    {"name": "example 2", "args": [[["a", "b"], ["c", "d"]], ["abcb"]], "expected": []},
+    {"name": "one cell", "args": [[["a"]], ["a", "b", "aa"]], "expected": ["a"]},
+    {"name": "one row, both directions", "args": [[["a", "b", "c"]], ["abc", "cba", "ac"]], "expected": ["abc", "cba"]},
+    {"name": "one column", "args": [[["a"], ["b"], ["c"]], ["bc", "cb", "ca"]], "expected": ["bc", "cb"]},
+    {"name": "letters only diagonal", "args": [[["a", "b"], ["c", "d"]], ["ad", "bc", "abdc"]], "expected": ["abdc"]},
+    {"name": "two equal letters, one cell", "args": [[["a", "b"]], ["aba", "bab", "ab"]], "expected": ["ab"]},
+    {"name": "a word and its beginning", "args": [[["a", "b"], ["d", "c"]], ["ab", "abc", "abcd", "abcda"]], "expected": ["ab", "abc", "abcd"]},
+    {"name": "a word that can be traced many ways", "args": [[["a", "a"], ["a", "a"]], ["a", "aaaa", "aaaaa"]], "expected": ["a", "aaaa"]},
+    {"name": "a dead end beside the full path", "args": [[["a", "a", "a"], ["a", "b", "z"], ["z", "z", "z"]], ["aaab", "aaaab"]], "expected": ["aaab", "aaaab"]},
+    {"name": "same start, different ends", "args": [[["c", "a", "t"], ["z", "r", "z"]], ["car", "cat", "cart"]], "expected": ["car", "cat"]},
+    {"name": "end of one row and start of the next", "args": [[["a", "b"], ["c", "d"]], ["bc", "cbd"]], "expected": []},
+    {"name": "longest word", "args": [[["a", "b", "c", "d", "e"], ["j", "i", "h", "g", "f"]], ["abcdefghij", "jihgfedcba", "abcdefghia"]], "expected": ["abcdefghij", "jihgfedcba"]},
+    {"name": "largest board, one letter", "args": [[["q", "q", "q", "q", "q", "q", "q", "q", "q", "q", "q", "q"], ["q", "q", "q", "q", "q", "q", "q", "q", "q", "q", "q", "q"], ["q", "q", "q", "q", "q", "q", "q", "q", "q", "q", "q", "q"], ["q", "q", "q", "q", "q", "q", "q", "q", "q", "q", "q", "q"], ["q", "q", "q", "q", "q", "q", "q", "q", "q", "q", "q", "q"], ["q", "q", "q", "q", "q", "q", "q", "q", "q", "q", "q", "q"], ["q", "q", "q", "q", "q", "q", "q", "q", "q", "q", "q", "q"], ["q", "q", "q", "q", "q", "q", "q", "q", "q", "q", "q", "q"], ["q", "q", "q", "q", "q", "q", "q", "q", "q", "q", "q", "q"], ["q", "q", "q", "q", "q", "q", "q", "q", "q", "q", "q", "q"], ["q", "q", "q", "q", "q", "q", "q", "q", "q", "q", "q", "q"], ["q", "q", "q", "q", "q", "q", "q", "q", "q", "q", "q", "q"]], ["qqqqqqqqqq", "qqqqqqqqqr"]], "expected": ["qqqqqqqqqq"]},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true},
+    {"name": "30000 words on a 12 by 12 board", "file": "large_input.json.gz", "large": true}
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "function": "addTwoNumbers",
+  "params": [
+    {"name": "l1", "type": "ListNode"},
+    {"name": "l2", "type": "ListNode"}
+  ],
+  "returns": "ListNode",
+  "compare": "exact",
+  "cases": [
+    {"name": "example 1", "args": [[2, 4, 3], [5, 6, 4]], "expected": [7, 0, 8]},
+    {"name": "example 2", "args": [[0], [0]], "expected": [0]},
+    {"name": "example 3", "args": [[9, 9, 9, 9, 9, 9, 9], [9, 9, 9, 9]], "expected": [8, 9, 9, 9, 0, 0, 0, 1]},
+    {"name": "two single digits", "args": [[2], [3]], "expected": [5]},
+    {"name": "two digits adding to ten", "args": [[5], [5]], "expected": [0, 1]},
+    {"name": "two nines", "args": [[9], [9]], "expected": [8, 1]},
+    {"name": "zero and a longer number", "args": [[0], [4, 3, 2]], "expected": [4, 3, 2]},
+    {"name": "a longer number and zero", "args": [[1, 2, 3], [0]], "expected": [1, 2, 3]},
+    {"name": "the first number is longer", "args": [[1, 2, 3, 4], [5, 6]], "expected": [6, 8, 3, 4]},
+    {"name": "the second number is longer", "args": [[5, 6], [1, 2, 3, 4]], "expected": [6, 8, 3, 4]},
+    {"name": "all nines and one", "args": [[9, 9, 9, 9], [1]], "expected": [0, 0, 0, 0, 1]},
+    {"name": "one and all nines", "args": [[1], [9, 9, 9]], "expected": [0, 0, 0, 1]},
+    {"name": "zeros inside both", "args": [[1, 0, 0, 1], [2, 0, 0, 2]], "expected": [3, 0, 0, 3]},
+    {"name": "a single carry in the middle", "args": [[1, 7, 1], [1, 5, 1]], "expected": [2, 2, 3]},
+    {"name": "a twenty-five digit number and a one", "args": [[3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], [1]], "expected": [4, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true},
+    {"name": "two hundred-digit numbers", "file": "large_input.json.gz", "large": true}
+  ]
+}

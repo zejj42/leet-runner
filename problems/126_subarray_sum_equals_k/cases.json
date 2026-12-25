@@ -1,0 +1,27 @@
+{
+  "function": "subarraySum",
+  "params": [
+    {"name": "nums", "type": "integer[]"},
+    {"name": "k", "type": "integer"}
+  ],
+  "returns": "integer",
+  "compare": "exact",
+  "cases": [
+    {"name": "example 1", "args": [[1, 1, 1], 2], "expected": 2},
+    {"name": "example 2", "args": [[1, 2, 3], 3], "expected": 2},
+    {"name": "a single value equal to k", "args": [[5], 5], "expected": 1},
+    {"name": "a single value unlike k", "args": [[5], 3], "expected": 0},
+    {"name": "all zeros with k zero", "args": [[0, 0, 0, 0], 0], "expected": 10},
+    {"name": "opposite values with k zero", "args": [[1, -1, 1, -1], 0], "expected": 4},
+    {"name": "negative k", "args": [[-1, -1, 1], -2], "expected": 1},
+    {"name": "the whole list", "args": [[2, 3, 4], 9], "expected": 1},
+    {"name": "nothing adds up", "args": [[1, 2, 3], 100], "expected": 0},
+    {"name": "zeros around the value", "args": [[0, 0, 3, 0, 0], 3], "expected": 9},
+    {"name": "negative values among positive ones", "args": [[3, 4, -4, 4], 3], "expected": 2},
+    {"name": "a match only at the end", "args": [[9, 9, 1, 2], 3], "expected": 1},
+    {"name": "value limits", "args": [[1000, -1000, 1000], 1000], "expected": 3},
+    {"name": "the largest k", "args": [[1000, 1000], 10000000], "expected": 0},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true},
+    {"name": "20000 small values of both signs", "file": "large_input.json.gz", "large": true}
+  ]
+}

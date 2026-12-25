@@ -1,0 +1,28 @@
+{
+  "function": "lengthOfLIS",
+  "params": [
+    {"name": "nums", "type": "integer[]"}
+  ],
+  "returns": "integer",
+  "compare": "exact",
+  "cases": [
+    {"name": "example 1", "args": [[10, 9, 2, 5, 3, 7, 101, 18]], "expected": 4},
+    {"name": "example 2", "args": [[0, 1, 0, 3, 2, 3]], "expected": 4},
+    {"name": "example 3", "args": [[7, 7, 7, 7, 7, 7, 7]], "expected": 1},
+    {"name": "a single value", "args": [[5]], "expected": 1},
+    {"name": "two rising", "args": [[1, 2]], "expected": 2},
+    {"name": "two falling", "args": [[2, 1]], "expected": 1},
+    {"name": "already rising", "args": [[1, 3, 5, 7, 9]], "expected": 5},
+    {"name": "falling all the way", "args": [[9, 7, 5, 3, 1]], "expected": 1},
+    {"name": "repeated values in a rise", "args": [[1, 2, 2, 3, 3]], "expected": 3},
+    {"name": "a large value first", "args": [[100, 1, 2, 3]], "expected": 3},
+    {"name": "a late smaller start", "args": [[5, 6, 7, 1, 2, 3, 4]], "expected": 4},
+    {"name": "a high value between low ones", "args": [[1, 9, 2, 3, 4]], "expected": 4},
+    {"name": "negative values", "args": [[-5, -9, -3, -4, -1]], "expected": 3},
+    {"name": "limits of values", "args": [[10000, -10000, 10000]], "expected": 2},
+    {"name": "small values after a long rise", "args": [[4, 5, 6, 1, 2]], "expected": 3},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true},
+    {"name": "2500 values drifting upward", "file": "large_input.json.gz", "large": true},
+    {"name": "2500 random values", "file": "large_input_2.json.gz", "large": true}
+  ]
+}

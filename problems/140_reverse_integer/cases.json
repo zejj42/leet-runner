@@ -1,0 +1,27 @@
+{
+  "function": "reverse",
+  "params": [
+    {"name": "x", "type": "integer"}
+  ],
+  "returns": "integer",
+  "compare": "exact",
+  "cases": [
+    {"name": "example 1", "args": [123], "expected": 321},
+    {"name": "example 2", "args": [-123], "expected": -321},
+    {"name": "example 3", "args": [120], "expected": 21},
+    {"name": "zero", "args": [0], "expected": 0},
+    {"name": "a single negative digit", "args": [-8], "expected": -8},
+    {"name": "several zeros at the end", "args": [901000], "expected": 109},
+    {"name": "negative with a zero at the end", "args": [-450], "expected": -54},
+    {"name": "zeros inside", "args": [1002], "expected": 2001},
+    {"name": "a large ten digit number ending in nine", "args": [1534236469], "expected": 0},
+    {"name": "a large negative ending in nine", "args": [-1563847419], "expected": 0},
+    {"name": "ten digits ending in one", "args": [1463847411], "expected": 1147483641},
+    {"name": "ten digits ending in two", "args": [1463847412], "expected": 2147483641},
+    {"name": "negative ten digits ending in two", "args": [-1463847412], "expected": -2147483641},
+    {"name": "just past a billion, ending in three", "args": [1000000003], "expected": 0},
+    {"name": "the largest value", "args": [2147483647], "expected": 0},
+    {"name": "the smallest value", "args": [-2147483648], "expected": 0},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true}
+  ]
+}

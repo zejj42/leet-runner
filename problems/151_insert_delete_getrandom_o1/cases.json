@@ -1,0 +1,25 @@
+{
+  "class": "RandomizedSet",
+  "compare": "exact",
+  "cases": [
+    {"name": "example 1", "ops": ["RandomizedSet", "insert", "remove", "insert", "getRandom", "remove", "insert", "getRandom"], "args": [[], [1], [2], [2], [], [1], [2], []], "expected": null},
+    {"name": "the same value twice", "ops": ["RandomizedSet", "insert", "insert", "getRandom"], "args": [[], [5], [5], []], "expected": null},
+    {"name": "removed from an empty set", "ops": ["RandomizedSet", "remove", "insert", "getRandom"], "args": [[], [1], [1], []], "expected": null},
+    {"name": "removed twice", "ops": ["RandomizedSet", "insert", "insert", "remove", "remove", "getRandom"], "args": [[], [3], [4], [3], [3], []], "expected": null},
+    {"name": "inserted again after it was removed", "ops": ["RandomizedSet", "insert", "remove", "insert", "getRandom"], "args": [[], [7], [7], [7], []], "expected": null},
+    {"name": "the first of three removed", "ops": ["RandomizedSet", "insert", "insert", "insert", "remove", "remove", "getRandom"], "args": [[], [1], [2], [3], [1], [2], []], "expected": null},
+    {"name": "the last of three removed", "ops": ["RandomizedSet", "insert", "insert", "insert", "remove", "remove", "getRandom", "getRandom"], "args": [[], [1], [2], [3], [3], [2], [], []], "expected": null},
+    {"name": "the only value removed, another added", "ops": ["RandomizedSet", "insert", "remove", "insert", "getRandom"], "args": [[], [9], [9], [8], []], "expected": null},
+    {"name": "one removed, then the last one, then both back", "ops": ["RandomizedSet", "insert", "insert", "remove", "remove", "insert", "insert", "remove", "getRandom"], "args": [[], [1], [2], [1], [2], [2], [1], [2], []], "expected": null},
+    {"name": "the middle one removed, then the one added last", "ops": ["RandomizedSet", "insert", "insert", "insert", "remove", "remove", "insert", "remove", "getRandom"], "args": [[], [1], [2], [3], [2], [3], [2], [1], []], "expected": null},
+    {"name": "the first of three removed, then the third", "ops": ["RandomizedSet", "insert", "insert", "insert", "remove", "remove", "getRandom"], "args": [[], [1], [2], [3], [1], [3], []], "expected": null},
+    {"name": "zero and negative values", "ops": ["RandomizedSet", "insert", "remove", "insert", "insert", "remove", "getRandom"], "args": [[], [0], [0], [0], [-1], [0], []], "expected": null},
+    {"name": "the value limits", "ops": ["RandomizedSet", "insert", "insert", "remove", "getRandom"], "args": [[], [-2147483648], [2147483647], [-2147483648], []], "expected": null},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true},
+    {"name": "two values, 4000 picks", "file": "large_input.json.gz", "large": true},
+    {"name": "five values after two were removed, 5000 picks", "file": "large_input_2.json.gz", "large": true},
+    {"name": "a value added twice, 4000 picks", "file": "large_input_3.json.gz", "large": true},
+    {"name": "ten values, 10000 picks", "file": "large_input_4.json.gz", "large": true},
+    {"name": "66000 values put in, picked from and taken out", "file": "large_input_5.json.gz", "large": true}
+  ]
+}

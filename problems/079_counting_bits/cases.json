@@ -1,0 +1,24 @@
+{
+  "function": "countBits",
+  "params": [
+    {"name": "n", "type": "integer"}
+  ],
+  "returns": "integer[]",
+  "compare": "exact",
+  "cases": [
+    {"name": "example 1", "args": [2], "expected": [0, 1, 1]},
+    {"name": "example 2", "args": [5], "expected": [0, 1, 1, 2, 1, 2]},
+    {"name": "zero", "args": [0], "expected": [0]},
+    {"name": "one", "args": [1], "expected": [0, 1]},
+    {"name": "three, all ones at the top", "args": [3], "expected": [0, 1, 1, 2]},
+    {"name": "a power of two", "args": [8], "expected": [0, 1, 1, 2, 1, 2, 2, 3, 1]},
+    {"name": "one below a power of two", "args": [15], "expected": [0, 1, 1, 2, 1, 2, 2, 3, 1, 2, 2, 3, 2, 3, 3, 4]},
+    {"name": "one above a power of two", "args": [17], "expected": [0, 1, 1, 2, 1, 2, 2, 3, 1, 2, 2, 3, 2, 3, 3, 4, 1, 2]},
+    {"name": "six", "args": [6], "expected": [0, 1, 1, 2, 1, 2, 2]},
+    {"name": "twelve", "args": [12], "expected": [0, 1, 1, 2, 1, 2, 2, 3, 1, 2, 2, 3, 2]},
+    {"name": "thirty two", "args": [32], "expected": [0, 1, 1, 2, 1, 2, 2, 3, 1, 2, 2, 3, 2, 3, 3, 4, 1, 2, 2, 3, 2, 3, 3, 4, 2, 3, 3, 4, 3, 4, 4, 5, 1]},
+    {"name": "thirty three", "args": [33], "expected": [0, 1, 1, 2, 1, 2, 2, 3, 1, 2, 2, 3, 2, 3, 3, 4, 1, 2, 2, 3, 2, 3, 3, 4, 2, 3, 3, 4, 3, 4, 4, 5, 1, 2]},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true},
+    {"name": "the largest n", "file": "large_input.json.gz", "large": true}
+  ]
+}

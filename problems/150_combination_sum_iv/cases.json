@@ -1,0 +1,28 @@
+{
+  "function": "combinationSum4",
+  "params": [
+    {"name": "nums", "type": "integer[]"},
+    {"name": "target", "type": "integer"}
+  ],
+  "returns": "integer",
+  "compare": "exact",
+  "cases": [
+    {"name": "example 1", "args": [[1, 2, 3], 4], "expected": 7},
+    {"name": "example 2", "args": [[9], 3], "expected": 0},
+    {"name": "one number equal to the target", "args": [[5], 5], "expected": 1},
+    {"name": "one number dividing the target", "args": [[2], 8], "expected": 1},
+    {"name": "one number not dividing it", "args": [[2], 7], "expected": 0},
+    {"name": "every number too big", "args": [[5, 8], 4], "expected": 0},
+    {"name": "target of one", "args": [[1, 2], 1], "expected": 1},
+    {"name": "numbers out of order", "args": [[5, 1, 3], 8], "expected": 19},
+    {"name": "two coprime numbers", "args": [[3, 5], 11], "expected": 3},
+    {"name": "no way with even numbers", "args": [[2, 4, 6], 9], "expected": 0},
+    {"name": "one and two", "args": [[1, 2], 10], "expected": 89},
+    {"name": "largest number and target", "args": [[1000], 1000], "expected": 1},
+    {"name": "some too big, some not", "args": [[10, 3, 100], 9], "expected": 1},
+    {"name": "one to five", "args": [[1, 2, 3, 4, 5], 6], "expected": 31},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true},
+    {"name": "one and two, target 45", "file": "large_input.json.gz", "large": true},
+    {"name": "200 numbers, target 1000", "file": "large_input_2.json.gz", "large": true}
+  ]
+}

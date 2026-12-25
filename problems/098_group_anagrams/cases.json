@@ -1,0 +1,26 @@
+{
+  "function": "groupAnagrams",
+  "params": [
+    {"name": "strs", "type": "string[]"}
+  ],
+  "returns": "list<list<string>>",
+  "compare": "unordered_nested",
+  "cases": [
+    {"name": "example 1", "args": [["eat", "tea", "tan", "ate", "nat", "bat"]], "expected": [["bat"], ["nat", "tan"], ["ate", "eat", "tea"]]},
+    {"name": "example 2", "args": [[""]], "expected": [[""]]},
+    {"name": "example 3", "args": [["a"]], "expected": [["a"]]},
+    {"name": "two empty strings and a letter", "args": [["", "b", ""]], "expected": [["", ""], ["b"]]},
+    {"name": "the same word three times", "args": [["abc", "abc", "abc"]], "expected": [["abc", "abc", "abc"]]},
+    {"name": "no two related", "args": [["ab", "cd", "ef"]], "expected": [["ab"], ["cd"], ["ef"]]},
+    {"name": "every order of three letters", "args": [["abc", "acb", "bac", "bca", "cab", "cba"]], "expected": [["abc", "acb", "bac", "bca", "cab", "cba"]]},
+    {"name": "same letters, different counts", "args": [["aab", "abb", "aba", "bab"]], "expected": [["aab", "aba"], ["abb", "bab"]]},
+    {"name": "same set of letters, different lengths", "args": [["ab", "aab", "abab", "ba"]], "expected": [["ab", "ba"], ["aab"], ["abab"]]},
+    {"name": "other letters, close in the alphabet", "args": [["ad", "bc", "da", "cb"]], "expected": [["ad", "da"], ["bc", "cb"]]},
+    {"name": "long runs of one letter", "args": [["aaaaaaaaaaab", "bbbbbbbbbbba", "abaaaaaaaaaa", "baaaaaaaaaaa"]], "expected": [["aaaaaaaaaaab", "abaaaaaaaaaa", "baaaaaaaaaaa"], ["bbbbbbbbbbba"]]},
+    {"name": "one or two of a letter beside another", "args": [["abbbbbbbbbbb", "aaaaaaaaaaab", "bbbbbbbbbbba"]], "expected": [["abbbbbbbbbbb", "bbbbbbbbbbba"], ["aaaaaaaaaaab"]]},
+    {"name": "the longest strings", "args": [["zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz", "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzza", "azzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"]], "expected": [["zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"], ["zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzza", "azzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"]]},
+    {"name": "every letter once", "args": [["abcdefghijklmnopqrstuvwxyz", "zyxwvutsrqponmlkjihgfedcba"]], "expected": [["abcdefghijklmnopqrstuvwxyz", "zyxwvutsrqponmlkjihgfedcba"]]},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true},
+    {"name": "10000 different words of 14 letters", "file": "large_input.json.gz", "large": true}
+  ]
+}

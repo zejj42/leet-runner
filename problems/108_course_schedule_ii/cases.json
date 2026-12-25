@@ -1,0 +1,29 @@
+{
+  "function": "findOrder",
+  "params": [
+    {"name": "numCourses", "type": "integer"},
+    {"name": "prerequisites", "type": "integer[][]"}
+  ],
+  "returns": "integer[]",
+  "compare": "exact",
+  "cases": [
+    {"name": "example 1", "args": [2, [[1, 0]]], "expected": [0, 1]},
+    {"name": "example 2", "args": [4, [[1, 0], [2, 0], [3, 1], [3, 2]]], "expected": [0, 2, 1, 3]},
+    {"name": "example 3", "args": [1, []], "expected": [0]},
+    {"name": "two courses that need each other", "args": [2, [[0, 1], [1, 0]]], "expected": []},
+    {"name": "several courses, no pairs", "args": [4, []], "expected": [0, 1, 2, 3]},
+    {"name": "a chain from the highest number", "args": [4, [[0, 1], [1, 2], [2, 3]]], "expected": [3, 2, 1, 0]},
+    {"name": "a ring of three", "args": [3, [[1, 0], [2, 1], [0, 2]]], "expected": []},
+    {"name": "a free course beside a ring", "args": [4, [[2, 1], [3, 2], [1, 3]]], "expected": []},
+    {"name": "a ring after a free start", "args": [4, [[1, 0], [2, 1], [3, 2], [1, 3]]], "expected": []},
+    {"name": "two separate chains", "args": [6, [[1, 0], [2, 1], [4, 3], [5, 4]]], "expected": [0, 3, 1, 4, 2, 5]},
+    {"name": "one course needs all others", "args": [5, [[0, 1], [0, 2], [0, 3], [0, 4]]], "expected": [1, 2, 3, 4, 0]},
+    {"name": "all others need one course", "args": [5, [[0, 4], [1, 4], [2, 4], [3, 4]]], "expected": [4, 0, 1, 2, 3]},
+    {"name": "a short way and a long way", "args": [4, [[3, 0], [1, 0], [2, 1], [3, 2]]], "expected": [0, 1, 2, 3]},
+    {"name": "two pairs joining late", "args": [5, [[4, 2], [4, 3], [2, 0], [3, 1]]], "expected": [0, 1, 2, 3, 4]},
+    {"name": "every pair both ways", "args": [3, [[0, 1], [1, 0], [0, 2], [2, 0], [1, 2], [2, 1]]], "expected": []},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true},
+    {"name": "2000 courses in a long chain", "file": "large_input.json.gz", "large": true},
+    {"name": "2000 courses, the chain closed into a ring", "file": "large_input_2.json.gz", "large": true}
+  ]
+}

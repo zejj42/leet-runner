@@ -1,0 +1,27 @@
+{
+  "function": "largestNumber",
+  "params": [
+    {"name": "nums", "type": "integer[]"}
+  ],
+  "returns": "string",
+  "compare": "exact",
+  "cases": [
+    {"name": "example 1", "args": [[10, 2]], "expected": "210"},
+    {"name": "example 2", "args": [[3, 30, 34, 5, 9]], "expected": "9534330"},
+    {"name": "one number", "args": [[7]], "expected": "7"},
+    {"name": "a one and a longer number", "args": [[1, 110]], "expected": "1110"},
+    {"name": "a single zero", "args": [[0]], "expected": "0"},
+    {"name": "only zeros", "args": [[0, 0, 0]], "expected": "0"},
+    {"name": "zeros and a one", "args": [[0, 1, 0]], "expected": "100"},
+    {"name": "one digit each", "args": [[1, 9, 4, 7]], "expected": "9741"},
+    {"name": "a number and its beginning, small tail", "args": [[30, 3]], "expected": "330"},
+    {"name": "a number and its beginning, large tail", "args": [[3, 34]], "expected": "343"},
+    {"name": "repeated pattern", "args": [[12, 1212, 121]], "expected": "121212121"},
+    {"name": "same first digit", "args": [[824, 8247]], "expected": "8248247"},
+    {"name": "ends lower than it starts", "args": [[432, 43243, 4]], "expected": "443243432"},
+    {"name": "the largest value twice", "args": [[1000000000, 1000000000]], "expected": "10000000001000000000"},
+    {"name": "large value beside a nine", "args": [[1000000000, 9]], "expected": "91000000000"},
+    {"name": "equal numbers among others", "args": [[5, 50, 5, 56]], "expected": "565550"},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true}
+  ]
+}

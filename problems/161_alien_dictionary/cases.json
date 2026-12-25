@@ -1,0 +1,29 @@
+{
+  "function": "alienOrder",
+  "params": [
+    {"name": "words", "type": "string[]"}
+  ],
+  "returns": "string",
+  "compare": "exact",
+  "cases": [
+    {"name": "example 1", "args": [["wrt", "wrf", "er", "ett", "rftt"]], "expected": "wertf"},
+    {"name": "example 2", "args": [["z", "x"]], "expected": "zx"},
+    {"name": "example 3", "args": [["z", "x", "z"]], "expected": ""},
+    {"name": "one word, one letter", "args": [["z"]], "expected": "z"},
+    {"name": "one word, several letters", "args": [["abcab"]], "expected": "abc"},
+    {"name": "the same word twice", "args": [["ab", "ab"]], "expected": "ab"},
+    {"name": "longer word before its own beginning", "args": [["abc", "ab"]], "expected": ""},
+    {"name": "a word before a longer one that begins with it", "args": [["ab", "abc"]], "expected": "abc"},
+    {"name": "letters that never decide anything", "args": [["ax", "bx"]], "expected": "axb"},
+    {"name": "reverse of our alphabet", "args": [["zy", "zx", "yx"]], "expected": "zyx"},
+    {"name": "three letters in a ring", "args": [["a", "b", "c", "a"]], "expected": ""},
+    {"name": "ring apart from the first letters", "args": [["ca", "cb", "da", "db", "xb", "xa"]], "expected": ""},
+    {"name": "two chains of letters", "args": [["ab", "ac", "bb", "bd"]], "expected": "abcd"},
+    {"name": "the same rule given twice", "args": [["a", "b", "ca", "cb"]], "expected": "abc"},
+    {"name": "a rule given twice, and another for the same letter", "args": [["a", "b", "ca", "cb", "dw", "dx", "db"]], "expected": "awxbcd"},
+    {"name": "difference at the second letter", "args": [["ac", "ab", "zc", "zb"]], "expected": "aczb"},
+    {"name": "later letters in another order", "args": [["ba", "ab"]], "expected": "ba"},
+    {"name": "contradiction at the end of the list", "args": [["a", "b", "bc", "ba", "ca", "bz"]], "expected": ""},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true}
+  ]
+}

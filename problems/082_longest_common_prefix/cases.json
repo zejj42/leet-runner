@@ -1,0 +1,25 @@
+{
+  "function": "longestCommonPrefix",
+  "params": [
+    {"name": "strs", "type": "string[]"}
+  ],
+  "returns": "string",
+  "compare": "exact",
+  "cases": [
+    {"name": "example 1", "args": [["flower", "flow", "flight"]], "expected": "fl"},
+    {"name": "example 2", "args": [["dog", "racecar", "car"]], "expected": ""},
+    {"name": "a single word", "args": [["alone"]], "expected": "alone"},
+    {"name": "a single empty word", "args": [[""]], "expected": ""},
+    {"name": "an empty word among others", "args": [["abc", "", "abd"]], "expected": ""},
+    {"name": "all words the same", "args": [["same", "same", "same"]], "expected": "same"},
+    {"name": "the first word is the shortest", "args": [["in", "inner", "input"]], "expected": "in"},
+    {"name": "the second word is the shortest", "args": [["inner", "in", "input"]], "expected": "in"},
+    {"name": "the odd word comes third", "args": [["start", "stack", "apple"]], "expected": ""},
+    {"name": "the first and last words agree longest", "args": [["planet", "pony", "plane"]], "expected": "p"},
+    {"name": "letters agree again after a difference", "args": [["abcde", "abxde"]], "expected": "ab"},
+    {"name": "only the first letter is shared", "args": [["ab", "ac"]], "expected": "a"},
+    {"name": "a shared ending only", "args": [["walking", "talking"]], "expected": ""},
+    {"name": "long words that differ at the end", "args": [["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]], "expected": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true}
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "function": "findDuplicate",
+  "params": [
+    {"name": "nums", "type": "integer[]"}
+  ],
+  "returns": "integer",
+  "compare": "exact",
+  "cases": [
+    {"name": "example 1", "args": [[1, 3, 4, 2, 2]], "expected": 2},
+    {"name": "example 2", "args": [[3, 1, 3, 4, 2]], "expected": 3},
+    {"name": "example 3", "args": [[3, 3, 3, 3, 3]], "expected": 3},
+    {"name": "the smallest list", "args": [[1, 1]], "expected": 1},
+    {"name": "the repeat is one", "args": [[1, 3, 4, 1, 2]], "expected": 1},
+    {"name": "the repeat is the largest value", "args": [[4, 1, 4, 2, 3]], "expected": 4},
+    {"name": "the two copies side by side at the start", "args": [[2, 2, 1, 3]], "expected": 2},
+    {"name": "the copies at both ends", "args": [[3, 1, 2, 4, 3]], "expected": 3},
+    {"name": "three copies, some values missing", "args": [[2, 5, 2, 2, 1, 3]], "expected": 2},
+    {"name": "every entry the same, the largest", "args": [[4, 4, 4, 4, 4]], "expected": 4},
+    {"name": "the list in rising order", "args": [[1, 2, 3, 4, 4, 5]], "expected": 4},
+    {"name": "the smallest value last", "args": [[2, 3, 4, 5, 6, 3, 1]], "expected": 3},
+    {"name": "many copies of a middle value", "args": [[3, 3, 3, 1, 3, 3, 6]], "expected": 3},
+    {"name": "three entries", "args": [[2, 1, 2]], "expected": 2},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true},
+    {"name": "100001 entries in rising order", "file": "large_input.json.gz", "large": true},
+    {"name": "100001 entries, every other one the same", "file": "large_input_2.json.gz", "large": true}
+  ]
+}

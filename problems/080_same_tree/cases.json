@@ -1,0 +1,30 @@
+{
+  "function": "isSameTree",
+  "params": [
+    {"name": "p", "type": "TreeNode"},
+    {"name": "q", "type": "TreeNode"}
+  ],
+  "returns": "boolean",
+  "compare": "exact",
+  "cases": [
+    {"name": "example 1", "args": [[1, 2, 3], [1, 2, 3]], "expected": true},
+    {"name": "example 2", "args": [[1, 2], [1, null, 2]], "expected": false},
+    {"name": "example 3", "args": [[1, 2, 1], [1, 1, 2]], "expected": false},
+    {"name": "both empty", "args": [[], []], "expected": true},
+    {"name": "first empty", "args": [[], [1]], "expected": false},
+    {"name": "second empty", "args": [[0], []], "expected": false},
+    {"name": "single equal nodes", "args": [[5], [5]], "expected": true},
+    {"name": "single different nodes", "args": [[5], [-5]], "expected": false},
+    {"name": "one zero against nothing below it", "args": [[1, 0], [1]], "expected": false},
+    {"name": "second has one node more", "args": [[1, 2, 3], [1, 2, 3, 4]], "expected": false},
+    {"name": "first has one node more", "args": [[1, 2, 3, null, 4], [1, 2, 3]], "expected": false},
+    {"name": "different root, same children", "args": [[1, 2, 3], [9, 2, 3]], "expected": false},
+    {"name": "only the last right value differs", "args": [[1, 2, 3, 4, 5, 6, 7], [1, 2, 3, 4, 5, 6, 8]], "expected": false},
+    {"name": "only the deepest left value differs", "args": [[1, 2, 3, 4], [1, 2, 3, 5]], "expected": false},
+    {"name": "mirror images", "args": [[1, 2, 3], [1, 3, 2]], "expected": false},
+    {"name": "same values in another shape", "args": [[2, 1, 3], [1, null, 2, null, 3]], "expected": false},
+    {"name": "same list of values in order, different root", "args": [[2, 1], [1, null, 2]], "expected": false},
+    {"name": "limits of the values", "args": [[-10000, 10000, -10000], [-10000, 10000, -10000]], "expected": true},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true}
+  ]
+}

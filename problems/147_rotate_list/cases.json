@@ -1,0 +1,27 @@
+{
+  "function": "rotateRight",
+  "params": [
+    {"name": "head", "type": "ListNode"},
+    {"name": "k", "type": "integer"}
+  ],
+  "returns": "ListNode",
+  "compare": "exact",
+  "cases": [
+    {"name": "example 1", "args": [[1, 2, 3, 4, 5], 2], "expected": [4, 5, 1, 2, 3]},
+    {"name": "example 2", "args": [[0, 1, 2], 4], "expected": [2, 0, 1]},
+    {"name": "an empty list", "args": [[], 0], "expected": []},
+    {"name": "an empty list and a large k", "args": [[], 5], "expected": []},
+    {"name": "one node", "args": [[1], 99], "expected": [1]},
+    {"name": "k is zero", "args": [[1, 2, 3], 0], "expected": [1, 2, 3]},
+    {"name": "k is one", "args": [[1, 2, 3, 4], 1], "expected": [4, 1, 2, 3]},
+    {"name": "k equals the length", "args": [[1, 2, 3, 4], 4], "expected": [1, 2, 3, 4]},
+    {"name": "k is one less than the length", "args": [[1, 2, 3, 4], 3], "expected": [2, 3, 4, 1]},
+    {"name": "k is one more than the length", "args": [[1, 2, 3, 4], 5], "expected": [4, 1, 2, 3]},
+    {"name": "k is many times the length", "args": [[1, 2, 3], 3002], "expected": [2, 3, 1]},
+    {"name": "two nodes and odd k", "args": [[1, 2], 3], "expected": [2, 1]},
+    {"name": "repeated values", "args": [[1, 1, 2, 1, 1], 2], "expected": [1, 1, 1, 1, 2]},
+    {"name": "the largest k", "args": [[-100, 0, 100, 7, 8, 9, 10], 2000000000], "expected": [100, 7, 8, 9, 10, -100, 0]},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true},
+    {"name": "five hundred nodes and a huge k", "file": "large_input.json.gz", "large": true}
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "function": "numBusesToDestination",
+  "params": [
+    {"name": "routes", "type": "integer[][]"},
+    {"name": "source", "type": "integer"},
+    {"name": "target", "type": "integer"}
+  ],
+  "returns": "integer",
+  "compare": "exact",
+  "cases": [
+    {"name": "example 1", "args": [[[1, 2, 7], [3, 6, 7]], 1, 6], "expected": 2},
+    {"name": "example 2", "args": [[[7, 12], [4, 5, 15], [6], [15, 19], [9, 12, 13]], 15, 12], "expected": -1},
+    {"name": "already at the target", "args": [[[1, 2], [3, 4]], 3, 3], "expected": 0},
+    {"name": "start and target equal, on no route", "args": [[[1, 2]], 9, 9], "expected": 0},
+    {"name": "one route holds both", "args": [[[5, 8, 11, 14]], 14, 5], "expected": 1},
+    {"name": "target on no route", "args": [[[1, 2, 3]], 1, 7], "expected": -1},
+    {"name": "start on no route", "args": [[[1, 2, 3]], 7, 1], "expected": -1},
+    {"name": "two groups of routes apart", "args": [[[1, 2], [2, 3], [4, 5], [5, 6]], 1, 6], "expected": -1},
+    {"name": "three buses in a row", "args": [[[1, 2], [2, 3], [3, 4]], 1, 4], "expected": 3},
+    {"name": "a short way listed last", "args": [[[1, 2], [2, 3], [3, 4], [4, 5], [1, 9], [9, 5]], 1, 5], "expected": 2},
+    {"name": "start served by two routes", "args": [[[1, 2, 3], [1, 4], [4, 5]], 1, 5], "expected": 2},
+    {"name": "stops zero and the highest", "args": [[[0, 500000], [500000, 999999]], 0, 999999], "expected": 2},
+    {"name": "many stops shared by two routes", "args": [[[1, 2, 3, 4], [4, 3, 2, 5], [5, 6]], 1, 6], "expected": 3},
+    {"name": "a long way round one route", "args": [[[7, 1, 2, 3, 4, 5, 6], [6, 8]], 7, 8], "expected": 2},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true},
+    {"name": "500 routes joined end to end", "file": "large_input.json.gz", "large": true},
+    {"name": "500 routes, target on none", "file": "large_input_2.json.gz", "large": true}
+  ]
+}

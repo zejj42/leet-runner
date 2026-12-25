@@ -1,0 +1,19 @@
+{
+  "class": "WordDictionary",
+  "compare": "exact",
+  "cases": [
+    {"name": "example 1", "ops": ["WordDictionary", "addWord", "addWord", "addWord", "search", "search", "search", "search"], "args": [[], ["bad"], ["dad"], ["mad"], ["pad"], ["bad"], [".ad"], ["b.."]], "expected": [null, null, null, null, false, true, true, true]},
+    {"name": "search before anything is added", "ops": ["WordDictionary", "search", "search", "search"], "args": [[], ["a"], ["."], [".."]], "expected": [null, false, false, false]},
+    {"name": "one letter", "ops": ["WordDictionary", "addWord", "search", "search", "search", "search"], "args": [[], ["a"], ["a"], ["b"], ["."], [".."]], "expected": [null, null, true, false, true, false]},
+    {"name": "a beginning of a stored word", "ops": ["WordDictionary", "addWord", "search", "search", "search", "search", "search"], "args": [[], ["apple"], ["app"], ["appl"], ["apple"], ["apples"], ["ap."]], "expected": [null, null, false, false, true, false, false]},
+    {"name": "a stored word and its beginning", "ops": ["WordDictionary", "addWord", "addWord", "search", "search", "search", "search", "search"], "args": [[], ["ab"], ["abc"], ["ab"], ["abc"], ["a"], ["ab."], ["abcd"]], "expected": [null, null, null, true, true, false, true, false]},
+    {"name": "the same word twice", "ops": ["WordDictionary", "addWord", "addWord", "search", "search", "search"], "args": [[], ["hi"], ["hi"], ["hi"], ["h."], [".i"]], "expected": [null, null, null, true, true, true]},
+    {"name": "dot first and last", "ops": ["WordDictionary", "addWord", "addWord", "search", "search", "search", "search", "search"], "args": [[], ["cat"], ["dog"], [".at"], ["ca."], [".o."], ["..x"], ["c.g"]], "expected": [null, null, null, true, true, true, false, false]},
+    {"name": "two dots", "ops": ["WordDictionary", "addWord", "search", "search", "search", "search", "search"], "args": [[], ["word"], ["w..d"], ["..rd"], ["wo.."], ["w..k"], [".or."]], "expected": [null, null, true, true, true, false, true]},
+    {"name": "letters from two different words", "ops": ["WordDictionary", "addWord", "addWord", "search", "search", "search", "search"], "args": [[], ["ab"], ["cd"], ["ad"], ["cb"], ["a."], [".d"]], "expected": [null, null, null, false, false, true, true]},
+    {"name": "search between additions", "ops": ["WordDictionary", "search", "addWord", "search", "addWord", "search", "search"], "args": [[], ["b."], ["ba"], ["b."], ["c"], ["c"], ["."]], "expected": [null, false, null, true, null, true, true]},
+    {"name": "longest words", "ops": ["WordDictionary", "addWord", "search", "search", "search", "search"], "args": [[], ["zzzzzzzzzzzzzzzzzzzzzzzzz"], ["zzzzzzzzzzzzzzzzzzzzzzzzz"], ["zzzzzzzzzzzzzzzzzzzzzzz.."], ["zzzzzzzzzzzzzzzzzzzzzzzz"], ["..zzzzzzzzzzzzzzzzzzzzzzy"]], "expected": [null, null, true, true, false, false]},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true},
+    {"name": "10000 calls with words of 25 letters", "file": "large_input.json.gz", "large": true}
+  ]
+}

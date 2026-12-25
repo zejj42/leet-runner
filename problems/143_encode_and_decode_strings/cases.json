@@ -1,0 +1,29 @@
+{
+  "class": "Codec",
+  "round_trip": ["encode", "decode"],
+  "params": [
+    {"name": "strs", "type": "string[]"}
+  ],
+  "returns": "list<string>",
+  "compare": "exact",
+  "cases": [
+    {"name": "example 1", "args": [["Hello", "World"]], "expected": ["Hello", "World"]},
+    {"name": "example 2", "args": [[""]], "expected": [""]},
+    {"name": "several empty strings", "args": [["", "", ""]], "expected": ["", "", ""]},
+    {"name": "empty strings around a word", "args": [["", "a", ""]], "expected": ["", "a", ""]},
+    {"name": "commas and spaces", "args": [["a,b", " ", ", ", ""]], "expected": ["a,b", " ", ", ", ""]},
+    {"name": "a number and a hash", "args": [["3#abc", "#", "12#"]], "expected": ["3#abc", "#", "12#"]},
+    {"name": "digits only", "args": [["1", "23", "456"]], "expected": ["1", "23", "456"]},
+    {"name": "slashes and colons", "args": [["/:", "\\", "\\/", ":;"]], "expected": ["/:", "\\", "\\/", ":;"]},
+    {"name": "quotes and brackets", "args": [["[\"a\",\"b\"]", "'", "\""]], "expected": ["[\"a\",\"b\"]", "'", "\""]},
+    {"name": "line breaks and tabs", "args": [["\n", "\t", "a\nb", "\r\n"]], "expected": ["\n", "\t", "a\nb", "\r\n"]},
+    {"name": "the first and the last character code", "args": [["\u0000", "ÿ", "\u0000\u0000"]], "expected": ["\u0000", "ÿ", "\u0000\u0000"]},
+    {"name": "spaces at both ends", "args": [["  a  ", " "]], "expected": ["  a  ", " "]},
+    {"name": "the same word twice", "args": [["we", "we"]], "expected": ["we", "we"]},
+    {"name": "words that look like separators", "args": [["|", "||", "<sep>", "%", "%%"]], "expected": ["|", "||", "<sep>", "%", "%%"]},
+    {"name": "minus one and none", "args": [["-1", "None", "null", ""]], "expected": ["-1", "None", "null", ""]},
+    {"name": "a word of 200 letters and an empty one", "args": [["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", ""]], "expected": ["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", ""]},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true},
+    {"name": "200 strings of 200 characters of every kind", "file": "large_input.json.gz", "large": true}
+  ]
+}

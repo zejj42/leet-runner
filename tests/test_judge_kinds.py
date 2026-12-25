@@ -1,8 +1,11 @@
 """The problems that need more than plain values: nodes picked from a tree, graphs, functions LeetCode supplies,
 pairs of methods that undo each other, and random answers."""
 
+import random
+
 import pytest
 
+from leetkit.checks import follows_weights
 from leetkit.judge import WrongAnswer
 
 from helpers import judge, problem
@@ -122,3 +125,10 @@ def test_random_picks_are_judged_on_their_odds_and_always_the_same_way(tmp_path)
     said = wrong(problem(tmp_path, right.replace(", self.w)", ")"), PICKER, PICKER_CHECK))
     assert "about 1000 were due" in said and "Expected" not in said                # there is no one answer to show
     assert "not possible" in wrong(problem(tmp_path, right.replace("[0, 1]", "[0, 2]"), PICKER, PICKER_CHECK))
+
+
+def test_many_values_are_compared_with_their_weights_in_groups():
+    weights, rng = {value: 1 for value in range(5000)}, random.Random(1)
+    assert follows_weights([rng.randrange(5000) for _ in range(5000)], weights) is True
+    said = follows_weights([rng.randrange(2500) for _ in range(5000)], weights)
+    assert said.startswith("0 to 249 came up ") and said.endswith("about 250 were due")

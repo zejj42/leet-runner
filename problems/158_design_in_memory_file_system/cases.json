@@ -1,0 +1,22 @@
+{
+  "class": "FileSystem",
+  "compare": "exact",
+  "cases": [
+    {"name": "example 1", "ops": ["FileSystem", "ls", "mkdir", "addContentToFile", "ls", "readContentFromFile"], "args": [[], ["/"], ["/a/b/c"], ["/a/b/c/d", "hello"], ["/"], ["/a/b/c/d"]], "expected": [null, [], null, null, ["a"], "hello"]},
+    {"name": "listing a file", "ops": ["FileSystem", "addContentToFile", "ls"], "args": [[], ["/note", "hi"], ["/note"]], "expected": [null, null, ["note"]]},
+    {"name": "listing a file deep down", "ops": ["FileSystem", "mkdir", "addContentToFile", "ls"], "args": [[], ["/a/b"], ["/a/b/note", "hi"], ["/a/b/note"]], "expected": [null, null, null, ["note"]]},
+    {"name": "content added twice", "ops": ["FileSystem", "addContentToFile", "addContentToFile", "readContentFromFile"], "args": [[], ["/f", "abc"], ["/f", "def"], ["/f"]], "expected": [null, null, null, "abcdef"]},
+    {"name": "names created out of order", "ops": ["FileSystem", "mkdir", "mkdir", "addContentToFile", "mkdir", "ls"], "args": [[], ["/z"], ["/b"], ["/m", "x"], ["/a"], ["/"]], "expected": [null, null, null, null, null, ["a", "b", "m", "z"]]},
+    {"name": "an empty directory", "ops": ["FileSystem", "mkdir", "ls"], "args": [[], ["/a/b"], ["/a/b"]], "expected": [null, null, []]},
+    {"name": "each directory on the way", "ops": ["FileSystem", "mkdir", "ls", "ls", "ls"], "args": [[], ["/a/b/c"], ["/"], ["/a"], ["/a/b"]], "expected": [null, null, ["a"], ["b"], ["c"]]},
+    {"name": "the same directory made twice", "ops": ["FileSystem", "mkdir", "addContentToFile", "mkdir", "ls", "readContentFromFile"], "args": [[], ["/a"], ["/a/f", "x"], ["/a"], ["/a"], ["/a/f"]], "expected": [null, null, null, null, ["f"], "x"]},
+    {"name": "a new directory beside a file", "ops": ["FileSystem", "mkdir", "addContentToFile", "mkdir", "ls"], "args": [[], ["/a"], ["/a/f", "x"], ["/a/b"], ["/a"]], "expected": [null, null, null, null, ["b", "f"]]},
+    {"name": "the same name in two places", "ops": ["FileSystem", "mkdir", "mkdir", "addContentToFile", "addContentToFile", "readContentFromFile", "readContentFromFile"], "args": [[], ["/a/x"], ["/x"], ["/a/x/f", "one"], ["/x/f", "two"], ["/a/x/f"], ["/x/f"]], "expected": [null, null, null, null, null, "one", "two"]},
+    {"name": "a name that begins another name", "ops": ["FileSystem", "mkdir", "mkdir", "addContentToFile", "ls", "ls", "ls"], "args": [[], ["/ab"], ["/a"], ["/ab/f", "x"], ["/a"], ["/ab"], ["/"]], "expected": [null, null, null, null, [], ["f"], ["a", "ab"]]},
+    {"name": "a directory longer in the tree than its neighbour", "ops": ["FileSystem", "mkdir", "mkdir", "ls", "ls"], "args": [[], ["/a/b/c/d"], ["/a/e"], ["/a"], ["/a/b/c"]], "expected": [null, null, null, ["b", "e"], ["d"]]},
+    {"name": "content with spaces", "ops": ["FileSystem", "addContentToFile", "addContentToFile", "readContentFromFile"], "args": [[], ["/f", "a b  c"], ["/f", " d"], ["/f"]], "expected": [null, null, null, "a b  c d"]},
+    {"name": "files in the root", "ops": ["FileSystem", "addContentToFile", "addContentToFile", "ls", "readContentFromFile"], "args": [[], ["/b", "x"], ["/a", "y"], ["/"], ["/b"]], "expected": [null, null, null, ["a", "b"], "x"]},
+    {"name": "a file named like its directory", "ops": ["FileSystem", "mkdir", "addContentToFile", "ls", "ls", "ls"], "args": [[], ["/a/a"], ["/a/a/a", "x"], ["/a/a/a"], ["/a/a"], ["/a"]], "expected": [null, null, null, ["a"], ["a"], ["a"]]},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true}
+  ]
+}

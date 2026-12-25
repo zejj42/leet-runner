@@ -1,0 +1,24 @@
+{
+  "function": "missingNumber",
+  "params": [
+    {"name": "nums", "type": "integer[]"}
+  ],
+  "returns": "integer",
+  "compare": "exact",
+  "cases": [
+    {"name": "example 1", "args": [[3, 0, 1]], "expected": 2},
+    {"name": "example 2", "args": [[0, 1]], "expected": 2},
+    {"name": "example 3", "args": [[9, 6, 4, 2, 3, 5, 7, 0, 1]], "expected": 8},
+    {"name": "only zero", "args": [[0]], "expected": 1},
+    {"name": "only one", "args": [[1]], "expected": 0},
+    {"name": "zero is absent", "args": [[3, 1, 2]], "expected": 0},
+    {"name": "the top number is absent, shuffled", "args": [[2, 0, 3, 1]], "expected": 4},
+    {"name": "one is absent, in order", "args": [[0, 2, 3, 4]], "expected": 1},
+    {"name": "one below the top is absent", "args": [[4, 1, 0, 2]], "expected": 3},
+    {"name": "in falling order", "args": [[5, 4, 2, 1, 0]], "expected": 3},
+    {"name": "the list starts with its largest number", "args": [[6, 0, 1, 2, 4, 5]], "expected": 3},
+    {"name": "two numbers without zero", "args": [[2, 1]], "expected": 0},
+    {"name": "two numbers without one", "args": [[2, 0]], "expected": 1},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true}
+  ]
+}

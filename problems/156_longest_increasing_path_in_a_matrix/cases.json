@@ -1,0 +1,28 @@
+{
+  "function": "longestIncreasingPath",
+  "params": [
+    {"name": "matrix", "type": "integer[][]"}
+  ],
+  "returns": "integer",
+  "compare": "exact",
+  "cases": [
+    {"name": "example 1", "args": [[[9, 9, 4], [6, 6, 8], [2, 1, 1]]], "expected": 4},
+    {"name": "example 2", "args": [[[3, 4, 5], [3, 2, 6], [2, 2, 1]]], "expected": 4},
+    {"name": "example 3", "args": [[[1]]], "expected": 1},
+    {"name": "one row rising", "args": [[[1, 2, 3, 4]]], "expected": 4},
+    {"name": "one row falling", "args": [[[4, 3, 2, 1]]], "expected": 4},
+    {"name": "one column", "args": [[[2], [5], [9], [1]]], "expected": 3},
+    {"name": "all the same value", "args": [[[7, 7], [7, 7]]], "expected": 1},
+    {"name": "two equal neighbours in a rise", "args": [[[1, 2, 2, 3]]], "expected": 2},
+    {"name": "a winding path", "args": [[[1, 2, 3], [6, 5, 4], [7, 8, 9]]], "expected": 9},
+    {"name": "largest values", "args": [[[2147483647, 0], [2147483646, 1]]], "expected": 4},
+    {"name": "zero surrounded by larger", "args": [[[5, 4, 5], [3, 0, 3], [5, 4, 5]]], "expected": 3},
+    {"name": "larger values only on the diagonal", "args": [[[1, 0], [0, 2]]], "expected": 2},
+    {"name": "rising along both ends of a row", "args": [[[3, 2, 1, 2, 3, 4]]], "expected": 4},
+    {"name": "path going up and left", "args": [[[9, 8, 7], [2, 1, 6], [3, 4, 5]]], "expected": 9},
+    {"name": "two rows of two rising in order", "args": [[[1, 2], [3, 4]]], "expected": 3},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true},
+    {"name": "200 by 200, rising to one corner", "file": "large_input.json.gz", "large": true},
+    {"name": "200 by 200, rising row by row in alternating directions", "file": "large_input_2.json.gz", "large": true}
+  ]
+}

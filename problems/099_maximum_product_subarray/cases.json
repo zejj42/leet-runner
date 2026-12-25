@@ -1,0 +1,30 @@
+{
+  "function": "maxProduct",
+  "params": [
+    {"name": "nums", "type": "integer[]"}
+  ],
+  "returns": "integer",
+  "compare": "exact",
+  "cases": [
+    {"name": "example 1", "args": [[2, 3, -2, 4]], "expected": 6},
+    {"name": "example 2", "args": [[-2, 0, -1]], "expected": 0},
+    {"name": "one positive", "args": [[7]], "expected": 7},
+    {"name": "one negative", "args": [[-3]], "expected": -3},
+    {"name": "one zero", "args": [[0]], "expected": 0},
+    {"name": "two negatives", "args": [[-4, -5]], "expected": 20},
+    {"name": "negative then zero", "args": [[-2, 0]], "expected": 0},
+    {"name": "zeros between negatives", "args": [[-3, 0, -5]], "expected": 0},
+    {"name": "three negatives", "args": [[-2, -3, -4]], "expected": 12},
+    {"name": "one negative in the middle", "args": [[2, 3, -1, 4, 5]], "expected": 20},
+    {"name": "best after a zero", "args": [[2, 3, 0, 4, 5]], "expected": 20},
+    {"name": "best before a zero", "args": [[6, 7, 0, 2, 3]], "expected": 42},
+    {"name": "even count of negatives", "args": [[2, -5, -2, -4, 3]], "expected": 24},
+    {"name": "small drop to negative then rise", "args": [[3, -1, 4]], "expected": 4},
+    {"name": "large ends around a negative", "args": [[8, 9, -10, 7]], "expected": 72},
+    {"name": "all ones and minus ones", "args": [[1, -1, 1, -1, 1]], "expected": 1},
+    {"name": "nine tens", "args": [[10, 10, 10, 10, 10, 10, 10, 10, 10]], "expected": 1000000000},
+    {"name": "a large pair between two zeros", "args": [[1, 0, 4, 5, 0, 1]], "expected": 20},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true},
+    {"name": "20000 values, no zeros", "file": "large_input.json.gz", "large": true}
+  ]
+}

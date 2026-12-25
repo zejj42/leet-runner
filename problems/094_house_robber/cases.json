@@ -1,0 +1,28 @@
+{
+  "function": "rob",
+  "params": [
+    {"name": "nums", "type": "integer[]"}
+  ],
+  "returns": "integer",
+  "compare": "exact",
+  "cases": [
+    {"name": "example 1", "args": [[1, 2, 3, 1]], "expected": 4},
+    {"name": "example 2", "args": [[2, 7, 9, 3, 1]], "expected": 12},
+    {"name": "a single house", "args": [[7]], "expected": 7},
+    {"name": "a single empty house", "args": [[0]], "expected": 0},
+    {"name": "two, larger first", "args": [[9, 4]], "expected": 9},
+    {"name": "two, larger second", "args": [[4, 9]], "expected": 9},
+    {"name": "large values at both ends", "args": [[10, 1, 1, 10]], "expected": 20},
+    {"name": "large value in the middle", "args": [[3, 20, 3]], "expected": 20},
+    {"name": "all equal, odd count", "args": [[5, 5, 5, 5, 5]], "expected": 15},
+    {"name": "all zeros", "args": [[0, 0, 0, 0]], "expected": 0},
+    {"name": "rising values", "args": [[1, 2, 3, 4, 5, 6]], "expected": 12},
+    {"name": "falling values", "args": [[6, 5, 4, 3, 2, 1]], "expected": 12},
+    {"name": "two large neighbours among small ones", "args": [[1, 50, 60, 1, 1]], "expected": 62},
+    {"name": "three empty houses between", "args": [[100, 0, 0, 0, 100]], "expected": 200},
+    {"name": "largest value everywhere, six houses", "args": [[400, 400, 400, 400, 400, 400]], "expected": 1200},
+    {"name": "middle one slightly largest", "args": [[3, 4, 3]], "expected": 6},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true},
+    {"name": "100 random values", "file": "large_input.json.gz", "large": true}
+  ]
+}

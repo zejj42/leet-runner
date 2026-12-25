@@ -1,0 +1,22 @@
+{
+  "function": "reverseBits",
+  "params": [
+    {"name": "n", "type": "integer"}
+  ],
+  "returns": "integer",
+  "compare": "exact",
+  "cases": [
+    {"name": "example 1", "args": [43261596], "expected": 964176192},
+    {"name": "example 2", "args": [2147483644], "expected": 1073741822},
+    {"name": "zero", "args": [0], "expected": 0},
+    {"name": "two", "args": [2], "expected": 1073741824},
+    {"name": "the largest value", "args": [2147483646], "expected": 2147483646},
+    {"name": "only the highest allowed bit", "args": [1073741824], "expected": 2},
+    {"name": "six", "args": [6], "expected": 1610612736},
+    {"name": "a low block of ones", "args": [65534], "expected": 2147418112},
+    {"name": "a high block of ones", "args": [2147418112], "expected": 65534},
+    {"name": "alternating bits", "args": [715827882], "expected": 1431655764},
+    {"name": "the same forwards and backwards", "args": [98304], "expected": 98304},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true}
+  ]
+}

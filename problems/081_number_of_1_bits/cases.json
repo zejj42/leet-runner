@@ -1,0 +1,23 @@
+{
+  "function": "hammingWeight",
+  "params": [
+    {"name": "n", "type": "integer"}
+  ],
+  "returns": "integer",
+  "compare": "exact",
+  "cases": [
+    {"name": "example 1", "args": [11], "expected": 3},
+    {"name": "example 2", "args": [128], "expected": 1},
+    {"name": "example 3", "args": [2147483645], "expected": 30},
+    {"name": "one", "args": [1], "expected": 1},
+    {"name": "two", "args": [2], "expected": 1},
+    {"name": "three", "args": [3], "expected": 2},
+    {"name": "the largest value", "args": [2147483647], "expected": 31},
+    {"name": "only the highest bit", "args": [1073741824], "expected": 1},
+    {"name": "the highest and lowest bits", "args": [1073741825], "expected": 2},
+    {"name": "alternating bits", "args": [1431655765], "expected": 16},
+    {"name": "a round decimal number", "args": [1000000000], "expected": 13},
+    {"name": "a lone group of ones in the middle", "args": [3968], "expected": 5},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true}
+  ]
+}

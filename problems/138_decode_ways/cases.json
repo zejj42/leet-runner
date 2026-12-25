@@ -1,0 +1,29 @@
+{
+  "function": "numDecodings",
+  "params": [
+    {"name": "s", "type": "string"}
+  ],
+  "returns": "integer",
+  "compare": "exact",
+  "cases": [
+    {"name": "example 1", "args": ["12"], "expected": 2},
+    {"name": "example 2", "args": ["226"], "expected": 3},
+    {"name": "example 3", "args": ["06"], "expected": 0},
+    {"name": "a single digit", "args": ["7"], "expected": 1},
+    {"name": "a single zero", "args": ["0"], "expected": 0},
+    {"name": "ten", "args": ["10"], "expected": 1},
+    {"name": "twenty six", "args": ["26"], "expected": 2},
+    {"name": "twenty seven", "args": ["27"], "expected": 1},
+    {"name": "a zero after a three", "args": ["30"], "expected": 0},
+    {"name": "two zeros together", "args": ["100"], "expected": 0},
+    {"name": "zeros after tens and twenties", "args": ["1020"], "expected": 1},
+    {"name": "a zero at the end", "args": ["12120"], "expected": 3},
+    {"name": "a zero in the middle", "args": ["2101"], "expected": 1},
+    {"name": "all ones", "args": ["1111111"], "expected": 21},
+    {"name": "large digits", "args": ["9999"], "expected": 1},
+    {"name": "leading zero before more digits", "args": ["0123"], "expected": 0},
+    {"name": "nineteen and twenty", "args": ["1920"], "expected": 2},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true},
+    {"name": "44 ones, then 56 sevens", "file": "large_input.json.gz", "large": true}
+  ]
+}

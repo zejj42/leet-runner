@@ -1,0 +1,31 @@
+{
+  "function": "maximalSquare",
+  "params": [
+    {"name": "matrix", "type": "character[][]"}
+  ],
+  "returns": "integer",
+  "compare": "exact",
+  "cases": [
+    {"name": "example 1", "args": [[["1", "0", "1", "0", "0"], ["1", "0", "1", "1", "1"], ["1", "1", "1", "1", "1"], ["1", "0", "0", "1", "0"]]], "expected": 4},
+    {"name": "example 2", "args": [[["0", "1"], ["1", "0"]]], "expected": 1},
+    {"name": "example 3", "args": [[["0"]]], "expected": 0},
+    {"name": "a single one", "args": [[["1"]]], "expected": 1},
+    {"name": "one row of ones", "args": [[["1", "1", "1", "1"]]], "expected": 1},
+    {"name": "one column of ones", "args": [[["1"], ["1"], ["1"]]], "expected": 1},
+    {"name": "all zeros", "args": [[["0", "0", "0"], ["0", "0", "0"]]], "expected": 0},
+    {"name": "all ones three by three", "args": [[["1", "1", "1"], ["1", "1", "1"], ["1", "1", "1"]]], "expected": 9},
+    {"name": "wide block of ones", "args": [[["1", "1", "1", "1", "1"], ["1", "1", "1", "1", "1"]]], "expected": 4},
+    {"name": "square in the bottom right", "args": [[["0", "0", "0"], ["0", "1", "1"], ["0", "1", "1"]]], "expected": 4},
+    {"name": "square in the top left", "args": [[["1", "1", "0"], ["1", "1", "0"], ["0", "0", "0"]]], "expected": 4},
+    {"name": "a hole in the centre", "args": [[["1", "1", "1"], ["1", "0", "1"], ["1", "1", "1"]]], "expected": 1},
+    {"name": "a plus shape", "args": [[["0", "1", "0"], ["1", "1", "1"], ["0", "1", "0"]]], "expected": 1},
+    {"name": "one corner missing", "args": [[["1", "1", "1"], ["1", "1", "1"], ["1", "1", "0"]]], "expected": 4},
+    {"name": "diagonal ones", "args": [[["1", "0", "0"], ["0", "1", "0"], ["0", "0", "1"]]], "expected": 1},
+    {"name": "an L of ones", "args": [[["1", "0", "0"], ["1", "0", "0"], ["1", "1", "1"]]], "expected": 1},
+    {"name": "zero in the top right", "args": [[["1", "0"], ["1", "1"]]], "expected": 1},
+    {"name": "a hole off centre", "args": [[["1", "1", "1", "1"], ["1", "1", "0", "1"], ["1", "1", "1", "1"]]], "expected": 4},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true},
+    {"name": "300 by 300, all ones", "file": "large_input.json.gz", "large": true},
+    {"name": "300 by 300, mostly ones", "file": "large_input_2.json.gz", "large": true}
+  ]
+}

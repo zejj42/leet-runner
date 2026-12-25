@@ -1,0 +1,29 @@
+{
+  "function": "minKnightMoves",
+  "params": [
+    {"name": "x", "type": "integer"},
+    {"name": "y", "type": "integer"}
+  ],
+  "returns": "integer",
+  "compare": "exact",
+  "cases": [
+    {"name": "example 1", "args": [2, 1], "expected": 1},
+    {"name": "example 2", "args": [5, 5], "expected": 4},
+    {"name": "already there", "args": [0, 0], "expected": 0},
+    {"name": "one square to the side", "args": [1, 0], "expected": 3},
+    {"name": "one square up", "args": [0, 1], "expected": 3},
+    {"name": "one square diagonally", "args": [1, 1], "expected": 2},
+    {"name": "two squares diagonally", "args": [2, 2], "expected": 4},
+    {"name": "two squares to the side", "args": [2, 0], "expected": 2},
+    {"name": "both negative", "args": [-1, -2], "expected": 1},
+    {"name": "one negative, one positive", "args": [-3, 4], "expected": 3},
+    {"name": "next to the start, both negative", "args": [-1, -1], "expected": 2},
+    {"name": "larger second value", "args": [3, 7], "expected": 4},
+    {"name": "a straight line of four", "args": [0, -4], "expected": 2},
+    {"name": "a longer straight line", "args": [30, 0], "expected": 16},
+    {"name": "far along the diagonal", "args": [25, -25], "expected": 18},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true},
+    {"name": "as far as possible, straight", "file": "large_input.json.gz", "large": true},
+    {"name": "as far as possible, diagonal", "file": "large_input_2.json.gz", "large": true}
+  ]
+}

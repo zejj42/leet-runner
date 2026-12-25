@@ -1,0 +1,28 @@
+{
+  "function": "canJump",
+  "params": [
+    {"name": "nums", "type": "integer[]"}
+  ],
+  "returns": "boolean",
+  "compare": "exact",
+  "cases": [
+    {"name": "example 1", "args": [[2, 3, 1, 1, 4]], "expected": true},
+    {"name": "example 2", "args": [[3, 2, 1, 0, 4]], "expected": false},
+    {"name": "a single zero", "args": [[0]], "expected": true},
+    {"name": "a single large value", "args": [[5]], "expected": true},
+    {"name": "zero at the start", "args": [[0, 1]], "expected": false},
+    {"name": "one step to the end", "args": [[1, 0]], "expected": true},
+    {"name": "zero just before the end", "args": [[1, 0, 1]], "expected": false},
+    {"name": "a jump over a zero", "args": [[2, 0, 0]], "expected": true},
+    {"name": "two zeros too wide", "args": [[2, 0, 0, 1]], "expected": false},
+    {"name": "all ones", "args": [[1, 1, 1, 1, 1]], "expected": true},
+    {"name": "largest value first", "args": [[100000, 0, 0, 0]], "expected": true},
+    {"name": "a long jump from the second place", "args": [[1, 5, 0, 0, 0, 0, 0]], "expected": true},
+    {"name": "a long jump that lands on a zero", "args": [[3, 0, 8, 0, 0, 0, 0, 0]], "expected": true},
+    {"name": "zero at the end only", "args": [[2, 2, 1, 1, 0]], "expected": true},
+    {"name": "a late large value out of reach", "args": [[1, 0, 9, 0]], "expected": false},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true},
+    {"name": "10000 values counting down to a zero", "file": "large_input.json.gz", "large": true},
+    {"name": "10000 ones", "file": "large_input_2.json.gz", "large": true}
+  ]
+}

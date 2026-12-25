@@ -1,0 +1,28 @@
+{
+  "function": "isPalindrome",
+  "params": [
+    {"name": "x", "type": "integer"}
+  ],
+  "returns": "boolean",
+  "compare": "exact",
+  "cases": [
+    {"name": "example 1", "args": [121], "expected": true},
+    {"name": "example 2", "args": [-121], "expected": false},
+    {"name": "example 3", "args": [10], "expected": false},
+    {"name": "zero", "args": [0], "expected": true},
+    {"name": "a single digit", "args": [7], "expected": true},
+    {"name": "two equal digits", "args": [11], "expected": true},
+    {"name": "two different digits", "args": [12], "expected": false},
+    {"name": "an even number of digits", "args": [1221], "expected": true},
+    {"name": "minus one", "args": [-1], "expected": false},
+    {"name": "a round hundred", "args": [100], "expected": false},
+    {"name": "zeros inside", "args": [1001], "expected": true},
+    {"name": "first and last digits alike", "args": [1231], "expected": false},
+    {"name": "one pair off in the middle", "args": [123421], "expected": false},
+    {"name": "the smallest value", "args": [-2147483648], "expected": false},
+    {"name": "the largest value", "args": [2147483647], "expected": false},
+    {"name": "a long mirrored number", "args": [2147447412], "expected": true},
+    {"name": "the first half repeated", "args": [1212], "expected": false},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true}
+  ]
+}

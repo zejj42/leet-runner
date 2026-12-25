@@ -1,0 +1,31 @@
+{
+  "function": "pathSum",
+  "params": [
+    {"name": "root", "type": "TreeNode"},
+    {"name": "targetSum", "type": "integer"}
+  ],
+  "returns": "integer",
+  "compare": "exact",
+  "cases": [
+    {"name": "example 1", "args": [[10, 5, -3, 3, 2, null, 11, 3, -2, null, 1], 8], "expected": 3},
+    {"name": "example 2", "args": [[5, 4, 8, 11, null, 13, 4, 7, 2, null, null, 5, 1], 22], "expected": 3},
+    {"name": "empty tree, target zero", "args": [[], 0], "expected": 0},
+    {"name": "one node equal to the target", "args": [[5], 5], "expected": 1},
+    {"name": "one node unlike the target", "args": [[5], 4], "expected": 0},
+    {"name": "the whole path from the root", "args": [[1, 2], 3], "expected": 1},
+    {"name": "a single leaf below the root", "args": [[1, 2, 3], 3], "expected": 2},
+    {"name": "all zeros in a line", "args": [[0, null, 0, null, 0], 0], "expected": 6},
+    {"name": "two children with opposite values", "args": [[1, -2, 2], 1], "expected": 1},
+    {"name": "equal values in sibling branches", "args": [[0, 1, 1], 1], "expected": 4},
+    {"name": "only the root equals the target", "args": [[1, 2, 3], 1], "expected": 1},
+    {"name": "target split across two siblings", "args": [[1, 2, 3], 6], "expected": 0},
+    {"name": "values that cancel along a line", "args": [[1, null, -1, null, 1, null, -1, null, 1], 0], "expected": 6},
+    {"name": "match continues into more matches", "args": [[3, null, 0, null, 0, null, 2, null, -2], 3], "expected": 4},
+    {"name": "negative target", "args": [[-1, -2, -3, -4], -3], "expected": 2},
+    {"name": "large values that cancel", "args": [[1000000000, 1000000000, null, -1000000000, null, -1000000000, null, 7], 7], "expected": 2},
+    {"name": "sum far beyond 32 bits", "args": [[1000000000, null, 1000000000, null, 1000000000, null, 1000000000, null, 1000000000, null, 294967296], 0], "expected": 0},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true},
+    {"name": "1000 zeros in one line", "file": "large_input.json.gz", "large": true},
+    {"name": "1000 nodes, full level by level", "file": "large_input_2.json.gz", "large": true}
+  ]
+}

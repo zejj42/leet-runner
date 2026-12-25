@@ -1,0 +1,28 @@
+{
+  "function": "searchMatrix",
+  "params": [
+    {"name": "matrix", "type": "integer[][]"},
+    {"name": "target", "type": "integer"}
+  ],
+  "returns": "boolean",
+  "compare": "exact",
+  "cases": [
+    {"name": "example 1", "args": [[[1, 3, 5, 7], [10, 11, 16, 20], [23, 30, 34, 60]], 3], "expected": true},
+    {"name": "example 2", "args": [[[1, 3, 5, 7], [10, 11, 16, 20], [23, 30, 34, 60]], 13], "expected": false},
+    {"name": "a single cell holding the target", "args": [[[1]], 1], "expected": true},
+    {"name": "a single cell without the target", "args": [[[1]], 2], "expected": false},
+    {"name": "target is the first value", "args": [[[1, 3, 5], [7, 9, 11], [13, 15, 17]], 1], "expected": true},
+    {"name": "target is the last value", "args": [[[1, 3, 5], [7, 9, 11], [13, 15, 17]], 17], "expected": true},
+    {"name": "target ends a middle row", "args": [[[1, 3, 5], [7, 9, 11], [13, 15, 17]], 11], "expected": true},
+    {"name": "target starts a middle row", "args": [[[1, 3, 5], [7, 9, 11], [13, 15, 17]], 7], "expected": true},
+    {"name": "target below everything", "args": [[[1, 3, 5], [7, 9, 11], [13, 15, 17]], 0], "expected": false},
+    {"name": "target above everything", "args": [[[1, 3, 5], [7, 9, 11], [13, 15, 17]], 18], "expected": false},
+    {"name": "target between two rows", "args": [[[1, 3, 5], [7, 9, 11], [13, 15, 17]], 12], "expected": false},
+    {"name": "one row", "args": [[[2, 4, 6, 8, 10]], 8], "expected": true},
+    {"name": "one column", "args": [[[2], [4], [6], [8]], 8], "expected": true},
+    {"name": "repeated values in a row", "args": [[[1, 1, 1], [2, 2, 3]], 3], "expected": true},
+    {"name": "the limits of values", "args": [[[-10000, 0], [1, 10000]], 10000], "expected": true},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true},
+    {"name": "100 by 100 even numbers, odd target", "file": "large_input.json.gz", "large": true}
+  ]
+}

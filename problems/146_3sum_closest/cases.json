@@ -1,0 +1,27 @@
+{
+  "function": "threeSumClosest",
+  "params": [
+    {"name": "nums", "type": "integer[]"},
+    {"name": "target", "type": "integer"}
+  ],
+  "returns": "integer",
+  "compare": "exact",
+  "cases": [
+    {"name": "example 1", "args": [[-1, 2, 1, -4], 1], "expected": 2},
+    {"name": "example 2", "args": [[0, 0, 0], 1], "expected": 0},
+    {"name": "exactly three values", "args": [[1, 2, 3], 100], "expected": 6},
+    {"name": "the target can be hit", "args": [[5, -2, 8, 1, 4], 7], "expected": 7},
+    {"name": "a target far below", "args": [[4, 1, 7, 2, 9], -10000], "expected": 7},
+    {"name": "a target far above", "args": [[4, 1, 7, 2, 9], 10000], "expected": 20},
+    {"name": "every value the same", "args": [[3, 3, 3, 3], 0], "expected": 9},
+    {"name": "the nearest total is above", "args": [[1, 1, 5, 9], 8], "expected": 7},
+    {"name": "the nearest total is below", "args": [[1, 2, 4, 20], 10], "expected": 7},
+    {"name": "all negative", "args": [[-8, -5, -3, -1], -10], "expected": -9},
+    {"name": "a repeated value is needed", "args": [[6, 6, 1, 20], 13], "expected": 13},
+    {"name": "one value close to a third of the target", "args": [[10, 1, 2, 3], 30], "expected": 15},
+    {"name": "value limits", "args": [[-1000, -1000, -1000, 1000], -1001], "expected": -1000},
+    {"name": "a total of minus one", "args": [[-4, 1, 2, 2, 9], -1], "expected": -1},
+    {"name": "the values out of order", "args": [[20, -7, -9, -8, 4], -1], "expected": 3},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true}
+  ]
+}

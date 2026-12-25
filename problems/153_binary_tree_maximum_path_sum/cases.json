@@ -1,0 +1,28 @@
+{
+  "function": "maxPathSum",
+  "params": [
+    {"name": "root", "type": "TreeNode"}
+  ],
+  "returns": "integer",
+  "compare": "exact",
+  "cases": [
+    {"name": "example 1", "args": [[1, 2, 3]], "expected": 6},
+    {"name": "example 2", "args": [[-10, 9, 20, null, null, 15, 7]], "expected": 42},
+    {"name": "one positive node", "args": [[5]], "expected": 5},
+    {"name": "one negative node", "args": [[-3]], "expected": -3},
+    {"name": "all negative", "args": [[-5, -2, -8, -4]], "expected": -2},
+    {"name": "negative child beside a positive one", "args": [[2, -1, 3]], "expected": 5},
+    {"name": "both children negative", "args": [[4, -2, -3]], "expected": 4},
+    {"name": "best part lies wholly on the left", "args": [[-20, 5, 1, 6, 7]], "expected": 18},
+    {"name": "best part is one deep leaf", "args": [[-9, -8, -7, 30, -6]], "expected": 30},
+    {"name": "two good branches under a middle node", "args": [[1, 2, null, 3, 4]], "expected": 9},
+    {"name": "negative node between large values", "args": [[-1, 10, 10]], "expected": 19},
+    {"name": "a negative node between two positive ones", "args": [[10, -2, null, 7]], "expected": 15},
+    {"name": "a line to the right with a drop", "args": [[3, null, 4, null, -100, null, 5, null, 1]], "expected": 7},
+    {"name": "zeros and negatives", "args": [[-1, 0, -1]], "expected": 0},
+    {"name": "limits of the values", "args": [[1000, 1000, 1000, -1000]], "expected": 3000},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true},
+    {"name": "30000 nodes, full level by level", "file": "large_input.json.gz", "large": true},
+    {"name": "30000 nodes in one line", "file": "large_input_2.json.gz", "large": true}
+  ]
+}

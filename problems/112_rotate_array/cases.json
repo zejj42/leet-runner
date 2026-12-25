@@ -1,0 +1,27 @@
+{
+  "function": "rotate",
+  "params": [
+    {"name": "nums", "type": "integer[]"},
+    {"name": "k", "type": "integer"}
+  ],
+  "returns": "void",
+  "compare": "exact",
+  "cases": [
+    {"name": "example 1", "args": [[1, 2, 3, 4, 5, 6, 7], 3], "expected": [5, 6, 7, 1, 2, 3, 4]},
+    {"name": "example 2", "args": [[-1, -100, 3, 99], 2], "expected": [3, 99, -1, -100]},
+    {"name": "a single value and no steps", "args": [[1], 0], "expected": [1]},
+    {"name": "a single value and many steps", "args": [[9], 100000], "expected": [9]},
+    {"name": "no steps", "args": [[1, 2, 3], 0], "expected": [1, 2, 3]},
+    {"name": "as many steps as values", "args": [[1, 2, 3, 4], 4], "expected": [1, 2, 3, 4]},
+    {"name": "one step more than the length", "args": [[1, 2, 3], 4], "expected": [3, 1, 2]},
+    {"name": "several times the length", "args": [[1, 2, 3, 4, 5], 17], "expected": [4, 5, 1, 2, 3]},
+    {"name": "two values and one step", "args": [[1, 2], 1], "expected": [2, 1]},
+    {"name": "one step", "args": [[4, 5, 6, 7], 1], "expected": [7, 4, 5, 6]},
+    {"name": "one step short of a full turn", "args": [[4, 5, 6, 7], 3], "expected": [5, 6, 7, 4]},
+    {"name": "repeated values", "args": [[2, 2, 1, 2, 1], 2], "expected": [2, 1, 2, 2, 1]},
+    {"name": "both value limits", "args": [[-2147483648, 0, 2147483647], 2], "expected": [0, 2147483647, -2147483648]},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true},
+    {"name": "100000 values and 99999 steps", "file": "large_input.json.gz", "large": true}
+  ],
+  "output_param": 0
+}

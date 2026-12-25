@@ -1,0 +1,33 @@
+{
+  "function": "findCheapestPrice",
+  "params": [
+    {"name": "n", "type": "integer"},
+    {"name": "flights", "type": "integer[][]"},
+    {"name": "src", "type": "integer"},
+    {"name": "dst", "type": "integer"},
+    {"name": "k", "type": "integer"}
+  ],
+  "returns": "integer",
+  "compare": "exact",
+  "cases": [
+    {"name": "example 1", "args": [4, [[0, 1, 100], [1, 2, 100], [2, 0, 100], [1, 3, 600], [2, 3, 200]], 0, 3, 1], "expected": 700},
+    {"name": "example 2", "args": [3, [[0, 1, 100], [1, 2, 100], [0, 2, 500]], 0, 2, 1], "expected": 200},
+    {"name": "example 3", "args": [3, [[0, 1, 100], [1, 2, 100], [0, 2, 500]], 0, 2, 0], "expected": 500},
+    {"name": "no flights at all", "args": [2, [], 0, 1, 1], "expected": -1},
+    {"name": "one direct flight", "args": [2, [[0, 1, 50]], 0, 1, 0], "expected": 50},
+    {"name": "only a flight the wrong way", "args": [2, [[1, 0, 50]], 0, 1, 1], "expected": -1},
+    {"name": "a line, just enough stops", "args": [4, [[0, 1, 1], [1, 2, 1], [2, 3, 1]], 0, 3, 2], "expected": 3},
+    {"name": "a line, one stop short", "args": [4, [[0, 1, 1], [1, 2, 1], [2, 3, 1]], 0, 3, 1], "expected": -1},
+    {"name": "flights listed backwards, no stops", "args": [3, [[1, 2, 5], [0, 1, 5]], 0, 2, 0], "expected": -1},
+    {"name": "cheaper way with more stops beside a dear short one", "args": [5, [[0, 1, 1], [1, 2, 1], [2, 3, 1], [3, 4, 1], [0, 3, 10]], 0, 4, 1], "expected": 11},
+    {"name": "source is not city zero", "args": [3, [[2, 1, 4], [1, 0, 4], [2, 0, 20]], 2, 0, 1], "expected": 8},
+    {"name": "a cheap loop on the way", "args": [4, [[0, 1, 1], [1, 2, 1], [2, 0, 1], [2, 3, 100]], 0, 3, 3], "expected": 102},
+    {"name": "direct is cheapest", "args": [3, [[0, 2, 3], [0, 1, 2], [1, 2, 2]], 0, 2, 2], "expected": 3},
+    {"name": "first flight dearer but fewer stops", "args": [4, [[0, 1, 1], [1, 2, 1], [0, 2, 5], [2, 3, 1]], 0, 3, 1], "expected": 6},
+    {"name": "largest prices", "args": [3, [[0, 1, 10000], [1, 2, 10000]], 0, 2, 1], "expected": 20000},
+    {"name": "a cheap longer way into a city before two more flights", "args": [5, [[0, 1, 1], [1, 2, 1], [0, 2, 5], [2, 3, 1], [3, 4, 1]], 0, 4, 2], "expected": 7},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true},
+    {"name": "100 cities, every flight forward, 99 stops", "file": "large_input.json.gz", "large": true},
+    {"name": "100 cities, every flight forward, 10 stops", "file": "large_input_2.json.gz", "large": true}
+  ]
+}

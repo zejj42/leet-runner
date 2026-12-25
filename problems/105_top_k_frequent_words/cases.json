@@ -1,0 +1,26 @@
+{
+  "function": "topKFrequent",
+  "params": [
+    {"name": "words", "type": "string[]"},
+    {"name": "k", "type": "integer"}
+  ],
+  "returns": "list<string>",
+  "compare": "exact",
+  "cases": [
+    {"name": "example 1", "args": [["i", "love", "leetcode", "i", "love", "coding"], 2], "expected": ["i", "love"]},
+    {"name": "example 2", "args": [["the", "day", "is", "sunny", "the", "the", "the", "sunny", "is", "is"], 4], "expected": ["the", "is", "sunny", "day"]},
+    {"name": "one word", "args": [["a"], 1], "expected": ["a"]},
+    {"name": "tied words of different lengths", "args": [["b", "aa"], 1], "expected": ["aa"]},
+    {"name": "all different, take some", "args": [["d", "b", "c", "a"], 2], "expected": ["a", "b"]},
+    {"name": "all different, take all", "args": [["d", "b", "c", "a"], 4], "expected": ["a", "b", "c", "d"]},
+    {"name": "one word repeated", "args": [["no", "no", "no", "no", "no", "no"], 1], "expected": ["no"]},
+    {"name": "a tie for the last place", "args": [["b", "b", "c", "c", "a", "a", "d", "d", "d"], 2], "expected": ["d", "a"]},
+    {"name": "the frequent word is last in the alphabet", "args": [["a", "z", "z", "m", "z", "m"], 2], "expected": ["z", "m"]},
+    {"name": "a word and its beginning", "args": [["abc", "ab", "abc", "ab", "a"], 3], "expected": ["ab", "abc", "a"]},
+    {"name": "first seen is not first in the alphabet", "args": [["pear", "fig", "pear", "fig"], 1], "expected": ["fig"]},
+    {"name": "k equals the number of distinct words", "args": [["x", "y", "x", "w", "y", "x"], 3], "expected": ["x", "y", "w"]},
+    {"name": "longest words", "args": [["abcdefghij", "abcdefghik", "abcdefghik"], 2], "expected": ["abcdefghik", "abcdefghij"]},
+    {"name": "short and long words tied", "args": [["bb", "a", "ccc", "ccc", "a", "bb"], 3], "expected": ["a", "bb", "ccc"]},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true}
+  ]
+}

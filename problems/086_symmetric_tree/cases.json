@@ -1,0 +1,28 @@
+{
+  "function": "isSymmetric",
+  "params": [
+    {"name": "root", "type": "TreeNode"}
+  ],
+  "returns": "boolean",
+  "compare": "exact",
+  "cases": [
+    {"name": "example 1", "args": [[1, 2, 2, 3, 4, 4, 3]], "expected": true},
+    {"name": "example 2", "args": [[1, 2, 2, null, 3, null, 3]], "expected": false},
+    {"name": "one node", "args": [[1]], "expected": true},
+    {"name": "left child only", "args": [[1, 2]], "expected": false},
+    {"name": "two equal children", "args": [[1, 2, 2]], "expected": true},
+    {"name": "two different children", "args": [[1, 2, 3]], "expected": false},
+    {"name": "both lean left", "args": [[1, 2, 2, 3, null, 3]], "expected": false},
+    {"name": "both lean outwards", "args": [[1, 2, 2, 3, null, null, 3]], "expected": true},
+    {"name": "both lean inwards", "args": [[1, 2, 2, null, 3, 3]], "expected": true},
+    {"name": "each half equal in itself", "args": [[1, 2, 2, 3, 3, 4, 4]], "expected": false},
+    {"name": "matching halves in the same order", "args": [[1, 2, 2, 3, 4, 3, 4]], "expected": false},
+    {"name": "only the innermost pair differs", "args": [[1, 2, 2, 3, 4, 5, 3]], "expected": false},
+    {"name": "only the outermost pair differs", "args": [[1, 2, 2, 3, 4, 4, 5]], "expected": false},
+    {"name": "all twos, uneven shape", "args": [[2, 2, 2, 2, null, 2]], "expected": false},
+    {"name": "zero on one side only", "args": [[1, 0]], "expected": false},
+    {"name": "limits of the values", "args": [[100, -100, -100]], "expected": true},
+    {"name": "mirrored deeper branches", "args": [[1, 2, 2, null, 3, 3, null, 4, null, null, 4]], "expected": true},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true}
+  ]
+}

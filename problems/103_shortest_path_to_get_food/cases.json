@@ -1,0 +1,28 @@
+{
+  "function": "getFood",
+  "params": [
+    {"name": "grid", "type": "character[][]"}
+  ],
+  "returns": "integer",
+  "compare": "exact",
+  "cases": [
+    {"name": "example 1", "args": [[["X", "X", "X", "X", "X", "X"], ["X", "*", "O", "O", "O", "X"], ["X", "O", "O", "#", "O", "X"], ["X", "X", "X", "X", "X", "X"]]], "expected": 3},
+    {"name": "example 2", "args": [[["X", "X", "X", "X", "X"], ["X", "*", "X", "O", "X"], ["X", "O", "X", "#", "X"], ["X", "X", "X", "X", "X"]]], "expected": -1},
+    {"name": "example 3", "args": [[["X", "X", "X", "X", "X", "X", "X", "X"], ["X", "*", "O", "X", "O", "#", "O", "X"], ["X", "O", "O", "X", "O", "O", "X", "X"], ["X", "O", "O", "O", "O", "#", "O", "X"], ["X", "X", "X", "X", "X", "X", "X", "X"]]], "expected": 6},
+    {"name": "you alone", "args": [[["*"]]], "expected": -1},
+    {"name": "food beside you", "args": [[["*", "#"]]], "expected": 1},
+    {"name": "food above you", "args": [[["#"], ["O"], ["*"]]], "expected": 2},
+    {"name": "no food at all", "args": [[["*", "O", "O"], ["O", "O", "O"]]], "expected": -1},
+    {"name": "food only at a corner, walls between", "args": [[["*", "X"], ["X", "#"]]], "expected": -1},
+    {"name": "two pieces of food, the first in the grid farther", "args": [[["#", "O", "O", "O"], ["X", "X", "O", "*"], ["O", "O", "O", "O"], ["O", "O", "O", "#"]]], "expected": 2},
+    {"name": "food on the way to other food", "args": [[["*", "O", "#", "O", "#"]]], "expected": 2},
+    {"name": "a wall to walk around", "args": [[["*", "X", "O", "#"], ["O", "X", "O", "X"], ["O", "O", "O", "O"]]], "expected": 7},
+    {"name": "food behind closed walls and in the open", "args": [[["#", "X", "O", "O", "#"], ["X", "X", "O", "O", "O"], ["O", "O", "*", "O", "O"]]], "expected": 4},
+    {"name": "the way starts upwards", "args": [[["O", "O", "O"], ["O", "X", "O"], ["*", "X", "#"]]], "expected": 6},
+    {"name": "open room, food in the far corner", "args": [[["*", "O", "O", "O"], ["O", "O", "O", "O"], ["O", "O", "O", "O"], ["O", "O", "O", "#"]]], "expected": 6},
+    {"name": "a single column", "args": [[["O"], ["*"], ["X"], ["#"], ["O"]]], "expected": -1},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true},
+    {"name": "200 by 200, all open", "file": "large_input.json.gz", "large": true},
+    {"name": "200 by 200, one long corridor", "file": "large_input_2.json.gz", "large": true}
+  ]
+}

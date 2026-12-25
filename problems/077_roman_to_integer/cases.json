@@ -1,0 +1,27 @@
+{
+  "function": "romanToInt",
+  "params": [
+    {"name": "s", "type": "string"}
+  ],
+  "returns": "integer",
+  "compare": "exact",
+  "cases": [
+    {"name": "example 1", "args": ["III"], "expected": 3},
+    {"name": "example 2", "args": ["LVIII"], "expected": 58},
+    {"name": "example 3", "args": ["MCMXCIV"], "expected": 1994},
+    {"name": "a single one", "args": ["I"], "expected": 1},
+    {"name": "a single thousand", "args": ["M"], "expected": 1000},
+    {"name": "four", "args": ["IV"], "expected": 4},
+    {"name": "nine at the end", "args": ["MIX"], "expected": 1009},
+    {"name": "forty", "args": ["XL"], "expected": 40},
+    {"name": "ninety", "args": ["XC"], "expected": 90},
+    {"name": "four hundred", "args": ["CD"], "expected": 400},
+    {"name": "nine hundred", "args": ["CM"], "expected": 900},
+    {"name": "one of each letter going down", "args": ["MDCLXVI"], "expected": 1666},
+    {"name": "the largest number", "args": ["MMMCMXCIX"], "expected": 3999},
+    {"name": "the longest numeral", "args": ["MMMDCCCLXXXVIII"], "expected": 3888},
+    {"name": "every subtracted pair but the thousands", "args": ["CDXLIV"], "expected": 444},
+    {"name": "fourteen", "args": ["XIV"], "expected": 14},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true}
+  ]
+}

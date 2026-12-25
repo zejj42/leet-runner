@@ -1,0 +1,28 @@
+{
+  "function": "isSubtree",
+  "params": [
+    {"name": "root", "type": "TreeNode"},
+    {"name": "subRoot", "type": "TreeNode"}
+  ],
+  "returns": "boolean",
+  "compare": "exact",
+  "cases": [
+    {"name": "example 1", "args": [[3, 4, 5, 1, 2], [4, 1, 2]], "expected": true},
+    {"name": "example 2", "args": [[3, 4, 5, 1, 2, null, null, null, null, 0], [4, 1, 2]], "expected": false},
+    {"name": "single equal nodes", "args": [[1], [1]], "expected": true},
+    {"name": "single different nodes", "args": [[1], [2]], "expected": false},
+    {"name": "the whole tree", "args": [[1, 2, 3], [1, 2, 3]], "expected": true},
+    {"name": "a leaf on the right", "args": [[1, 2, 3], [3]], "expected": true},
+    {"name": "wanted tree larger than the tree", "args": [[1], [1, 2]], "expected": false},
+    {"name": "match continues further down", "args": [[1, 2, 3, 4], [2]], "expected": false},
+    {"name": "wanted tree has one child more", "args": [[5, 4, 1], [4, 2]], "expected": false},
+    {"name": "twelve against two", "args": [[1, 12], [2]], "expected": false},
+    {"name": "negative against positive", "args": [[1, -2], [2]], "expected": false},
+    {"name": "same values, children swapped", "args": [[3, 4, 5], [3, 5, 4]], "expected": false},
+    {"name": "same values in order, another shape", "args": [[4, 1, null, 2], [4, 1, 2]], "expected": false},
+    {"name": "second node with the value matches", "args": [[1, 4, 4, 2, null, 1, 2], [4, 1, 2]], "expected": true},
+    {"name": "repeated value deep in a line", "args": [[1, null, 1, null, 1, null, 1, 2], [1, null, 1, 2]], "expected": true},
+    {"name": "limits of the values", "args": [[10000, -10000, 10000], [-10000]], "expected": true},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true}
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "function": "pacificAtlantic",
+  "params": [
+    {"name": "heights", "type": "integer[][]"}
+  ],
+  "returns": "list<list<integer>>",
+  "compare": "unordered",
+  "cases": [
+    {"name": "example 1", "args": [[[1, 2, 2, 3, 5], [3, 2, 3, 4, 4], [2, 4, 5, 3, 1], [6, 7, 1, 4, 5], [5, 1, 1, 2, 4]]], "expected": [[0, 4], [1, 3], [1, 4], [2, 2], [3, 0], [3, 1], [4, 0]]},
+    {"name": "example 2", "args": [[[1]]], "expected": [[0, 0]]},
+    {"name": "one row", "args": [[[3, 1, 2, 5, 4]]], "expected": [[0, 1], [0, 4], [0, 0], [0, 3], [0, 2]]},
+    {"name": "one column", "args": [[[4], [1], [3], [2]]], "expected": [[1, 0], [2, 0], [3, 0], [0, 0]]},
+    {"name": "every cell level", "args": [[[7, 7, 7], [7, 7, 7], [7, 7, 7]]], "expected": [[0, 1], [1, 2], [2, 1], [0, 0], [1, 1], [2, 0], [0, 2], [2, 2], [1, 0]]},
+    {"name": "a high middle", "args": [[[1, 1, 1], [1, 9, 1], [1, 1, 1]]], "expected": [[0, 1], [1, 2], [2, 1], [0, 0], [1, 1], [2, 0], [0, 2], [2, 2], [1, 0]]},
+    {"name": "a low middle", "args": [[[5, 5, 5], [5, 0, 5], [5, 5, 5]]], "expected": [[0, 1], [1, 2], [2, 1], [0, 0], [2, 0], [0, 2], [2, 2], [1, 0]]},
+    {"name": "rising toward the bottom right", "args": [[[1, 2, 3], [2, 3, 4], [3, 4, 5]]], "expected": [[1, 2], [2, 1], [2, 0], [0, 2], [2, 2]]},
+    {"name": "falling toward the bottom right", "args": [[[9, 8, 7], [8, 7, 6], [7, 6, 5]]], "expected": [[0, 1], [0, 0], [2, 0], [0, 2], [1, 0]]},
+    {"name": "a spiral path", "args": [[[9, 9, 9, 9, 9], [1, 2, 3, 4, 9], [9, 9, 9, 5, 9], [9, 8, 7, 6, 9], [9, 9, 9, 9, 9]]], "expected": [[4, 4], [0, 1], [2, 4], [4, 0], [0, 4], [3, 4], [2, 1], [4, 3], [0, 0], [0, 3], [2, 0], [4, 2], [1, 4], [3, 0], [0, 2], [2, 2], [4, 1]]},
+    {"name": "a level patch inside walls", "args": [[[8, 8, 8, 8], [8, 3, 3, 8], [8, 3, 3, 8], [8, 8, 8, 8]]], "expected": [[0, 1], [0, 0], [3, 1], [0, 3], [2, 0], [3, 0], [2, 3], [0, 2], [3, 3], [1, 0], [3, 2], [1, 3]]},
+    {"name": "zero and the top height", "args": [[[0, 100000], [100000, 0]]], "expected": [[1, 0], [0, 1]]},
+    {"name": "a winding way upward", "args": [[[1, 2, 3], [8, 9, 4], [7, 6, 5]]], "expected": [[1, 2], [2, 1], [1, 1], [2, 0], [0, 2], [2, 2], [1, 0]]},
+    {"name": "two rows", "args": [[[2, 1, 3, 1], [1, 3, 1, 2]]], "expected": [[0, 0], [1, 1], [0, 3], [0, 2], [1, 0], [1, 3]]},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true},
+    {"name": "200 by 200, all level", "file": "large_input.json.gz", "large": true},
+    {"name": "200 by 200, rising in steps", "file": "large_input_2.json.gz", "large": true}
+  ]
+}

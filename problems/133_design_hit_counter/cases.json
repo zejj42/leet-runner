@@ -1,0 +1,21 @@
+{
+  "class": "HitCounter",
+  "compare": "exact",
+  "cases": [
+    {"name": "example 1", "ops": ["HitCounter", "hit", "hit", "hit", "getHits", "hit", "getHits", "getHits"], "args": [[], [1], [2], [3], [4], [300], [300], [301]], "expected": [null, null, null, null, 3, null, 4, 3]},
+    {"name": "counted before any hit", "ops": ["HitCounter", "getHits"], "args": [[], [1]], "expected": [null, 0]},
+    {"name": "a hit counted in the same second", "ops": ["HitCounter", "hit", "getHits"], "args": [[], [7], [7]], "expected": [null, null, 1]},
+    {"name": "many hits in one second", "ops": ["HitCounter", "hit", "hit", "hit", "hit", "getHits", "getHits", "getHits"], "args": [[], [5], [5], [5], [5], [5], [304], [305]], "expected": [null, null, null, null, null, 4, 4, 0]},
+    {"name": "299 seconds later", "ops": ["HitCounter", "hit", "getHits"], "args": [[], [1], [300]], "expected": [null, null, 1]},
+    {"name": "300 seconds later", "ops": ["HitCounter", "hit", "getHits"], "args": [[], [1], [301]], "expected": [null, null, 0]},
+    {"name": "counted twice in a row", "ops": ["HitCounter", "hit", "hit", "getHits", "getHits"], "args": [[], [1], [2], [2], [2]], "expected": [null, null, null, 2, 2]},
+    {"name": "hits leave one by one", "ops": ["HitCounter", "hit", "hit", "hit", "getHits", "getHits", "getHits", "getHits"], "args": [[], [1], [2], [3], [300], [301], [302], [303]], "expected": [null, null, null, null, 3, 2, 1, 0]},
+    {"name": "a long time without hits", "ops": ["HitCounter", "hit", "hit", "getHits", "hit", "getHits"], "args": [[], [1], [2], [1000], [1000], [1000]], "expected": [null, null, null, 0, null, 1]},
+    {"name": "a hit exactly 300 seconds after another", "ops": ["HitCounter", "hit", "hit", "getHits"], "args": [[], [10], [310], [310]], "expected": [null, null, null, 1]},
+    {"name": "a hit 600 seconds after another", "ops": ["HitCounter", "hit", "hit", "getHits", "getHits", "getHits"], "args": [[], [10], [610], [610], [909], [910]], "expected": [null, null, null, 1, 1, 0]},
+    {"name": "the largest timestamps", "ops": ["HitCounter", "hit", "hit", "hit", "getHits"], "args": [[], [1999999700], [1999999701], [2000000000], [2000000000]], "expected": [null, null, null, null, 2]},
+    {"name": "counts between hits", "ops": ["HitCounter", "hit", "getHits", "hit", "getHits", "hit", "getHits", "hit", "getHits"], "args": [[], [1], [1], [1], [1], [2], [2], [400], [400]], "expected": [null, null, 1, null, 2, null, 3, null, 1]},
+    {"name": "old hits, then a new one in the same second twice", "ops": ["HitCounter", "hit", "hit", "hit", "hit", "getHits"], "args": [[], [50], [50], [350], [350], [350]], "expected": [null, null, null, null, null, 2]},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true}
+  ]
+}

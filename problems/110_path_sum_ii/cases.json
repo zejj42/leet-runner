@@ -1,0 +1,30 @@
+{
+  "function": "pathSum",
+  "params": [
+    {"name": "root", "type": "TreeNode"},
+    {"name": "targetSum", "type": "integer"}
+  ],
+  "returns": "list<list<integer>>",
+  "compare": "unordered",
+  "cases": [
+    {"name": "example 1", "args": [[5, 4, 8, 11, null, 13, 4, 7, 2, null, null, 5, 1], 22], "expected": [[5, 4, 11, 2], [5, 8, 4, 5]]},
+    {"name": "example 2", "args": [[1, 2, 3], 5], "expected": []},
+    {"name": "example 3", "args": [[1, 2], 0], "expected": []},
+    {"name": "empty tree, target zero", "args": [[], 0], "expected": []},
+    {"name": "one node equal to the target", "args": [[7], 7], "expected": [[7]]},
+    {"name": "one node unlike the target", "args": [[7], 6], "expected": []},
+    {"name": "root equals the target but has a child", "args": [[1, 2], 1], "expected": []},
+    {"name": "one child, leaf completes the sum", "args": [[1, 2], 3], "expected": [[1, 2]]},
+    {"name": "two identical paths", "args": [[1, 2, 2], 3], "expected": [[1, 2], [1, 2]]},
+    {"name": "zeros below a match", "args": [[3, 0, 0, 0], 3], "expected": [[3, 0, 0], [3, 0]]},
+    {"name": "negative values and target", "args": [[-2, null, -3], -5], "expected": [[-2, -3]]},
+    {"name": "sum passes the target and comes back", "args": [[5, 7, null, -4], 8], "expected": [[5, 7, -4]]},
+    {"name": "negative root, positive target", "args": [[-3, 8, 2], 5], "expected": [[-3, 8]]},
+    {"name": "several paths of different lengths", "args": [[1, 4, 2, null, null, 2, 3, null, null, -1], 5], "expected": [[1, 4], [1, 2, 2], [1, 2, 3, -1]]},
+    {"name": "path ends at an inner node only", "args": [[1, 2, 3, 4], 3], "expected": []},
+    {"name": "limits of the values", "args": [[1000, -1000, 1000, 1000], 1000], "expected": [[1000, -1000, 1000]]},
+    {"name": "random small inputs", "file": "random.json.gz", "batch": true},
+    {"name": "5000 nodes in one line", "file": "large_input.json.gz", "large": true},
+    {"name": "5000 nodes, full level by level", "file": "large_input_2.json.gz", "large": true}
+  ]
+}
