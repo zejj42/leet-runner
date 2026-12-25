@@ -1,6 +1,6 @@
 # leet-runner
 
-A local judge for LeetCode problems, driven from the command line. Python 3.10+, macOS or Linux.
+A local judge for LeetCode problems, driven from the command line. Python 3.11+, macOS or Linux.
 
 ## Install
 

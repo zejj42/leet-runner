@@ -2,17 +2,15 @@
 
 from __future__ import annotations
 
-import re
 import subprocess
+import tomllib
 from pathlib import Path
 
 from .paths import ROOT
 
 
 def version(root: Path = ROOT) -> str:
-    # Read by hand: tomllib only exists from Python 3.11 on.
-    found = re.search(r'^version\s*=\s*"([^"]+)"', (root / "pyproject.toml").read_text(), flags=re.M)
-    release = found.group(1) if found else "unknown"
+    release = tomllib.loads((root / "pyproject.toml").read_text())["project"]["version"]
     if not (root / ".git").exists():
         return release
     try:

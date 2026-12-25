@@ -16,7 +16,7 @@ def clone(tmp_path, monkeypatch):
     """A clone of a small repo that has one problem. `origin` beside it is where the next commits go."""
     origin, clone = tmp_path / "origin", tmp_path / "clone"
     (origin / "problems" / "001_two_sum").mkdir(parents=True)
-    (origin / "pyproject.toml").write_text('version = "1.2.3"\n')
+    (origin / "pyproject.toml").write_text('[project]\nversion = "1.2.3"\n')
     (origin / "problems" / "001_two_sum" / "cases.json").write_text('{\n  "cases": [\n    1\n  ]\n}\n')
     git(origin, "init", "-q", "-b", "main"); git(origin, "add", "-A"); git(origin, "commit", "-qm", "one")
     subprocess.run(["git", "clone", "-q", str(origin), str(clone)], check=True)
@@ -52,5 +52,5 @@ def test_a_homebrew_install_leaves_updating_to_homebrew(tmp_path, monkeypatch, c
 
 def test_the_version_is_the_release_and_in_a_clone_the_commit_too(clone, tmp_path):
     assert re.fullmatch(r"1\.2\.3 \(\w+\)", version(clone))
-    (tmp_path / "pyproject.toml").write_text('version = "1.2.3"\n')
+    (tmp_path / "pyproject.toml").write_text('[project]\nversion = "1.2.3"\n')
     assert version(tmp_path) == "1.2.3"
