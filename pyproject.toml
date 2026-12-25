@@ -2,6 +2,7 @@
 name = "leet-runner"
 version = "1.0.0"
 description = "The LeetTracker list, to solve and test locally."
+license = "MIT"
 requires-python = ">=3.11"
 
 [tool.pytest.ini_options]
