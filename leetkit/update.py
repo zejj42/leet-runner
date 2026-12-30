@@ -78,8 +78,9 @@ def _say_new_problems(had: set[str], facts: dict) -> None:
 
 
 def _setup_again() -> int:
-    """For whatever the new version's setup has learnt to do."""
-    return subprocess.call([str(ROOT / "leet"), "setup"], stdout=subprocess.DEVNULL)     # a new process: the new code
+    """For whatever the new version's setup has learnt to do. In a process of its own, which runs the new code, and from
+    another folder: the one this runs in may have been the old version's, which Homebrew has removed by now."""
+    return subprocess.call([str(ROOT / "leet"), "setup"], stdout=subprocess.DEVNULL, cwd=Path.home())
 
 
 def _commit() -> str:

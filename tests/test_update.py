@@ -83,6 +83,16 @@ def test_a_homebrew_install_is_updated_by_homebrew(homebrew, monkeypatch, capsys
     assert cli.main(["update"]) == 0 and "Already up to date, at 1.1.0" in capsys.readouterr().out
 
 
+def test_setup_runs_quietly_after_homebrew_removed_the_folder_this_runs_in(homebrew, tmp_path, monkeypatch, capfd):
+    (homebrew / "leet").write_text(f'#!/usr/bin/env bash\necho "$1" > "{tmp_path}/ran"\n')
+    (homebrew / "leet").chmod(0o755)
+    (tmp_path / "removed").mkdir()
+    monkeypatch.chdir(tmp_path / "removed")
+    (tmp_path / "removed").rmdir()
+    assert update._setup_again() == 0
+    assert (tmp_path / "ran").read_text() == "setup\n" and capfd.readouterr().err == ""
+
+
 def test_a_failed_or_missing_homebrew_is_reported(homebrew, monkeypatch, capsys):
     monkeypatch.setattr(update.subprocess, "call", lambda command, cwd: 1)
     assert cli.main(["update"]) == 1 and "Not updated: brew update" in capsys.readouterr().out
