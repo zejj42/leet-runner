@@ -2,7 +2,7 @@
 
 import pytest
 
-from leetkit.migrate import bring_in_old_work
+from leetkit.migrate import bring_in_old_work, rename_off_list_folders
 
 
 @pytest.fixture
@@ -36,3 +36,16 @@ def test_nothing_in_the_workspace_is_replaced(clone, workspace):
     (workspace / "001_two_sum" / "solution.py").write_text("newer")
     bring_in_old_work()
     assert (workspace / "001_two_sum" / "solution.py").read_text() == "newer" and old.read_text() == "older"
+
+
+def test_the_folders_of_off_list_problems_take_their_number(workspace, capsys):
+    for name in ("lc0904_fruit_into_baskets", "lc0875_koko_eating_bananas", "175_koko_eating_bananas", "lc9999_of_your_own", "001_two_sum"):
+        (workspace / name).mkdir()
+        (workspace / name / "solution.py").write_text(name)
+    rename_off_list_folders()
+    assert (workspace / "172_fruit_into_baskets" / "solution.py").read_text() == "lc0904_fruit_into_baskets"
+    assert not (workspace / "lc0904_fruit_into_baskets").exists()
+    assert (workspace / "175_koko_eating_bananas" / "solution.py").read_text() == "175_koko_eating_bananas"       # never replaced
+    assert (workspace / "lc0875_koko_eating_bananas").exists() and (workspace / "lc9999_of_your_own").exists()
+    said = capsys.readouterr().err
+    assert "to 172_fruit_into_baskets" in said and "lc0875_koko_eating_bananas is no longer used" in said and "lc9999" not in said

@@ -98,6 +98,7 @@ def test_every_command_ends_with_it_and_keeps_its_exit_code(monkeypatch, words):
     monkeypatch.setattr("sys.argv", ["leet", *words])
     monkeypatch.setattr("leetkit.cli.main", lambda: 7)
     monkeypatch.setattr("leetkit.migrate.bring_in_old_work", lambda: None)
+    monkeypatch.setattr("leetkit.migrate.rename_off_list_folders", lambda: None)
     monkeypatch.setattr(notice, "announce", after.append)
     with pytest.raises(SystemExit) as end:
         runpy.run_module("leetkit", run_name="__main__")

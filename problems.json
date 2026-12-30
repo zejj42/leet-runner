@@ -1523,6 +1523,7 @@
       "section": "XIX · Summit"
     },
     {
+      "number": 170,
       "leetcode_id": 496,
       "title": "Next Greater Element I",
       "slug": "next-greater-element-i",
@@ -1532,6 +1533,7 @@
       "section": ""
     },
     {
+      "number": 171,
       "leetcode_id": 611,
       "title": "Valid Triangle Number",
       "slug": "valid-triangle-number",
@@ -1541,6 +1543,7 @@
       "section": ""
     },
     {
+      "number": 172,
       "leetcode_id": 904,
       "title": "Fruit Into Baskets",
       "slug": "fruit-into-baskets",
@@ -1550,6 +1553,7 @@
       "section": ""
     },
     {
+      "number": 173,
       "leetcode_id": 1423,
       "title": "Maximum Points You Can Obtain from Cards",
       "slug": "maximum-points-you-can-obtain-from-cards",
@@ -1559,6 +1563,7 @@
       "section": ""
     },
     {
+      "number": 174,
       "leetcode_id": 2461,
       "title": "Maximum Sum of Distinct Subarrays With Length K",
       "slug": "maximum-sum-of-distinct-subarrays-with-length-k",
@@ -1577,6 +1582,7 @@
       "section": ""
     },
     {
+      "number": 175,
       "leetcode_id": 875,
       "title": "Koko Eating Bananas",
       "slug": "koko-eating-bananas",
@@ -1586,6 +1592,7 @@
       "section": ""
     },
     {
+      "number": 176,
       "leetcode_id": 410,
       "title": "Split Array Largest Sum",
       "slug": "split-array-largest-sum",
@@ -1595,6 +1602,7 @@
       "section": ""
     },
     {
+      "number": 177,
       "leetcode_id": 378,
       "title": "Kth Smallest Element in a Sorted Matrix",
       "slug": "kth-smallest-element-in-a-sorted-matrix",
@@ -1604,6 +1612,7 @@
       "section": ""
     },
     {
+      "number": 178,
       "leetcode_id": 1011,
       "title": "Capacity To Ship Packages Within D Days",
       "slug": "capacity-to-ship-packages-within-d-days",

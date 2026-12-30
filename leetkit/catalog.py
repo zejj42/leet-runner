@@ -19,9 +19,13 @@ class Problem:
     topic: str
     list: str
     section: str
-    number: Optional[int] = None          # its place on the chart, 1...169
+    number: Optional[int] = None          # 1...169 is its place on the chart; the off-list problems count on from there
     leetcode_id: Optional[int] = None     # only known for off-list problems
     extra_id: Optional[int] = None        # an off-list problem that is not on LeetCode at all (x001)
+
+    @property
+    def off_list(self) -> bool:
+        return self.list == "Off-list"
 
     @property
     def label(self) -> str:

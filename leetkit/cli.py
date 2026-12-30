@@ -152,7 +152,7 @@ def _list(args) -> int:
     for problem in problems:
         level = f"{problem.difficulty:<6}"
         mark = _strokes(done.get(problem.slug, 0), terminal)
-        extra = f"{'extra' if problem.number is None else '':<5}"       # not one of the 169 on the chart
+        extra = f"{'extra' if problem.off_list else '':<5}"       # not one of the 169 on the chart
         topic = f"{topics[problem.slug]:<{topic_width}}"
         if terminal:
             level = f"\033[{colours.get(problem.difficulty, '0')}m{level}\033[0m"
