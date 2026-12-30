@@ -2,7 +2,7 @@
 
 ## kamyu104/LeetCode-Solutions
 
-The problem names, difficulties and topics in `leetcode.json` come from
+The problem names, difficulties and topics in `problems.json` come from
 <https://github.com/kamyu104/LeetCode-Solutions>, under this license:
 
     The MIT License (MIT)
@@ -30,5 +30,5 @@ The problem names, difficulties and topics in `leetcode.json` come from
 ## doocs/leetcode
 
 The titles, slugs and difficulties in `leetkit/index_corrections.json`, and so those of the same problems in
-`leetcode.json`, follow <https://github.com/doocs/leetcode>, which is under the
+`problems.json`, follow <https://github.com/doocs/leetcode>, which is under the
 [Creative Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/).

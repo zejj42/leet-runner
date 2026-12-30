@@ -149,3 +149,12 @@ def test_the_older_progress_file_reads_as_one_solve_each(journal_file):
     assert progress.mark_solved("3sum", "abc") is False                     # an older mark: its code is only put on record
     assert progress.mark_solved("3sum", "abc, written again") is True       # another day, other code: a second stroke
     assert progress.solves() == {"two-sum": 1, "3sum": 2}
+
+
+def test_the_run_button_says_what_is_wrong_with_the_list(tmp_path, monkeypatch):
+    (tmp_path / "problems.json").write_text('{"problems": [{"leetcode_id": 1, "slug": "two-sum", "judge": true}]}')
+    (tmp_path / "solution.py").write_text("print('hello')\n")
+    monkeypatch.setenv("LEET_ROOT", str(tmp_path))
+    ran = run_as_script(tmp_path / "solution.py")
+    assert ran.stdout == "hello\n" and ran.returncode == 0
+    assert ran.stderr == "leet: this file cannot be judged. problems.json: the judge of 'two-sum' is True, not an object\n"

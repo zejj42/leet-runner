@@ -141,20 +141,23 @@ their odds. Randomness is seeded, so the same code always gets the same verdict.
 A `provided.py` supplies the functions LeetCode does, such as `isBadVersion`: `provide(args: dict) -> dict` returns
 them by name.
 
-## leetcode.json
+## problems.json
 
-Every problem on LeetCode by name, one per line, for apps to look a problem up:
+Every problem on LeetCode by name, one per line. Those with a `judge` can be solved here, and are the only ones `leet`
+knows:
 
-    {"leetcode_id": 1, "title": "Two Sum", "slug": "two-sum", "difficulty": "easy", "topics": ["hash-table"], "judge": true}
+    {"leetcode_id": 1, "title": "Two Sum", "slug": "two-sum", "difficulty": "easy", "topics": ["hash-table"], "judge": {"number": 1, "topic": "array", "list": "First 75", "section": "I · Warm-Up"}}
+    {"leetcode_id": 6, "title": "Zigzag Conversion", "slug": "zigzag-conversion", "difficulty": "medium", "topics": ["string"]}
 
-`judge` is true for the problems in this repo. Published apps read the file from the `main` branch, so its path and
-fields stay as they are.
+Apps read the file from the `main` branch to look problems up, so its path and these fields stay as they are.
+To add a problem to solve here, write its `judge` by hand, then run `python -m leetkit.scaffold <slug>`. Numbers 1 to 169
+are places on the Grind 169 chart, and the others count on from there.
 
-`python -m leetkit.index` writes it anew and names the problems added since. The names come from
-[kamyu104/LeetCode-Solutions](https://github.com/kamyu104/LeetCode-Solutions), whose difficulties are sometimes out of
-date: compare those of the new problems with [doocs/leetcode](https://github.com/doocs/leetcode), and put what is wrong
-in `leetkit/index_corrections.json` as `{"number": {"field": [in the tables, right]}}`. Licenses are in
-`THIRD_PARTY_NOTICES.md`.
+`python -m leetkit.index` brings the names up to date, keeps every `judge`, and says what is new or changed. The names
+come from [kamyu104/LeetCode-Solutions](https://github.com/kamyu104/LeetCode-Solutions), whose difficulties are
+sometimes out of date: compare those of the new problems with [doocs/leetcode](https://github.com/doocs/leetcode), and
+put what is wrong in `leetkit/index_corrections.json` as `{"number": {"field": [in the tables, right]}}`. Licenses are
+in `THIRD_PARTY_NOTICES.md`.
 
 ## IDE support
 
@@ -171,8 +174,7 @@ Python runs the `solution.py` of a problem, `leetkit/autorun.py` judges it on ex
 ## Layout
 
     leet                 launcher (bash)
-    problems.json        the problem list
-    leetcode.json        every LeetCode problem by name; not used by leet
+    problems.json        every LeetCode problem by name, and which of them can be solved here
     problems/            one folder per problem
     vscode/              the settings and the colour extension given to VS Code
     leetkit/
@@ -196,7 +198,7 @@ Python runs the `solution.py` of a problem, `leetkit/autorun.py` judges it on ex
       colours.py         installs vscode/verdict-colours
       scaffold.py        builds a problem folder from LeetCode: python -m leetkit.scaffold <slug>
       statement.py       LeetCode HTML to Markdown
-      index.py           writes leetcode.json: python -m leetkit.index
+      index.py           brings the names in problems.json up to date: python -m leetkit.index
       stubs/             the empty solution.py of every problem, used by leet reset
     tests/               kit tests, one file per part of the kit; test_installed.py runs the leet command itself: python3 -m pytest (pytest is their only dependency)
 

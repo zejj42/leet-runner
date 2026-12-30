@@ -30,8 +30,8 @@ def install() -> None:
         problem = next((p for p in all_problems() if p.solution.resolve() == script and p.folder.exists()), None)
         if problem is not None:
             atexit.register(_judge, problem)
-    except Exception:
-        pass                                   # never get in the way of Python starting
+    except Exception as error:                 # never get in the way of Python starting
+        print(f"leet: this file cannot be judged. {error}", file=sys.stderr)
 
 
 def _judge(problem) -> None:
