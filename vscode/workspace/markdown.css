@@ -1,5 +1,5 @@
 /* Colours for the problem statements in VS Code's Markdown preview (⇧⌘V). Follows the light or dark theme.
-   The palette is LeetTracker's: green, amber and red for difficulty, gold for what is folded away. */
+   The palette is Leet Zheng's: green, amber and red for difficulty, gold for what is folded away. */
 
 body { --easy: #1f8a4c; --medium: #c97a0a; --hard: #d8321f; --gold: #b8901c; --ink: #2f6db5; --soft: rgba(127, 127, 127, 0.12); }
 body.vscode-dark, body.vscode-high-contrast { --easy: #3dc97a; --medium: #e8a33d; --hard: #f0644e; --gold: #d4af37; --ink: #6aa9ee; }
