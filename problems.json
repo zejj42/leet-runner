@@ -65,7 +65,7 @@
 {"leetcode_id": 64, "title": "Minimum Path Sum", "slug": "minimum-path-sum", "difficulty": "medium", "topics": ["dynamic-programming"]},
 {"leetcode_id": 65, "title": "Valid Number", "slug": "valid-number", "difficulty": "hard", "topics": ["math"]},
 {"leetcode_id": 66, "title": "Plus One", "slug": "plus-one", "difficulty": "easy", "topics": ["array"]},
-{"leetcode_id": 67, "title": "Add Binary", "slug": "add-binary", "difficulty": "easy", "topics": ["string"], "judge": {"number": 20, "topic": "binary", "list": "First 75", "section": "II · Groundwork"}},
+{"leetcode_id": 67, "title": "Add Binary", "slug": "add-binary", "difficulty": "medium", "topics": ["string"], "judge": {"number": 20, "topic": "binary", "list": "First 75", "section": "II · Groundwork"}},
 {"leetcode_id": 68, "title": "Text Justification", "slug": "text-justification", "difficulty": "hard", "topics": ["string"]},
 {"leetcode_id": 69, "title": "Sqrt(x)", "slug": "sqrtx", "difficulty": "easy", "topics": ["binary-search"]},
 {"leetcode_id": 70, "title": "Climbing Stairs", "slug": "climbing-stairs", "difficulty": "easy", "topics": ["dynamic-programming"], "judge": {"number": 16, "topic": "dp", "list": "First 75", "section": "II · Groundwork"}},

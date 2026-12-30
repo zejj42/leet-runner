@@ -16,6 +16,7 @@
   "56": {"difficulty": ["hard", "medium"]},
   "57": {"difficulty": ["hard", "medium"]},
   "60": {"difficulty": ["medium", "hard"]},
+  "67": {"difficulty": ["easy", "medium"]},
   "69": {"difficulty": ["medium", "easy"]},
   "72": {"difficulty": ["hard", "medium"]},
   "94": {"difficulty": ["medium", "easy"]},

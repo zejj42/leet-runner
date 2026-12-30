@@ -16,15 +16,12 @@ def test_the_whole_list_is_here_and_every_folder_name_is_unique():
 
 
 def test_the_list_says_what_the_statements_say():
-    differ = []
     for problem in all_problems():
         head = (problem.folder / "README.md").read_text(encoding="utf-8").split("\n", 4)
         where = " · ".join(part for part in (problem.topic, problem.list, problem.section) if part)
         assert head[0] == f"# {problem.leetcode_id}. {problem.title}"
         assert f'<span class="where">{where}</span>' in head[2], problem.slug
-        if f">{problem.difficulty.capitalize()}</span>" not in head[2]:
-            differ.append(problem.slug)
-    assert differ == ["add-binary"]                         # LeetCode's page says medium, every list of its problems easy
+        assert f">{problem.difficulty.capitalize()}</span>" in head[2], problem.slug
 
 
 ENTRY = {"leetcode_id": 1, "title": "Two Sum", "slug": "two-sum", "difficulty": "easy", "topics": ["hash-table"]}
