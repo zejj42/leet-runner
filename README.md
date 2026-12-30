@@ -141,6 +141,21 @@ their odds. Randomness is seeded, so the same code always gets the same verdict.
 A `provided.py` supplies the functions LeetCode does, such as `isBadVersion`: `provide(args: dict) -> dict` returns
 them by name.
 
+## leetcode.json
+
+Every problem on LeetCode by name, one per line, for apps to look a problem up:
+
+    {"leetcode_id": 1, "title": "Two Sum", "slug": "two-sum", "difficulty": "easy", "topics": ["hash-table"], "judge": true}
+
+`judge` is true for the problems in this repo. Published apps read the file from the `main` branch, so its path and
+fields stay as they are.
+
+`python -m leetkit.index` writes it anew and names the problems added since. The names come from
+[kamyu104/LeetCode-Solutions](https://github.com/kamyu104/LeetCode-Solutions), whose difficulties are sometimes out of
+date: compare those of the new problems with [doocs/leetcode](https://github.com/doocs/leetcode), and put what is wrong
+in `leetkit/index_corrections.json` as `{"number": {"field": [in the tables, right]}}`. Licenses are in
+`THIRD_PARTY_NOTICES.md`.
+
 ## IDE support
 
 VS Code, optional. The workspace recommends the Python and Code Runner extensions.
@@ -157,6 +172,7 @@ Python runs the `solution.py` of a problem, `leetkit/autorun.py` judges it on ex
 
     leet                 launcher (bash)
     problems.json        the problem list
+    leetcode.json        every LeetCode problem by name; not used by leet
     problems/            one folder per problem
     vscode/              the settings and the colour extension given to VS Code
     leetkit/
@@ -180,6 +196,7 @@ Python runs the `solution.py` of a problem, `leetkit/autorun.py` judges it on ex
       colours.py         installs vscode/verdict-colours
       scaffold.py        builds a problem folder from LeetCode: python -m leetkit.scaffold <slug>
       statement.py       LeetCode HTML to Markdown
+      index.py           writes leetcode.json: python -m leetkit.index
       stubs/             the empty solution.py of every problem, used by leet reset
     tests/               kit tests, one file per part of the kit; test_installed.py runs the leet command itself: python3 -m pytest (pytest is their only dependency)
 
