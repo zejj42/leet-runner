@@ -53,6 +53,8 @@ def look_up() -> None:
     import urllib.request
     found = {name: value for name, value in _read().items() if name == "latest"}
     try:
+        if urllib.request.getproxies().get("https", "").startswith("socks"):
+            raise ValueError("https_proxy is a SOCKS proxy, which Python cannot use")
         with urllib.request.urlopen(FORMULA, timeout=10) as response:
             version = re.search(r"/v(\d+(?:\.\d+)*)\.tar\.gz", response.read().decode())
         if version is None:
@@ -68,12 +70,15 @@ def _will_pass(problem: Exception) -> bool:
     """Being offline, or GitHub having a bad moment. Missing certificates and a proxy that refuses do not pass."""
     import errno
     import http.client
+    import re
     import socket
     import ssl
     import urllib.error
-    if isinstance(problem, urllib.error.HTTPError):
-        return problem.code in (408, 429) or problem.code >= 500
     cause = getattr(problem, "reason", problem)             # urllib wraps what happened in an error of its own
+    refused_by_proxy = re.match(r"Tunnel connection failed: (\d+)", str(cause))
+    if refused_by_proxy or isinstance(problem, urllib.error.HTTPError):
+        status = int(refused_by_proxy[1]) if refused_by_proxy else problem.code
+        return status in (408, 429) or status >= 500
     return (isinstance(cause, (ConnectionError, TimeoutError, socket.gaierror, ssl.SSLEOFError, http.client.IncompleteRead))
             or getattr(cause, "errno", None) in (errno.ENETUNREACH, errno.EHOSTUNREACH, errno.ENETDOWN, errno.EHOSTDOWN))
 

@@ -26,8 +26,16 @@ def lookups(monkeypatch):
     monkeypatch.setattr(notice, "release", lambda: "1.9.0")
     monkeypatch.setattr(notice, "is_clone", lambda: True)
     monkeypatch.setattr(notice, "_at_a_terminal", lambda: True)
-    monkeypatch.setattr(notice.subprocess, "Popen", lambda command, **how: started.append(command))
+
+    def popen(command, **how):
+        assert how["start_new_session"] and {how[name] for name in ("stdin", "stdout", "stderr")} == {notice.subprocess.DEVNULL}
+        started.append(command)                             # it outlives the terminal, and never writes on it
+    monkeypatch.setattr(notice.subprocess, "Popen", popen)
     return started
+
+
+def status(code):
+    return urllib.error.HTTPError("", code, f"status {code}", {}, None)
 
 
 def known(text=None, hours_ago=0, **found):
@@ -45,7 +53,7 @@ def answer(monkeypatch, tmp_path, formula):
 
 
 def fail(monkeypatch, problem):
-    def urlopen(*_, **__):
+    def urlopen(address, timeout):
         raise problem
     monkeypatch.setattr(urllib.request, "urlopen", urlopen)
 
@@ -147,8 +155,9 @@ def test_the_version_is_read_from_the_formula(monkeypatch, tmp_path):
 @pytest.mark.parametrize("problem", [
     urllib.error.URLError(socket.gaierror(8, "nodename nor servname provided")), urllib.error.URLError(ConnectionRefusedError()),
     urllib.error.URLError(OSError(errno.ENETUNREACH, "Network is unreachable")), TimeoutError(), http.client.IncompleteRead(b""),
-    http.client.RemoteDisconnected(), urllib.error.HTTPError("", 503, "Unavailable", {}, None), urllib.error.HTTPError("", 429, "Slow down", {}, None)],
-    ids=lambda problem: repr(problem)[:40])
+    urllib.error.URLError(OSError(errno.EHOSTUNREACH, "No route to host")), urllib.error.URLError(ssl.SSLEOFError()), http.client.RemoteDisconnected(),
+    status(408), status(429), status(500), status(502), status(503), urllib.error.URLError(OSError("Tunnel connection failed: 503 Unavailable"))],
+    ids=lambda problem: repr(problem)[:70])
 def test_what_passes_by_itself_is_quiet(lookups, monkeypatch, capsys, problem):
     fail(monkeypatch, problem)
     known(latest="1.10.0")
@@ -159,9 +168,9 @@ def test_what_passes_by_itself_is_quiet(lookups, monkeypatch, capsys, problem):
 
 
 @pytest.mark.parametrize("problem", [
-    urllib.error.URLError(ssl.SSLCertVerificationError("certificate verify failed")), urllib.error.HTTPError("", 404, "Not Found", {}, None),
+    urllib.error.URLError(ssl.SSLCertVerificationError("certificate verify failed")), status(403), status(404),
     urllib.error.URLError(OSError("Tunnel connection failed: 407")), http.client.BadStatusLine("\x05\xff"), http.client.InvalidURL("port")],
-    ids=lambda problem: repr(problem)[:40])
+    ids=lambda problem: repr(problem)[:70])
 def test_what_does_not_pass_is_told_beside_what_is_known(lookups, monkeypatch, capsys, problem):
     fail(monkeypatch, problem)
     known(latest="1.10.0")
@@ -176,3 +185,10 @@ def test_a_formula_without_a_version_is_told(lookups, monkeypatch, tmp_path, cap
     notice.look_up()
     notice.announce("list")
     assert "it names no version" in capsys.readouterr().err
+
+
+def test_a_socks_proxy_is_told(lookups, monkeypatch, capsys):
+    monkeypatch.setenv("https_proxy", "socks5h://127.0.0.1:1080")
+    notice.look_up()
+    notice.announce("list")
+    assert "SOCKS" in capsys.readouterr().err
