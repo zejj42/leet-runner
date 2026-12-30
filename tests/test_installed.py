@@ -6,11 +6,11 @@ against what is installed there, which is how a Homebrew install is tested (.git
 import json
 import os
 import pty
+import select
 import shutil
 import subprocess
 import sys
 import time
-from datetime import datetime
 from pathlib import Path
 
 import pytest
@@ -52,7 +52,8 @@ def leet(command, tmp_path):
         (programs / name).chmod(0o755)
     environment = {**os.environ, "HOME": str(tmp_path), "LEET_HOME": str(tmp_path / "leet"), "LEET_TALLY": "cjk", "PYTHONIOENCODING": "utf-8",
                    "PATH": f"{programs}{os.pathsep}{os.environ['PATH']}"}
-    environment.pop("SSH_CONNECTION", None)
+    for name in ("SSH_CONNECTION", "LEET_NO_UPDATE_CHECK"):
+        environment.pop(name, None)
     if not INSTALLED:
         environment["LEET_PYTHON"] = sys.executable
 
@@ -62,13 +63,25 @@ def leet(command, tmp_path):
         return done.stdout + done.stderr
 
     def run_in_a_terminal(*words, **variables):
+        """Reads while the command runs: a terminal nobody reads from fills up, and the command waits for good."""
         ours, theirs = pty.openpty()
+        running = subprocess.Popen([command, *words], stdin=theirs, stdout=theirs, stderr=theirs, env={**environment, **variables}, cwd=tmp_path)
+        os.close(theirs)
+        said = b""
         try:
-            subprocess.run([command, *words], stdin=theirs, stdout=theirs, stderr=theirs, env={**environment, **variables},
-                           cwd=tmp_path, check=True)
-            return os.read(ours, 65536).decode()
+            while select.select([ours], [], [], 20)[0]:
+                try:
+                    part = os.read(ours, 4096)
+                except OSError:                             # how Linux says that the command has ended
+                    break
+                if not part:                                # and macOS
+                    break
+                said += part
+            assert running.wait(timeout=20) == 0, said.decode()
+            return said.decode()
         finally:
-            os.close(ours); os.close(theirs)
+            running.kill()
+            os.close(ours)
     run.in_a_terminal = run_in_a_terminal
     run.solution = tmp_path / "leet" / "001_two_sum" / "solution.py"
     run.started = lambda: log.read_text() if log.exists() else ""
@@ -128,7 +141,7 @@ def test_update_goes_through_homebrew(leet):
 def test_a_newer_version_is_announced_in_a_terminal_only(leet):
     known = leet.home / "leet" / "update_check.json"
     known.parent.mkdir()
-    known.write_text(json.dumps({"checked": datetime.now().isoformat(), "latest": "99.0.0"}))
+    known.write_text(json.dumps({"latest": "99.0.0"}))
     assert "leet-runner 99.0.0 is out" in leet.in_a_terminal("--version")
     assert "99.0.0" not in leet.in_a_terminal("--version", LEET_NO_UPDATE_CHECK="1")
     assert "99.0.0" not in leet("--version")
@@ -139,6 +152,6 @@ def test_the_newest_version_is_looked_up_in_the_background(leet):
     leet.in_a_terminal("--version")
     known = leet.home / "leet" / "update_check.json"
     until = time.monotonic() + 30
-    while not known.exists() and time.monotonic() < until:
+    while (found := json.loads(known.read_text())) == {} and time.monotonic() < until:
         time.sleep(0.2)
-    assert "latest" in json.loads(known.read_text()), known.read_text()
+    assert list(found) == ["latest"], found

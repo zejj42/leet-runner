@@ -12,7 +12,7 @@ Or from source:
     cd leet-runner
     ./leet setup
 
-`setup` links `leet` into `~/.local/bin` and gets VS Code ready. Nothing is downloaded.
+`setup` links `leet` into `~/.local/bin` and gets VS Code ready. Nothing else is installed.
 
 ## Your files
 
@@ -46,7 +46,7 @@ needs prints what it takes.
     leet --version          the release; from source, the commit too
 
 Once a day, in the background, `leet` looks up the newest version, and says so after a command when yours is older.
-It does neither in scripts and pipes, or with `LEET_NO_UPDATE_CHECK=1`.
+Both happen only when the output goes to a terminal, and never with `LEET_NO_UPDATE_CHECK=1`.
 
 `<problem>` is any of:
 
