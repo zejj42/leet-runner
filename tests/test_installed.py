@@ -3,10 +3,14 @@
 By default that is a copy of this repo standing in for a git clone. With LEET_COMMAND=/path/to/leet the same tests run
 against what is installed there, which is how a Homebrew install is tested (.github/workflows/tests.yml)."""
 
+import json
 import os
+import pty
 import shutil
 import subprocess
 import sys
+import time
+from datetime import datetime
 from pathlib import Path
 
 import pytest
@@ -56,6 +60,16 @@ def leet(command, tmp_path):
         done = subprocess.run([command, *words], input=answer, capture_output=True, text=True, env=environment, cwd=tmp_path)
         assert done.returncode == exits, done.stdout + done.stderr
         return done.stdout + done.stderr
+
+    def run_in_a_terminal(*words, **variables):
+        ours, theirs = pty.openpty()
+        try:
+            subprocess.run([command, *words], stdin=theirs, stdout=theirs, stderr=theirs, env={**environment, **variables},
+                           cwd=tmp_path, check=True)
+            return os.read(ours, 65536).decode()
+        finally:
+            os.close(ours); os.close(theirs)
+    run.in_a_terminal = run_in_a_terminal
     run.solution = tmp_path / "leet" / "001_two_sum" / "solution.py"
     run.started = lambda: log.read_text() if log.exists() else ""
     run.home = tmp_path
@@ -109,3 +123,22 @@ def test_setup_links_the_command_only_where_homebrew_has_not(leet, command):
 def test_update_goes_through_homebrew(leet):
     assert "Already up to date" in leet("update")
     assert leet.started() == "brew update --quiet\nbrew upgrade leet-runner\n"
+
+
+def test_a_newer_version_is_announced_in_a_terminal_only(leet):
+    known = leet.home / "leet" / "update_check.json"
+    known.parent.mkdir()
+    known.write_text(json.dumps({"checked": datetime.now().isoformat(), "latest": "99.0.0"}))
+    assert "leet-runner 99.0.0 is out" in leet.in_a_terminal("--version")
+    assert "99.0.0" not in leet.in_a_terminal("--version", LEET_NO_UPDATE_CHECK="1")
+    assert "99.0.0" not in leet("--version")
+
+
+@pytest.mark.skipif(not INSTALLED, reason="asks GitHub")
+def test_the_newest_version_is_looked_up_in_the_background(leet):
+    leet.in_a_terminal("--version")
+    known = leet.home / "leet" / "update_check.json"
+    until = time.monotonic() + 30
+    while not known.exists() and time.monotonic() < until:
+        time.sleep(0.2)
+    assert "latest" in json.loads(known.read_text()), known.read_text()

@@ -25,6 +25,7 @@ touches them. Set `LEET_HOME` to keep them somewhere else.
         cases.json      optional: cases of your own, {"cases": [...]}, judged after the problem's
       progress.json     your solves
       journal.jsonl     every command you ran
+      update_check.json the newest version, looked up once a day
 
 ## Usage
 
@@ -43,6 +44,9 @@ needs prints what it takes.
     leet setup              get VS Code ready to judge; from source, link the leet command too
     leet update             get the newest problems and kit, with git or Homebrew, whichever installed them; says what is new
     leet --version          the release; from source, the commit too
+
+Once a day, in the background, `leet` looks up the newest version, and says so after a command when yours is older.
+It does neither in scripts and pipes, or with `LEET_NO_UPDATE_CHECK=1`.
 
 `<problem>` is any of:
 
@@ -159,6 +163,7 @@ Python runs the `solution.py` of a problem, `leetkit/autorun.py` judges it on ex
       cli.py             the leet commands
       paths.py           where the kit is, and where your files are
       update.py          leet update
+      notice.py          says when a newer version is out
       migrate.py         moves work from before 1.0 into the workspace
       vscode.py          prepares the workspace for VS Code
       judge.py           runs one case
@@ -182,4 +187,5 @@ Python runs the `solution.py` of a problem, `leetkit/autorun.py` judges it on ex
 
 1. Set `version` in `pyproject.toml`, commit, and tag that commit `v<version>`. Push both.
 2. In [homebrew-tap](https://github.com/zejj42/homebrew-tap), point `Formula/leet-runner.rb` at the new tag and its
-   checksum: `curl -sL https://github.com/zejj42/leet-runner/archive/refs/tags/v<version>.tar.gz | shasum -a 256`
+   checksum: `curl -sL https://github.com/zejj42/leet-runner/archive/refs/tags/v<version>.tar.gz | shasum -a 256`.
+   From then on, `leet` tells everyone who has an older version.

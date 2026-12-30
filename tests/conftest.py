@@ -10,6 +10,7 @@ def workspace(tmp_path_factory, monkeypatch):
         monkeypatch.setattr(f"leetkit.{module}.WORKSPACE", folder)
     monkeypatch.setattr("leetkit.journal.PATH", folder / "journal.jsonl")
     monkeypatch.setattr("leetkit.progress.PATH", folder / "progress.json")
+    monkeypatch.setattr("leetkit.notice.PATH", folder / "update_check.json")
     monkeypatch.setenv("LEET_HOME", str(folder))                                     # for what a test starts as a process
     monkeypatch.setenv("LEET_TALLY", "cjk")                                          # whatever terminal runs the tests
     return folder

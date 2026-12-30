@@ -9,13 +9,16 @@ from pathlib import Path
 from .paths import ROOT
 
 
+def release(root: Path = ROOT) -> str:
+    return tomllib.loads((root / "pyproject.toml").read_text())["project"]["version"]
+
+
 def version(root: Path = ROOT) -> str:
-    release = tomllib.loads((root / "pyproject.toml").read_text())["project"]["version"]
     if not (root / ".git").exists():
-        return release
+        return release(root)
     try:
         commit = subprocess.check_output(["git", "-C", str(root), "rev-parse", "--short", "HEAD"], text=True,
                                          stderr=subprocess.DEVNULL).strip()
     except (OSError, subprocess.CalledProcessError):
-        return release
-    return f"{release} ({commit})"
+        return release(root)
+    return f"{release(root)} ({commit})"
