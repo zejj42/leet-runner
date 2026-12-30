@@ -1,6 +1,6 @@
 [project]
 name = "leet-runner"
-version = "1.5.0"
+version = "1.5.1"
 description = "The LeetTracker list, to solve and test locally."
 license = "MIT"
 requires-python = ">=3.11"

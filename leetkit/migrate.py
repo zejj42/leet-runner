@@ -1,5 +1,5 @@
 """Moves your work to where this version looks for it, the first time it runs. Before 1.0 it was kept inside the clone,
-and until 1.5 the folders of the off-list problems were named by LeetCode id: lc0904_fruit_into_baskets.
+and until 1.5.0 the folders of the off-list problems were named by LeetCode id: lc0904_fruit_into_baskets.
 
 Nothing in the workspace is ever overwritten: what is already there wins, and the older file stays where it was.
 """
